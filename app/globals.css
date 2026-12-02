@@ -219,10 +219,15 @@
 
 /* Page entrance: children of .reveal fade up in sequence, once.
    Animates `translate`, not `transform`, so hover presses still work afterwards. */
+/* Springy easing: overshoots a little, then settles (motion-graphics feel) */
+:root {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 10px;
+    translate: 0 16px;
   }
   to {
     opacity: 1;
@@ -231,7 +236,7 @@
 }
 
 .reveal > * {
-  animation: rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 650ms var(--ease-spring) both;
 }
 .reveal > :nth-child(2) { animation-delay: 60ms; }
 .reveal > :nth-child(3) { animation-delay: 120ms; }
@@ -243,11 +248,16 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    translate: 0 20px;
+    translate: 0 32px;
+    scale: 0.94;
+  }
+  60% {
+    opacity: 1;
   }
   to {
     opacity: 1;
     translate: none;
+    scale: none;
   }
 }
 
@@ -256,7 +266,7 @@
     opacity: 0;
   }
   .reveal-on-scroll[data-revealed] {
-    animation: rise-in 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+    animation: rise-in 750ms var(--ease-spring) var(--reveal-delay, 0ms) backwards;
   }
 }
 
@@ -270,19 +280,59 @@
   overflow: hidden;
   pointer-events: none;
 }
-.page-bg__grid {
+.page-bg__grid,
+.page-bg__motion {
   position: absolute;
   inset: -80px;
+  /* Fade out towards the edges of the screen */
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  animation: bg-drift 24s linear infinite;
+  will-change: transform;
+}
+.page-bg__grid {
   background-image:
     linear-gradient(to right, var(--foreground) 1px, transparent 1px),
     linear-gradient(to bottom, var(--foreground) 1px, transparent 1px);
   background-size: 40px 40px;
   opacity: 0.06;
-  /* Fade the lines out towards the edges of the screen */
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
-  animation: bg-drift 24s linear infinite;
-  will-change: transform;
+}
+
+/* Beams travel along grid lines (40px apart), then wait off-screen */
+.page-bg__beam {
+  position: absolute;
+  opacity: 0;
+  animation: var(--duration) linear var(--delay) infinite;
+}
+.page-bg__beam--x {
+  top: calc(var(--row) * 40px);
+  left: 0;
+  width: 180px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--main));
+  box-shadow: 0 0 8px var(--main-glow);
+  animation-name: beam-x;
+}
+.page-bg__beam--y {
+  left: calc(var(--col) * 40px);
+  top: 0;
+  width: 1px;
+  height: 180px;
+  background: linear-gradient(to bottom, transparent, var(--main));
+  box-shadow: 0 0 8px var(--main-glow);
+  animation-name: beam-y;
+}
+
+/* Grid squares that softly light up and fade */
+.page-bg__cell {
+  position: absolute;
+  top: calc(var(--row) * 40px + 1px);
+  left: calc(var(--col) * 40px + 1px);
+  width: 39px;
+  height: 39px;
+  background: var(--main);
+  opacity: 0;
+  animation: cell-pulse 6.4s ease-in-out var(--delay) infinite;
 }
 .page-bg__glow {
   position: absolute;
@@ -320,6 +370,49 @@ html.dark .page-bg__grid {
     transform: translate3d(40px, 40px, 0);
   }
 }
+@keyframes beam-x {
+  0% {
+    transform: translate3d(-200px, 0, 0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  60%,
+  100% {
+    transform: translate3d(calc(100vw + 200px), 0, 0);
+    opacity: 0;
+  }
+}
+@keyframes beam-y {
+  0% {
+    transform: translate3d(0, -200px, 0);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  60%,
+  100% {
+    transform: translate3d(0, calc(100vh + 200px), 0);
+    opacity: 0;
+  }
+}
+@keyframes cell-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
 @keyframes bg-float-a {
   to {
     transform: translate3d(28vw, 22vh, 0) scale(1.15);
@@ -334,6 +427,60 @@ html.dark .page-bg__grid {
   to {
     transform: translate3d(-35vw, 20vh, 0) scale(1.2);
   }
+}
+
+/* Hero text: letters/words spring up one after another (components/ui/SpringText.tsx) */
+@keyframes spring-up {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+    rotate: 8deg;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+}
+.spring-text__piece {
+  display: inline-block;
+  animation: spring-up 700ms var(--ease-spring) var(--spring-delay, 0ms) both;
+}
+
+/* Highlighter sweeps in under the surname after its letters land */
+@keyframes mark-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+.mark-sweep {
+  background-repeat: no-repeat;
+  animation: mark-sweep 600ms cubic-bezier(0.65, 0, 0.35, 1) 700ms both;
+}
+
+/* Rotating role in the hero panel: old one slides up and out, new one springs in */
+.role-swap-enter-active {
+  transition:
+    opacity 400ms ease,
+    transform 500ms var(--ease-spring);
+}
+.role-swap-leave-active {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease-in;
+}
+.role-swap-enter-from {
+  opacity: 0;
+  transform: translateY(70%);
+}
+.role-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-70%);
 }
 
 /* Shared fade used with <Transition name="fade"> */
@@ -370,7 +517,16 @@ html.dark .page-bg__grid {
     animation: none;
   }
   .page-bg__grid,
+  .page-bg__motion,
   .page-bg__glow {
+    animation: none;
+  }
+  .page-bg__beam,
+  .page-bg__cell {
+    display: none;
+  }
+  .spring-text__piece,
+  .mark-sweep {
     animation: none;
   }
 }

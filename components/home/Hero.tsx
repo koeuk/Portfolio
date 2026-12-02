@@ -7,6 +7,7 @@ import { ViewCount } from '@/components/home/ViewCount'
 import { SocialLinks } from '@/components/layout/SocialLinks'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { Button } from '@/components/ui/Button'
+import { SpringText } from '@/components/ui/SpringText'
 import { Transition } from '@/components/ui/Transition'
 import { useData } from '@/lib/data'
 
@@ -80,9 +81,14 @@ export function Hero() {
 
           <p className="t-label mt-10">{t('hero.greeting')}</p>
           <h1 className="t-display mt-3">
-            {firstName} <span className="mark">{restOfName.join(' ')}</span>
+            <SpringText text={firstName} delay={150} />{' '}
+            <span className="mark mark-sweep">
+              <SpringText text={restOfName.join(' ')} delay={150 + firstName.length * 45} />
+            </span>
           </h1>
-          <p className="mt-6 font-display text-xl font-semibold leading-snug sm:text-2xl">{t('hero.role')}</p>
+          <p className="mt-6 font-display text-xl font-semibold leading-snug sm:text-2xl">
+            <SpringText key={t('hero.role')} text={t('hero.role')} by="word" delay={650} />
+          </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{t('hero.blurb')}</p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -113,8 +119,8 @@ export function Hero() {
           <dl className="divide-y-2 divide-border/15">
             <div className="flex items-center justify-between gap-4 bg-fg px-4 py-3 text-bg">
               <dt className="font-mono text-xs font-medium uppercase tracking-[0.14em] opacity-70">{t('hero.rolesEyebrow')}</dt>
-              <dd className="min-w-0 text-right text-sm font-semibold" aria-live="polite">
-                <Transition name="fade">
+              <dd className="min-w-0 overflow-hidden text-right text-sm font-semibold" aria-live="polite">
+                <Transition name="role-swap">
                   <span key={roleIndex} className="block truncate">
                     {t(roleKeys[roleIndex])}
                   </span>

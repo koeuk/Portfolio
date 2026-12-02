@@ -86,9 +86,13 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 w-full max-w-wide items-center justify-between gap-4 px-5 sm:px-8">
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-2.5" aria-label={t('nav.home')}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-base border-2 border-border bg-main font-display text-lg font-bold text-main-fg shadow-brutal-sm transition-transform duration-150 group-hover:-rotate-6">
-            K
-          </span>
+          <img
+            src="/images/koeuk-avatar.jpg"
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-base border-2 border-border bg-main object-cover shadow-brutal-sm transition-transform duration-150 group-hover:-rotate-6"
+          />
           <span className="font-display text-lg font-bold tracking-tight">
             koeuk<span className="text-muted">.dev</span>
           </span>
