@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
+import { FeatureAccordion } from "@/components/ui/FeatureAccordion";
 import { ScreenshotGrid, type GalleryImage } from "@/components/ui/Gallery";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -266,7 +267,6 @@ function GitHubIcon() {
 
 export function PosRetail() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [openFeature, setOpenFeature] = useState<number | null>(0);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
   return (
@@ -332,49 +332,7 @@ export function PosRetail() {
       </dl>
 
       <Section title="Features">
-        <ul className="divide-y divide-border/20 border-y border-border/20">
-          {features.map((feature, index) => {
-            const open = openFeature === index;
-            const panelId = `feature-panel-${index}`;
-            return (
-              <li key={feature.title}>
-                <h3>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFeature(open ? null : index)}
-                    aria-expanded={open}
-                    aria-controls={panelId}
-                    className="group flex w-full items-center gap-5 py-5 text-left"
-                  >
-                    <span
-                      className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-xl text-main-fg"
-                      aria-hidden="true"
-                    >
-                      {feature.icon}
-                    </span>
-                    <span className="t-h3 flex-1 transition-colors group-hover:text-main">
-                      {feature.title}
-                    </span>
-                    <ChevronDown
-                      className={`h-5 w-5 flex-shrink-0 text-muted transition-transform duration-300 ${open ? "rotate-180" : ""}`}
-                      aria-hidden
-                    />
-                  </button>
-                </h3>
-                <div
-                  id={panelId}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pb-5 pl-16 leading-relaxed text-fg/80">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <FeatureAccordion features={features} />
       </Section>
 
       <Section title="Architecture">
@@ -438,6 +396,7 @@ export function PosRetail() {
           <ScreenshotGrid
             images={groupImages[groupIndex]}
             narrow={group.narrow}
+            className="grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
             onOpen={(index) =>
               setLightboxIndex(groupOffsets[groupIndex] + index)
             }

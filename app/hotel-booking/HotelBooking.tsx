@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
+import { FeatureAccordion } from '@/components/ui/FeatureAccordion'
 import { ScreenshotGrid, type GalleryImage } from '@/components/ui/Gallery'
 import { Lightbox } from '@/components/ui/Lightbox'
 import { PageHeader } from '@/components/ui/PageHeader'
@@ -83,6 +84,8 @@ const integrations = [
   { icon: '📄', name: 'PDF/Excel Export', description: 'jsPDF + SheetJS reports' },
 ]
 
+const screenshotGrid = 'grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5'
+
 export function HotelBooking() {
   const { t } = useI18n()
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
@@ -117,20 +120,7 @@ export function HotelBooking() {
       </dl>
 
       <Section title="Features">
-        <div className="grid gap-5 sm:grid-cols-2">
-          {features.map(feature => (
-            <Card key={feature.title}>
-              <span
-                className="flex h-11 w-11 items-center justify-center rounded-base border-2 border-border bg-main text-xl text-main-fg"
-                aria-hidden="true"
-              >
-                {feature.icon}
-              </span>
-              <h3 className="mt-4 t-h3">{feature.title}</h3>
-              <p className="mt-2 leading-relaxed text-fg/80">{feature.description}</p>
-            </Card>
-          ))}
-        </div>
+        <FeatureAccordion features={features} />
       </Section>
 
       <Section title="Database Schema">
@@ -164,11 +154,11 @@ export function HotelBooking() {
       </Card>
 
       <Section title="Screenshots — Web User">
-        <ScreenshotGrid images={webUserShots} onOpen={index => setLightboxIndex(index)} />
+        <ScreenshotGrid images={webUserShots} className={screenshotGrid} onOpen={index => setLightboxIndex(index)} />
       </Section>
 
       <Section title="Screenshots — Admin">
-        <ScreenshotGrid images={adminShots} onOpen={index => setLightboxIndex(webUserShots.length + index)} />
+        <ScreenshotGrid images={adminShots} className={screenshotGrid} onOpen={index => setLightboxIndex(webUserShots.length + index)} />
       </Section>
 
       <Section title={t('hotel.integrations')}>
