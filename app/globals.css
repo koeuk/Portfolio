@@ -10,9 +10,10 @@
     --soft: #e9e4d8;
     --foreground: #111111;
     --muted: #55534e;
-    --main: #ffd23f;
+    --main: #ff8a00;
     --main-foreground: #111111;
-    --main-glow: rgba(255, 210, 63, 0.45);
+    --main-glow: rgba(255, 138, 0, 0.45);
+    --bg-glow: rgba(17, 17, 17, 0.07);
     --border: #111111;
     --ring: #111111;
     --overlay: rgba(17, 17, 17, 0.72);
@@ -30,11 +31,12 @@
     --soft: #262626;
     --foreground: #f2efe8;
     --muted: #a8a59e;
-    --main: #ffd23f;
+    --main: #ff8a00;
     --main-foreground: #111111;
-    --main-glow: rgba(255, 210, 63, 0.3);
+    --main-glow: rgba(255, 138, 0, 0.3);
+    --bg-glow: rgba(255, 255, 255, 0.06);
     --border: #f2efe8;
-    --ring: #ffd23f;
+    --ring: #ff8a00;
     --overlay: rgba(0, 0, 0, 0.8);
     --success: #4ade80;
     --shadow-color: #000000;
@@ -282,7 +284,7 @@
   width: 42vmax;
   height: 42vmax;
   border-radius: 9999px;
-  background: radial-gradient(circle, var(--main-glow) 0%, transparent 65%);
+  background: radial-gradient(circle, var(--bg-glow) 0%, transparent 65%);
   filter: blur(20px);
   will-change: transform;
 }
