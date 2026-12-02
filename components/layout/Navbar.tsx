@@ -79,7 +79,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 border-b-2 border-border bg-bg transition-shadow duration-200',
+        'sticky top-0 z-50 border-b border-border bg-bg transition-shadow duration-200',
         scrolled && 'shadow-[0_4px_0_0_var(--shadow-color)]',
       )}
     >
@@ -141,7 +141,7 @@ export function Navbar() {
       </nav>
 
       <Transition name="drop" show={menuOpen}>
-        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b-2 border-border bg-bg md:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b border-border bg-bg md:hidden">
           <ul className="mx-auto flex max-w-wide flex-col px-5 py-3 sm:px-8">
             {navLinks.map((link, index) => (
               <li key={link.href}>
