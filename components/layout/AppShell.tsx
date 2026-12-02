@@ -12,6 +12,12 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <div className="page-bg" aria-hidden>
+        <div className="page-bg__grid" />
+        <div className="page-bg__glow page-bg__glow--a" />
+        <div className="page-bg__glow page-bg__glow--b" />
+        <div className="page-bg__glow page-bg__glow--c" />
+      </div>
       <Navbar />
       {/* Keyed per route so the entrance animation replays on navigation */}
       <main key={pathname} className="flex-1 pb-24 pt-12 sm:pt-16">

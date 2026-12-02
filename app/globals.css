@@ -37,7 +37,7 @@
     --ring: #ffd23f;
     --overlay: rgba(0, 0, 0, 0.8);
     --success: #4ade80;
-    --shadow-color: #f2efe8;
+    --shadow-color: #000000;
     color-scheme: dark;
   }
 
@@ -258,6 +258,77 @@
   }
 }
 
+/* Animated page background (see components/layout/AppShell.tsx):
+   a slowly drifting dot grid with soft glows floating behind the content.
+   Only transforms animate, so it stays on the compositor and scrolling stays smooth. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.page-bg__grid {
+  position: absolute;
+  inset: -48px;
+  background-image: radial-gradient(var(--foreground) 1px, transparent 1.4px);
+  background-size: 24px 24px;
+  opacity: 0.09;
+  animation: bg-drift 18s linear infinite;
+  will-change: transform;
+}
+.page-bg__glow {
+  position: absolute;
+  width: 42vmax;
+  height: 42vmax;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--main-glow) 0%, transparent 65%);
+  filter: blur(20px);
+  will-change: transform;
+}
+.page-bg__glow--a {
+  top: -14vmax;
+  left: -10vmax;
+  animation: bg-float-a 26s ease-in-out infinite alternate;
+}
+.page-bg__glow--b {
+  bottom: -18vmax;
+  right: -12vmax;
+  animation: bg-float-b 32s ease-in-out infinite alternate;
+}
+.page-bg__glow--c {
+  top: 35%;
+  left: 45%;
+  width: 30vmax;
+  height: 30vmax;
+  opacity: 0.6;
+  animation: bg-float-c 38s ease-in-out infinite alternate;
+}
+html.dark .page-bg__grid {
+  opacity: 0.07;
+}
+
+@keyframes bg-drift {
+  to {
+    transform: translate3d(24px, 24px, 0);
+  }
+}
+@keyframes bg-float-a {
+  to {
+    transform: translate3d(28vw, 22vh, 0) scale(1.15);
+  }
+}
+@keyframes bg-float-b {
+  to {
+    transform: translate3d(-30vw, -26vh, 0) scale(0.9);
+  }
+}
+@keyframes bg-float-c {
+  to {
+    transform: translate3d(-35vw, 20vh, 0) scale(1.2);
+  }
+}
+
 /* Shared fade used with <Transition name="fade"> */
 .fade-enter-active,
 .fade-leave-active {
@@ -289,6 +360,10 @@
     animation: none;
   }
   .animate-marquee {
+    animation: none;
+  }
+  .page-bg__grid,
+  .page-bg__glow {
     animation: none;
   }
 }
