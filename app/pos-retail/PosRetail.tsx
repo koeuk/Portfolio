@@ -14,6 +14,7 @@ import { useData } from '@/lib/data'
 
 const githubUrl = 'https://github.com/koeuk/POS-retail'
 const liveUrl = 'https://pos-retail-ui.vercel.app/'
+const liveAppUrl = 'https://myretailpos.store'
 
 interface Shot {
   file: number
@@ -170,6 +171,10 @@ export function PosRetail() {
             <Button href={liveUrl} variant="main">
               <ExternalLink className="h-4 w-4" />
               Live Demo
+            </Button>
+            <Button href={liveAppUrl} variant="main">
+              <ExternalLink className="h-4 w-4" />
+              Live App
             </Button>
             <Button href={githubUrl}>
               <GitHubIcon />

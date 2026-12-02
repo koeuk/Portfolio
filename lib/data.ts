@@ -333,6 +333,9 @@ export const useData = () => {
       path: "/pos-retail",
       githubUrl: "https://github.com/koeuk/POS-retail",
       liveUrl: "https://pos-retail-ui.vercel.app/",
+      liveLinks: [
+        { label: "Live App", url: "https://myretailpos.store" },
+      ],
       images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14].map(n => `/images/pos-retail/${n}.png`),
     },
     {
