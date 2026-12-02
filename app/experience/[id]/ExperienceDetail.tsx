@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Check, Copy, ExternalLink } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
+import { Accordion } from '@/components/ui/Accordion'
 import { Button, buttonClass } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Container } from '@/components/ui/Container'
@@ -171,30 +172,33 @@ export function ExperienceDetail({ id }: { id: string }) {
 
       {experience.categories?.map(section => (
         <Section key={section.id} title={t(`experience.${id}.${section.id}.title`)}>
-          <div className="flex flex-col gap-6">
-            {section.items.map(category => (
-              <Card key={category.id}>
-                <h3 className="t-h3">
-                  {t(`experience.${id}.${section.id}.${category.id}.label`)}
-                </h3>
-                {category.subheading && (
-                  <p className="mt-2 text-sm font-semibold leading-relaxed text-muted sm:text-base">{category.subheading}</p>
-                )}
-                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-fg/85 marker:text-fg">
-                  {category.points.map(point => (
-                    <li key={point}>{t(`experience.${id}.${section.id}.${category.id}.${point}`)}</li>
-                  ))}
-                </ul>
-                {category.technologies && (
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {category.technologies.map(technology => (
-                      <Tag key={technology}>{technology}</Tag>
+          <Accordion
+            items={section.items.map(category => ({
+              id: category.id,
+              title: t(`experience.${id}.${section.id}.${category.id}.label`),
+              content: (
+                <>
+                  {category.subheading && (
+                    <p className="text-sm font-semibold leading-relaxed text-muted sm:text-base">{category.subheading}</p>
+                  )}
+                  <ul
+                    className={`list-disc space-y-2 pl-5 leading-relaxed text-fg/85 marker:text-fg ${category.subheading ? 'mt-4' : ''}`}
+                  >
+                    {category.points.map(point => (
+                      <li key={point}>{t(`experience.${id}.${section.id}.${category.id}.${point}`)}</li>
                     ))}
-                  </div>
-                )}
-              </Card>
-            ))}
-          </div>
+                  </ul>
+                  {category.technologies && (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {category.technologies.map(technology => (
+                        <Tag key={technology}>{technology}</Tag>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ),
+            }))}
+          />
         </Section>
       ))}
 
