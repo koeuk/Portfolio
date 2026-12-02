@@ -22,6 +22,8 @@
     --shadow-sm: 2px 2px 0 0 var(--shadow-color);
     --shadow: 4px 4px 0 0 var(--shadow-color);
     --shadow-lg: 7px 7px 0 0 var(--shadow-color);
+    --card-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 8px 24px -12px rgba(17, 17, 17, 0.14);
+    --card-shadow-hover: 0 2px 4px rgba(17, 17, 17, 0.05), 0 16px 36px -14px rgba(17, 17, 17, 0.22);
     color-scheme: light;
   }
 
@@ -40,6 +42,8 @@
     --overlay: rgba(0, 0, 0, 0.8);
     --success: #4ade80;
     --shadow-color: #000000;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --card-shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 16px 36px -14px rgba(0, 0, 0, 0.75);
     color-scheme: dark;
   }
 
@@ -120,9 +124,10 @@
 
 /* ───────────────────────── Surfaces ───────────────────────── */
 @layer components {
-  /* Flat card: ink border, hard offset shadow */
+  /* Flat card: soft border and a soft shadow */
   .neo {
-    @apply rounded-card border-2 border-border bg-bw shadow-brutal;
+    @apply rounded-card border-2 border-border/10 bg-bw;
+    box-shadow: var(--card-shadow);
   }
 
   /* Pressable: lifts on hover, sinks on press */
@@ -135,6 +140,9 @@
   .neo-press:hover {
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-lg);
+  }
+  .neo.neo-press:hover {
+    box-shadow: var(--card-shadow-hover);
   }
   .neo-press:active {
     transform: translate(2px, 2px);
@@ -162,7 +170,8 @@
 
   /* Kept for older markup: now a flat bordered surface */
   .glass {
-    @apply border-2 border-border bg-bw shadow-brutal;
+    @apply border-2 border-border/10 bg-bw;
+    box-shadow: var(--card-shadow);
   }
 }
 
