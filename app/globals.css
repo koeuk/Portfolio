@@ -2,43 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Premium UI Theme Tokens & Glassmorphic Elevation */
+/* ───────────────────────── Tokens ───────────────────────── */
 @layer base {
   :root {
-    --background: #f8fafc;
+    --background: #f4f1ea;
     --secondary-background: #ffffff;
-    --foreground: #0f172a;
-    --muted: #64748b;
-    --main: #4f46e5;
-    --main-foreground: #ffffff;
-    --main-glow: rgba(79, 70, 229, 0.15);
-    --border: rgba(15, 23, 42, 0.08);
-    --border-subtle: rgba(15, 23, 42, 0.04);
-    --ring: #6366f1;
-    --overlay: rgba(15, 23, 42, 0.5);
-    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
-    --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.08), 0 10px 15px -5px rgba(15, 23, 42, 0.04);
-    --shadow-glow: 0 0 25px -4px var(--main-glow);
+    --soft: #e9e4d8;
+    --foreground: #111111;
+    --muted: #55534e;
+    --main: #ffd23f;
+    --main-foreground: #111111;
+    --main-glow: rgba(255, 210, 63, 0.45);
+    --border: #111111;
+    --ring: #111111;
+    --overlay: rgba(17, 17, 17, 0.72);
+    --success: #1f9d55;
+    --shadow-color: #111111;
+    --shadow-sm: 2px 2px 0 0 var(--shadow-color);
+    --shadow: 4px 4px 0 0 var(--shadow-color);
+    --shadow-lg: 7px 7px 0 0 var(--shadow-color);
     color-scheme: light;
   }
 
   html.dark {
-    --background: #090d16;
-    --secondary-background: #111726;
-    --foreground: #f8fafc;
-    --muted: #94a3b8;
-    --main: #6366f1;
-    --main-foreground: #ffffff;
-    --main-glow: rgba(99, 102, 241, 0.25);
-    --border: rgba(255, 255, 255, 0.085);
-    --border-subtle: rgba(255, 255, 255, 0.04);
-    --ring: #818cf8;
-    --overlay: rgba(5, 7, 13, 0.8);
-    --shadow-sm: 0 2px 8px -1px rgba(0, 0, 0, 0.4);
-    --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 20px -3px var(--main-glow);
-    --shadow-glow: 0 0 30px -4px var(--main-glow);
+    --background: #121212;
+    --secondary-background: #1b1b1b;
+    --soft: #262626;
+    --foreground: #f2efe8;
+    --muted: #a8a59e;
+    --main: #ffd23f;
+    --main-foreground: #111111;
+    --main-glow: rgba(255, 210, 63, 0.3);
+    --border: #f2efe8;
+    --ring: #ffd23f;
+    --overlay: rgba(0, 0, 0, 0.8);
+    --success: #4ade80;
+    --shadow-color: #f2efe8;
     color-scheme: dark;
   }
 
@@ -47,139 +46,181 @@
   }
 
   body {
-    @apply bg-bg font-sans font-base text-fg antialiased;
+    @apply bg-bg font-sans font-base text-base text-fg antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
   }
 
   ::selection {
-    background: var(--main-glow);
-    color: var(--main);
+    background: var(--main);
+    color: var(--main-foreground);
   }
 
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-ring;
   }
 
-  /* Anchored sections clear the floating nav */
+  /* Anchored sections clear the sticky top bar */
   [id] {
-    scroll-margin-top: 7rem;
+    scroll-margin-top: 6rem;
   }
 
-  /* Sleek minimalist scrollbar */
   body::-webkit-scrollbar {
-    width: 8px;
+    width: 12px;
   }
   body::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--background);
+    border-left: 2px solid var(--border);
   }
   body::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 9999px;
+    background: var(--foreground);
+    border: 3px solid var(--background);
   }
   body::-webkit-scrollbar-thumb:hover {
     background: var(--main);
   }
 }
 
+/* ───────────────────────── Type scale ─────────────────────────
+   One standard size per role, used across every page. */
 @layer components {
-  /* Raised card surface: refined border, soft diffuse shadow */
-  .neo {
-    @apply rounded-base shadow-shadow bg-bw;
-    border: 1px solid var(--border);
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Hero name */
+  .t-display {
+    @apply font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl;
   }
-
-  /* Pressable: smooth elevation lift on hover */
-  .neo-press {
-    transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* Page title */
+  .t-h1 {
+    @apply font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl;
   }
-  .neo-press:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--main);
+  /* Section title */
+  .t-h2 {
+    @apply font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl;
   }
-
-  /* Subtle chip pill */
-  .neo-chip {
-    @apply rounded-full bg-bw text-xs font-heading text-fg shadow-sm;
-    border: 1px solid var(--border);
-    padding: 0.2rem 0.65rem;
-    transition: all 200ms ease;
+  /* Card / block title */
+  .t-h3 {
+    @apply font-display text-lg font-bold leading-snug sm:text-xl;
   }
-  .neo-chip:hover {
-    border-color: var(--main);
-    color: var(--main);
+  /* Intro paragraph */
+  .t-lead {
+    @apply text-lg leading-relaxed text-fg/80 sm:text-xl;
   }
-
-  /* Frosted glass utility */
-  .glass {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    background: var(--secondary-background);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
+  /* Eyebrow / meta label */
+  .t-label {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted;
   }
 }
 
-/* Read-more article typography (see components/ui/Article.tsx) */
+/* ───────────────────────── Surfaces ───────────────────────── */
+@layer components {
+  /* Flat card: ink border, hard offset shadow */
+  .neo {
+    @apply rounded-card border-2 border-border bg-bw shadow-brutal;
+  }
+
+  /* Pressable: lifts on hover, sinks on press */
+  .neo-press {
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease,
+      background-color 150ms ease;
+  }
+  .neo-press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-lg);
+  }
+  .neo-press:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  /* Small mono chip for technologies and categories */
+  .neo-chip {
+    @apply inline-flex items-center rounded-base border-2 border-border bg-bw px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-fg;
+  }
+
+  /* Highlighter-pen underline for a word in a heading */
+  .mark {
+    background: linear-gradient(transparent 58%, var(--main) 58%, var(--main) 92%, transparent 92%);
+    padding: 0 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Dotted grid backdrop */
+  .grid-paper {
+    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 18%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Kept for older markup: now a flat bordered surface */
+  .glass {
+    @apply border-2 border-border bg-bw shadow-brutal;
+  }
+}
+
+/* ───────────────────────── Articles ─────────────────────────
+   Read-more article typography (see components/ui/Article.tsx) */
 .article {
-  @apply text-base leading-relaxed sm:text-lg;
+  @apply text-base leading-[1.75] text-fg/90 sm:text-lg;
 }
 .article > * + * {
   @apply mt-5;
 }
 .article h2 {
-  @apply mt-12 font-heading text-xl sm:text-2xl;
+  @apply mt-14 font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl;
 }
 .article h3 {
-  @apply mt-8 font-heading text-lg sm:text-xl;
+  @apply mt-10 font-display text-lg font-bold text-fg sm:text-xl;
 }
 .article ul {
-  @apply list-disc space-y-2 pl-6;
+  @apply list-disc space-y-2 pl-6 marker:text-fg;
 }
 .article ol {
-  @apply list-decimal space-y-2 pl-6;
+  @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-sm;
 }
 .article strong {
-  @apply font-heading text-fg;
+  @apply font-semibold text-fg;
 }
 .article a {
-  @apply font-heading text-main underline underline-offset-4 hover:opacity-80 transition-opacity;
+  @apply font-semibold text-fg underline decoration-main decoration-[3px] underline-offset-4 hover:bg-main;
 }
 .article :not(pre) > code {
-  @apply rounded-md bg-bw px-1.5 py-0.5 font-mono text-[0.85em] text-fg;
-  border: 1px solid var(--border);
+  @apply rounded-base border-2 border-border bg-soft px-1.5 py-0.5 font-mono text-[0.82em] text-fg;
 }
 .article blockquote {
-  @apply rounded-xl p-4 text-fg;
-  border-left: 4px solid var(--main);
-  background: var(--main-glow);
+  @apply rounded-card border-2 border-border bg-main p-5 font-medium text-main-fg shadow-brutal-sm;
 }
 /* Wide tables scroll inside their frame instead of widening the page on phones */
 .article .table-scroll {
-  @apply rounded-xl overflow-x-auto bg-bw shadow-sm;
-  border: 1px solid var(--border);
+  @apply overflow-x-auto rounded-card border-2 border-border bg-bw shadow-brutal-sm;
 }
 .article table {
   @apply w-full border-separate border-spacing-0 text-sm;
 }
 .article th {
-  @apply bg-bw px-4 py-3 text-left font-heading text-fg;
-  border-bottom: 1px solid var(--border);
+  @apply border-b-2 border-border bg-soft px-4 py-3 text-left font-display font-bold text-fg;
 }
 .article td {
-  @apply px-4 py-3 align-top;
-  border-bottom: 1px solid var(--border);
+  @apply border-b border-border/30 px-4 py-3 align-top;
 }
 .article tr:last-child td {
   border-bottom: 0;
 }
+
+/* ───────────────────────── Motion ───────────────────────── */
 
 /* Page entrance: children of .reveal fade up in sequence, once.
    Animates `translate`, not `transform`, so hover presses still work afterwards. */
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 8px;
+    translate: 0 10px;
   }
   to {
     opacity: 1;
@@ -188,7 +229,7 @@
 }
 
 .reveal > * {
-  animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .reveal > :nth-child(2) { animation-delay: 60ms; }
 .reveal > :nth-child(3) { animation-delay: 120ms; }
@@ -200,7 +241,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    translate: 0 24px;
+    translate: 0 20px;
   }
   to {
     opacity: 1;
@@ -213,7 +254,7 @@
     opacity: 0;
   }
   .reveal-on-scroll[data-revealed] {
-    animation: rise-in 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+    animation: rise-in 550ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
   }
 }
 
@@ -227,11 +268,27 @@
   opacity: 0;
 }
 
+/* Mobile menu drop */
+.drop-enter-active,
+.drop-leave-active {
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+.drop-enter-from,
+.drop-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .reveal > * {
+    animation: none;
+  }
+  .animate-marquee {
     animation: none;
   }
 }

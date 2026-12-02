@@ -2,14 +2,16 @@ import Link from 'next/link'
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Variant = 'main' | 'neutral'
+type Variant = 'main' | 'neutral' | 'ink'
 
+// Flat block with an ink border and a hard shadow; lifts on hover, sinks on press.
 const base =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-center text-sm font-heading sm:text-base transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-base border-2 border-border px-5 py-2.5 text-center text-sm font-semibold shadow-brutal-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  main: 'bg-main text-white shadow-md shadow-main/20 hover:shadow-lg hover:shadow-main/30 hover:-translate-y-0.5 border border-main/30',
-  neutral: 'bg-bw text-fg border border-border/80 shadow-sm hover:border-main/50 hover:bg-main/5 hover:-translate-y-0.5',
+  main: 'bg-main text-main-fg',
+  neutral: 'bg-bw text-fg hover:bg-soft',
+  ink: 'bg-fg text-bg',
 }
 
 export const buttonClass = (variant: Variant = 'neutral', className?: string) => cn(base, variants[variant], className)

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Search, X } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
-import { buttonClass } from '@/components/ui/Button'
+import { FilterBar } from '@/components/ui/FilterBar'
 import { Card } from '@/components/ui/Card'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Tag } from '@/components/ui/Tag'
@@ -162,10 +162,10 @@ export function ReadMoreList({
   return (
     <div>
       {heading && (
-        <div className="mb-8">
-          <h2 className="font-heading text-xl sm:text-2xl">{t('nav.readMore')}</h2>
-          <p className="mt-2 sm:text-lg">{t('blog.subtitle')}</p>
-        </div>
+        <header className="mb-8 border-b-2 border-border pb-5">
+          <h2 className="t-h2">{t('nav.readMore')}</h2>
+          <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
+        </header>
       )}
 
       <div className="relative">
@@ -176,13 +176,13 @@ export function ReadMoreList({
           onChange={event => setSearchQuery(event.target.value)}
           placeholder="Search posts..."
           aria-label="Search posts"
-          className="neo w-full bg-bw py-3 pl-12 pr-12 text-sm text-fg placeholder:text-fg placeholder:opacity-60 sm:text-base"
+          className="w-full rounded-card border-2 border-border bg-bw py-3.5 pl-12 pr-12 text-base text-fg shadow-brutal-sm outline-none transition-shadow placeholder:text-muted focus:shadow-brutal focus-visible:outline-none"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-base border-2 border-transparent p-1 transition-colors hover:border-border"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-base border-2 border-transparent p-1 transition-colors hover:border-border hover:bg-main hover:text-main-fg"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -190,28 +190,25 @@ export function ReadMoreList({
         )}
       </div>
 
-      <p className="mb-3 mt-6 text-sm font-heading">Categories</p>
-      <div className="flex flex-wrap gap-2">
-        {categories.map(tab => (
-          <button
-            key={tab.value}
-            type="button"
-            onClick={() => onCategoryChange?.(tab.value)}
-            aria-pressed={category === tab.value}
-            className={buttonClass(category === tab.value ? 'main' : 'neutral', 'px-3 py-1.5 text-sm sm:text-sm')}
-          >
-            {t(tab.label)}
-          </button>
-        ))}
-      </div>
+      <p className="t-label mb-3 mt-8">Categories</p>
+      <FilterBar
+        label="Categories"
+        options={categories.map(tab => ({ value: tab.value, label: t(tab.label) }))}
+        active={category}
+        onChange={onCategoryChange}
+      />
 
-      <div className="mt-10 flex flex-col gap-5">
+      <p className="t-label mt-10">
+        {String(filteredPosts.length).padStart(2, '0')} / {String(posts.length).padStart(2, '0')}
+      </p>
+
+      <div className="mt-4 flex flex-col gap-5">
         {filteredPosts.map(post => {
           const meta = metaFor(post.category)
           return (
-            <PostLink key={post.id} post={post} className="neo neo-press reveal-on-scroll flex gap-4 bg-bw p-4 text-fg sm:p-5">
+            <PostLink key={post.id} post={post} className="neo neo-press reveal-on-scroll flex gap-4 p-5 text-fg sm:gap-5 sm:p-6">
               <span
-                className="neo flex h-12 w-12 flex-shrink-0 items-center justify-center sm:h-14 sm:w-14"
+                className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-base border-2 border-border sm:h-14 sm:w-14"
                 style={{ background: meta.background }}
                 aria-hidden="true"
               >
@@ -220,13 +217,13 @@ export function ReadMoreList({
                 </svg>
               </span>
               <span className="block min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-x-2 text-xs">
-                  <span className="font-heading">{post.category}</span>
+                <span className="t-label flex flex-wrap items-center gap-x-2">
+                  <span className="text-fg">{post.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{post.date}</span>
                 </span>
-                <TitleTag className="mt-1 font-heading text-lg sm:text-xl">{post.title}</TitleTag>
-                <span className="mt-2 line-clamp-2 block text-sm sm:text-base">{post.excerpt}</span>
+                <TitleTag className="t-h3 mt-2">{post.title}</TitleTag>
+                <span className="mt-2 line-clamp-2 block text-sm leading-relaxed text-muted sm:text-base">{post.excerpt}</span>
                 <span className="mt-3 flex flex-wrap gap-2">
                   {post.tags.map(tag => (
                     <Tag key={tag}>{tag}</Tag>
@@ -239,8 +236,8 @@ export function ReadMoreList({
       </div>
 
       {filteredPosts.length === 0 && (
-        <Card className="py-12 text-center sm:py-12">
-          <p className="text-lg">{t('blog.noResults')}</p>
+        <Card press={false} className="mt-4 py-12 text-center sm:py-12">
+          <p className="t-lead">{t('blog.noResults')}</p>
         </Card>
       )}
     </div>

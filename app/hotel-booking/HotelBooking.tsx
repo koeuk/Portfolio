@@ -95,13 +95,13 @@ export function HotelBooking() {
         title="Hotel Booking"
         subtitle="Hotel Booking System"
         actions={
-          <span className="neo-chip px-3 py-1.5 font-heading text-sm">2025 - 2026</span>
+          <span className="neo-chip px-3 py-2 text-xs">2025 - 2026</span>
         }
       />
 
-      <div className="mb-12 flex flex-wrap gap-3">
+      <div className="mb-12 flex flex-wrap gap-2">
         {techStack.map(technology => (
-          <Tag key={technology} className="px-3 py-1 text-sm">
+          <Tag key={technology} className="px-2.5 py-1 text-xs">
             {technology}
           </Tag>
         ))}
@@ -109,9 +109,9 @@ export function HotelBooking() {
 
       <dl className="reveal-on-scroll mb-16 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         {stats.map(stat => (
-          <div key={stat.label} className="flex flex-col-reverse rounded-2xl border border-border/70 bg-bw p-4 text-center shadow-sm sm:p-5 hover:border-main/50 transition-all">
-            <dt className="mt-1 text-xs sm:text-sm text-muted">{stat.label}</dt>
-            <dd className="font-heading text-2xl sm:text-3xl text-main">{stat.value}</dd>
+          <div key={stat.label} className="neo flex flex-col-reverse p-5">
+            <dt className="mt-2 text-sm text-muted">{stat.label}</dt>
+            <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -121,13 +121,13 @@ export function HotelBooking() {
           {features.map(feature => (
             <Card key={feature.title}>
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-main/30 bg-main/10 text-lg text-main shadow-sm"
+                className="flex h-11 w-11 items-center justify-center rounded-base border-2 border-border bg-main text-xl text-main-fg"
                 aria-hidden="true"
               >
                 {feature.icon}
               </span>
-              <h3 className="mt-4 font-heading text-lg sm:text-xl">{feature.title}</h3>
-              <p className="mt-2 leading-relaxed">{feature.description}</p>
+              <h3 className="mt-4 t-h3">{feature.title}</h3>
+              <p className="mt-2 leading-relaxed text-fg/80">{feature.description}</p>
             </Card>
           ))}
         </div>
@@ -136,7 +136,7 @@ export function HotelBooking() {
       <Section title="Database Schema">
         <ul className="flex flex-wrap gap-3">
           {tables.map(table => (
-            <li key={table} className="rounded-xl border border-border/70 bg-bw px-3 py-1.5 font-mono text-sm shadow-sm">
+            <li key={table} className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-sm">
               {table}
             </li>
           ))}
@@ -148,10 +148,10 @@ export function HotelBooking() {
           <Tag>REST API</Tag>
           <span className="text-sm">v1</span>
         </div>
-        <h2 id="hotel-api" className="mt-3 font-heading text-xl sm:text-2xl">
+        <h2 id="hotel-api" className="mt-3 t-h2">
           34 API Endpoints
         </h2>
-        <p className="mt-2 leading-relaxed">
+        <p className="mt-2 leading-relaxed text-fg/80">
           Authentication, Hotels, Rooms, Bookings, Payments, Reviews, Coupons, Notifications, Profile
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -175,12 +175,12 @@ export function HotelBooking() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {integrations.map(integration => (
             <Card key={integration.name} className="flex items-center gap-4">
-              <span className="text-2xl" aria-hidden="true">
+              <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-base border-2 border-border bg-soft text-xl" aria-hidden="true">
                 {integration.icon}
               </span>
               <div>
-                <p className="font-heading">{integration.name}</p>
-                <p className="text-sm">{integration.description}</p>
+                <p className="font-display font-bold">{integration.name}</p>
+                <p className="text-sm text-muted">{integration.description}</p>
               </div>
             </Card>
           ))}

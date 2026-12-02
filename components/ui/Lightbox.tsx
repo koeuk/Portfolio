@@ -108,9 +108,9 @@ function LightboxStage() {
             className="neo pointer-events-auto absolute inset-0 m-auto max-h-full max-w-full bg-bw"
           />
         </div>
-        <figcaption className="neo pointer-events-auto max-w-full bg-bw px-3 py-1.5 text-center text-sm">
+        <figcaption className="pointer-events-auto max-w-full rounded-base border-2 border-border bg-bw px-3 py-1.5 text-center text-sm shadow-brutal-sm">
           {image.caption && <>{image.caption} · </>}
-          <span className="font-heading tabular-nums">
+          <span className="font-mono font-semibold tabular-nums">
             {index + 1} / {images.length}
           </span>
         </figcaption>

@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { Section } from '@/components/ui/Section'
-import { Tag } from '@/components/ui/Tag'
 import { useData, type Skill } from '@/lib/data'
 import { useSkillIcons } from '@/lib/skill-icons'
 
@@ -22,11 +22,7 @@ const skillLinkMap: Record<string, string> = {
   'VS Code': '/read-more/learn-vscode',
 }
 
-const categories: { key: Skill['category']; emoji: string }[] = [
-  { key: 'frontend', emoji: '🎨' },
-  { key: 'backend', emoji: '🖥' },
-  { key: 'tools', emoji: '🛠' },
-]
+const categories: Skill['category'][] = ['frontend', 'backend', 'tools']
 
 export function AllSkills() {
   const { skills } = useData()
@@ -35,41 +31,51 @@ export function AllSkills() {
 
   return (
     <div className="[&>*:last-child]:mb-0">
-      <PageHeader backHref="/#skills" backLabel={t('skills.backHome')} title={t('skills.all')} />
+      <PageHeader
+        backHref="/#skills"
+        backLabel={t('skills.backHome')}
+        eyebrow={`${String(skills.length).padStart(2, '0')} ${t('nav.skills')}`}
+        title={t('skills.all')}
+        lead={t('skills.subtitle')}
+      />
 
-      {categories.map(category => {
-        const categorySkills = skills.filter(skill => skill.category === category.key)
+      {categories.map((category, categoryIndex) => {
+        const categorySkills = skills.filter(skill => skill.category === category)
         if (categorySkills.length === 0) return null
 
         return (
           <Section
-            key={category.key}
-            title={
-              <span className="flex items-center gap-3">
-                <span
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-main/30 bg-main/10 text-lg shadow-sm"
-                  aria-hidden="true"
-                >
-                  {category.emoji}
-                </span>
-                {t(`skills.${category.key}`)}
-              </span>
-            }
+            key={category}
+            index={String(categoryIndex + 1).padStart(2, '0')}
+            eyebrow={`${categorySkills.length} ${t('nav.skills')}`}
+            title={t(`skills.${category}`)}
+            className="sm:mb-20"
           >
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {categorySkills.map(skill => (
                 <Link
                   key={skill.name}
                   href={skillLinkMap[skill.name] ?? '/read-more'}
-                  className="neo neo-press reveal-on-scroll flex flex-col items-center gap-3 rounded-2xl border border-border/70 bg-bw p-4 text-center sm:p-5 shadow-sm hover:border-main/50 hover:shadow-lg transition-all duration-300"
+                  className="neo neo-press reveal-on-scroll group relative flex flex-col gap-5 p-5"
                 >
+                  <ArrowUpRight
+                    className="absolute right-4 top-4 h-4 w-4 text-muted transition-colors group-hover:text-fg"
+                    aria-hidden
+                  />
                   <span
-                    className="h-12 w-12 [&_svg]:h-full [&_svg]:w-full transition-transform duration-300 group-hover:scale-110"
+                    className="h-11 w-11 [&_svg]:h-full [&_svg]:w-full"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{ __html: getIcon(skill.name) }}
                   />
-                  <span className="font-heading">{skill.name}</span>
-                  <Tag className="bg-main text-white">{t(`skills.${skill.category}`)}</Tag>
+                  <span className="mt-auto">
+                    <span className="block font-display text-base font-bold leading-tight sm:text-lg">{skill.name}</span>
+                    <span className="mt-2 flex items-center gap-2">
+                      <span className="block h-2 flex-1 overflow-hidden rounded-[2px] border-2 border-border bg-bw">
+                        <span className="block h-full bg-main" style={{ width: `${skill.level}%` }} />
+                      </span>
+                      <span className="font-mono text-[11px] tabular-nums text-muted">{skill.level}%</span>
+                    </span>
+                  </span>
                 </Link>
               ))}
             </div>

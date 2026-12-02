@@ -2,8 +2,8 @@ import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 /**
- * The centred column. `page` (750px) is the template's width and the default;
- * `wide` (1000px) is for screenshot galleries and dense grids.
+ * The centred column. `page` (820px) is the reading width and the default;
+ * `wide` (1200px) is for the home page, galleries and dense grids.
  */
 export function Container({
   as: Tag = 'div',
@@ -17,6 +17,6 @@ export function Container({
   children: ReactNode
 }) {
   return (
-    <Tag className={cn('mx-auto w-full px-5', wide ? 'max-w-wide' : 'max-w-page', className)}>{children}</Tag>
+    <Tag className={cn('mx-auto w-full px-5 sm:px-8', wide ? 'max-w-wide' : 'max-w-page', className)}>{children}</Tag>
   )
 }

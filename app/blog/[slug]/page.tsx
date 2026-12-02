@@ -46,7 +46,7 @@ export default async function BlogEntryPage({ params }: { params: Params }) {
         }
       />
 
-      <div className="mb-10 flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-main/30 bg-gradient-to-br from-main/15 via-bw to-main/5 shadow-sm">
+      <div className="neo grid-paper mb-12 flex aspect-[2/1] items-center justify-center overflow-hidden bg-main">
         {post.image ? (
           <img src={post.image} alt={post.title} className="h-full w-full object-cover" />
         ) : (
@@ -64,9 +64,9 @@ export default async function BlogEntryPage({ params }: { params: Params }) {
         ))}
       </article>
 
-      <div className="mt-12 flex flex-wrap gap-2 border-t border-border/60 pt-8">
+      <div className="mt-14 flex flex-wrap gap-2 border-t-2 border-border pt-8">
         {post.tags.map(tag => (
-          <Tag key={tag} className="px-3 py-1 text-sm">
+          <Tag key={tag} className="px-2.5 py-1 text-xs">
             #{tag}
           </Tag>
         ))}

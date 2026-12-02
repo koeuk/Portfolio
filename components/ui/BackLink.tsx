@@ -10,7 +10,7 @@ import { buttonClass } from '@/components/ui/Button'
 export function BackLink({ href = '/', children }: { href?: string; children?: ReactNode }) {
   const { t } = useI18n()
   return (
-    <Link href={href} className={buttonClass('neutral', 'px-3 py-1.5 text-sm sm:text-sm')}>
+    <Link href={href} className={buttonClass('neutral', 'px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider')}>
       <ArrowLeft className="h-4 w-4" aria-hidden />
       {children ?? t('common.back')}
     </Link>

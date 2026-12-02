@@ -140,21 +140,21 @@ export function MusicContent() {
         }}
       />
 
-      <Section title="Now Playing" className="mb-12">
-        <div className="neo neo-press reveal-on-scroll rounded-2xl border border-main/40 bg-gradient-to-br from-main/15 via-bw to-main/5 p-4 text-fg shadow-md sm:p-5">
+      <Section index="01" eyebrow="Player" title="Now Playing" className="sm:mb-20">
+        <div className="neo reveal-on-scroll p-5 text-fg shadow-brutal-lg sm:p-6">
           <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl shadow-md" style={swatch(nowPlaying)}>
+            <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-base border-2 border-border" style={swatch(nowPlaying)}>
               <Music className="h-8 w-8" aria-hidden />
               {isPlaying && (
                 <span
-                  className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full ring-2 ring-bw bg-emerald-500"
+                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full border-2 border-border bg-success"
                   aria-hidden="true"
                 />
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-heading text-lg sm:text-xl">{nowPlaying.title}</p>
-              <p className="truncate text-sm">{nowPlaying.artist}</p>
+              <p className="t-h3 truncate">{nowPlaying.title}</p>
+              <p className="truncate text-sm text-muted">{nowPlaying.artist}</p>
               {nowPlaying.album && <p className="mt-0.5 text-xs">{nowPlaying.album}</p>}
             </div>
           </div>
@@ -168,11 +168,11 @@ export function MusicContent() {
               aria-valuemax={100}
               aria-valuenow={Math.round(progressPercent)}
               onClick={onSeek}
-              className="relative h-2.5 cursor-pointer overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800"
+              className="relative h-3.5 cursor-pointer overflow-hidden rounded-[3px] border-2 border-border bg-bw"
             >
-              <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-main to-indigo-400" style={{ width: `${progressPercent}%` }} />
+              <div className="absolute inset-y-0 left-0 bg-main" style={{ width: `${progressPercent}%` }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-xs tabular-nums">
+            <div className="mt-2 flex justify-between font-mono text-xs tabular-nums text-muted">
               <span>{formatTime(currentTime)}</span>
               <span>{formatTime(duration)}</span>
             </div>
@@ -192,7 +192,7 @@ export function MusicContent() {
               type="button"
               onClick={togglePlay}
               disabled={!currentSrc}
-              className={buttonClass('neutral', 'h-14 w-14 px-0 py-0')}
+              className={buttonClass('main', 'h-14 w-14 px-0 py-0')}
               aria-label="Play / pause"
             >
               {isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
@@ -208,12 +208,12 @@ export function MusicContent() {
           </div>
 
           {currentTrackId === null ? (
-            <p className="mt-4 text-center text-xs">Tap a track below to play</p>
+            <p className="t-label mt-5 text-center">Tap a track below to play</p>
           ) : !currentSrc ? (
-            <p className="mt-4 text-center text-xs">No audio file linked yet for this track.</p>
+            <p className="t-label mt-5 text-center">No audio file linked yet for this track.</p>
           ) : (
             errorMessage && (
-              <p className="mt-4 rounded-xl border border-border/70 bg-bw px-3 py-1.5 text-center text-xs text-fg shadow-sm">
+              <p className="mt-5 rounded-base border-2 border-border bg-main px-3 py-1.5 text-center text-xs font-semibold text-main-fg">
                 {errorMessage}
               </p>
             )
@@ -221,7 +221,7 @@ export function MusicContent() {
         </div>
       </Section>
 
-      <Section title="Playlist" aside={`${tracks.length} tracks`} className="mb-12">
+      <Section index="02" eyebrow={`${tracks.length} tracks`} title="Playlist" className="sm:mb-20">
         <ul className="flex flex-col gap-3">
           {tracks.map(track => {
             const current = isCurrent(track)
@@ -233,21 +233,21 @@ export function MusicContent() {
                   onClick={() => play(track)}
                   aria-current={current ? 'true' : undefined}
                   className={cn(
-                    'neo neo-press group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200',
-                    current ? 'border-main/50 bg-main/10 text-fg shadow-sm' : 'bg-bw text-fg border border-border/70 hover:border-main/40',
+                    'neo neo-press group flex w-full items-center gap-4 p-3 text-left sm:px-4',
+                    current ? 'bg-main text-main-fg' : 'bg-bw text-fg',
                   )}
                 >
                   <span
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl shadow-sm text-sm font-heading"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-base border-2 border-border font-display text-sm font-bold"
                     style={swatch(track)}
                   >
                     {playing ? <AudioLines className="h-5 w-5" aria-label="Playing" /> : track.title.charAt(0)}
                   </span>
                   <span className="block min-w-0 flex-1">
-                    <span className="block truncate font-heading text-sm sm:text-base">{track.title}</span>
-                    <span className="block truncate text-xs sm:text-sm">{track.artist}</span>
+                    <span className="block truncate font-display text-sm font-bold sm:text-base">{track.title}</span>
+                    <span className="block truncate text-xs opacity-70 sm:text-sm">{track.artist}</span>
                   </span>
-                  <span className="text-xs tabular-nums">{track.duration}</span>
+                  <span className="font-mono text-xs tabular-nums">{track.duration}</span>
                   <span
                     className={cn('transition-opacity', playing ? 'opacity-100' : 'opacity-0 group-hover:opacity-100')}
                     aria-hidden="true"
@@ -261,10 +261,10 @@ export function MusicContent() {
         </ul>
       </Section>
 
-      <Section title="Vibe" className="mb-0">
+      <Section index="03" eyebrow="Mood" title="Vibe" className="mb-0 sm:mb-0">
         <div className="flex flex-wrap gap-2">
           {vibeTags.map(tag => (
-            <Tag key={tag}>{tag}</Tag>
+            <Tag key={tag} className="px-2.5 py-1 text-xs">{tag}</Tag>
           ))}
         </div>
       </Section>

@@ -21,15 +21,15 @@ export function CvViewer({ open, onClose }: { open: boolean; onClose: () => void
 
       <Transition name="cv-slide" show={open}>
         <aside
-          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col border-l border-border/70 bg-bg shadow-2xl sm:w-[min(92vw,900px)]"
+          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col border-l-2 border-border bg-bg sm:w-[min(92vw,900px)]"
           role="dialog"
           aria-modal="true"
           aria-label={t('cv.title')}
         >
-          <header className="flex items-center justify-between gap-3 border-b border-border/60 bg-bw/90 backdrop-blur-md px-4 py-4 text-fg sm:px-6">
+          <header className="flex items-center justify-between gap-3 border-b-2 border-border bg-bw px-4 py-4 text-fg sm:px-6">
             <div className="min-w-0">
-              <p className="text-xs font-heading uppercase tracking-widest text-main">{t('cv.eyebrow')}</p>
-              <h2 className="truncate text-lg font-heading sm:text-xl">{t('cv.title')}</h2>
+              <p className="t-label">{t('cv.eyebrow')}</p>
+              <h2 className="t-h3 mt-1 truncate">{t('cv.title')}</h2>
             </div>
             <div className="flex flex-shrink-0 items-center gap-3">
               <a

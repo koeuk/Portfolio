@@ -166,7 +166,7 @@ export function PosRetail() {
         }
         actions={
           <>
-            <span className="neo-chip px-3 py-1.5 font-heading text-sm">2026</span>
+            <span className="neo-chip px-3 py-2 text-xs">2026</span>
             <Button href={liveUrl} variant="main">
               <ExternalLink className="h-4 w-4" />
               Live Demo
@@ -179,9 +179,9 @@ export function PosRetail() {
         }
       />
 
-      <div className="mb-12 flex flex-wrap gap-3">
+      <div className="mb-12 flex flex-wrap gap-2">
         {techStack.map(technology => (
-          <Tag key={technology} className="px-3 py-1 text-sm">
+          <Tag key={technology} className="px-2.5 py-1 text-xs">
             {technology}
           </Tag>
         ))}
@@ -189,9 +189,9 @@ export function PosRetail() {
 
       <dl className="reveal-on-scroll mb-16 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         {stats.map(stat => (
-          <div key={stat.label} className="flex flex-col-reverse rounded-2xl border border-border/70 bg-bw p-4 text-center shadow-sm sm:p-5 hover:border-main/50 transition-all">
-            <dt className="mt-1 text-xs sm:text-sm text-muted">{stat.label}</dt>
-            <dd className="font-heading text-2xl sm:text-3xl text-main">{stat.value}</dd>
+          <div key={stat.label} className="neo flex flex-col-reverse p-5">
+            <dt className="mt-2 text-sm text-muted">{stat.label}</dt>
+            <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -201,13 +201,13 @@ export function PosRetail() {
           {features.map(feature => (
             <Card key={feature.title}>
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-main/30 bg-main/10 text-lg text-main shadow-sm"
+                className="flex h-11 w-11 items-center justify-center rounded-base border-2 border-border bg-main text-xl text-main-fg"
                 aria-hidden="true"
               >
                 {feature.icon}
               </span>
-              <h3 className="mt-4 font-heading text-lg sm:text-xl">{feature.title}</h3>
-              <p className="mt-2 leading-relaxed">{feature.description}</p>
+              <h3 className="mt-4 t-h3">{feature.title}</h3>
+              <p className="mt-2 leading-relaxed text-fg/80">{feature.description}</p>
             </Card>
           ))}
         </div>
@@ -217,8 +217,8 @@ export function PosRetail() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {architecture.map(layer => (
             <Card key={layer.title}>
-              <h3 className="text-sm font-heading uppercase tracking-widest text-main">{layer.title}</h3>
-              <p className="mt-2 leading-relaxed">{layer.description}</p>
+              <h3 className="t-label text-fg">{layer.title}</h3>
+              <p className="mt-2 leading-relaxed text-fg/80">{layer.description}</p>
             </Card>
           ))}
         </div>
@@ -227,7 +227,7 @@ export function PosRetail() {
       <Section title="Core Models">
         <ul className="flex flex-wrap gap-3">
           {tables.map(table => (
-            <li key={table} className="rounded-xl border border-border/70 bg-bw px-3 py-1.5 font-mono text-sm shadow-sm">
+            <li key={table} className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-sm">
               {table}
             </li>
           ))}
@@ -239,7 +239,7 @@ export function PosRetail() {
           <Tag>TOKEN API</Tag>
           <span className="text-sm">documented with Scribe</span>
         </div>
-        <h2 id="pos-api" className="mt-3 font-heading text-xl sm:text-2xl">
+        <h2 id="pos-api" className="mt-3 t-h2">
           REST API for integrators
         </h2>
         <p className="mt-2 max-w-page leading-relaxed">
@@ -257,7 +257,7 @@ export function PosRetail() {
 
       {galleries.map((group, groupIndex) => (
         <Section key={group.title} title={`Screenshots — ${group.title}`}>
-          <p className="-mt-4 mb-8 max-w-page">{group.description}</p>
+          <p className="-mt-4 mb-8 max-w-page text-muted">{group.description}</p>
           <ScreenshotGrid
             images={groupImages[groupIndex]}
             narrow={group.narrow}
@@ -268,13 +268,13 @@ export function PosRetail() {
 
       <Card as="section" className="flex flex-col justify-between gap-6 md:flex-row md:items-center" aria-labelledby="pos-source">
         <div className="min-w-0">
-          <h2 id="pos-source" className="font-heading text-xl sm:text-2xl">
+          <h2 id="pos-source" className="t-h2">
             Source code
           </h2>
-          <p className="mt-2 leading-relaxed">
+          <p className="mt-2 leading-relaxed text-fg/80">
             The full Laravel + Vue codebase, migrations, seeders, tests and API docs are public on GitHub.
           </p>
-          <p className="mt-2 break-all font-mono text-sm">{githubUrl.replace('https://', '')}</p>
+          <p className="mt-3 break-all font-mono text-sm text-muted">{githubUrl.replace('https://', '')}</p>
         </div>
         <Button href={githubUrl} variant="main" className="flex-shrink-0">
           <GitHubIcon />

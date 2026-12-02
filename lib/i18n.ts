@@ -950,6 +950,17 @@ const translations: Translations = {
     km: "បង្កើតដោយ Next.js, React & Tailwind CSS",
     zh: "使用 Next.js, React & Tailwind CSS 构建",
   },
+  "footer.ctaEyebrow": { en: "Get in touch", km: "ទាក់ទងមកខ្ញុំ", zh: "联系我" },
+  "footer.ctaTitle": {
+    en: "Have a project in mind? Let's build it together.",
+    km: "មានគម្រោងក្នុងចិត្តមែនទេ? តោះបង្កើតវាជាមួយគ្នា។",
+    zh: "有项目想法吗？让我们一起实现它。",
+  },
+  "footer.email": { en: "Send an email", km: "ផ្ញើអ៊ីមែល", zh: "发送邮件" },
+  "footer.telegram": { en: "Message on Telegram", km: "ផ្ញើសារតាម Telegram", zh: "Telegram 联系" },
+  "hero.basedIn": { en: "Based in", km: "រស់នៅ", zh: "所在地" },
+  "hero.localTime": { en: "Local time", km: "ម៉ោងក្នុងស្រុក", zh: "当地时间" },
+  "hero.status": { en: "Status", km: "ស្ថានភាព", zh: "状态" },
 
   // Project descriptions
   "project.ecommerce.title": {

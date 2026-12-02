@@ -63,7 +63,7 @@ export function Gallery({
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
     >
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm">
+      <div className="neo relative aspect-video overflow-hidden">
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -88,7 +88,7 @@ export function Gallery({
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
-            <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-border/70 bg-bw/90 backdrop-blur-md px-3 py-0.5 text-xs font-heading tabular-nums shadow-sm">
+            <span className="pointer-events-none absolute bottom-3 right-3 rounded-base border-2 border-border bg-bw px-2 py-0.5 font-mono text-xs font-semibold tabular-nums">
               {current + 1} / {count}
             </span>
           </>
@@ -114,10 +114,10 @@ export function Gallery({
                 aria-label={thumb.alt}
                 aria-current={thumbIndex === current}
                 className={cn(
-                  'h-16 w-28 flex-shrink-0 snap-center overflow-hidden rounded-xl border bg-bw transition-all duration-200 sm:h-20 sm:w-32',
+                  'h-16 w-28 flex-shrink-0 snap-center overflow-hidden rounded-base border-2 border-border bg-bw transition-[opacity,box-shadow,transform] duration-150 sm:h-20 sm:w-32',
                   thumbIndex === current
-                    ? 'border-main ring-2 ring-main/30 shadow-md opacity-100 scale-105'
-                    : 'border-border/60 opacity-60 hover:opacity-100',
+                    ? 'opacity-100 shadow-brutal-sm -translate-y-0.5 outline outline-2 outline-offset-2 outline-main'
+                    : 'opacity-50 hover:opacity-100',
                 )}
               >
                 <img src={thumb.src} alt="" className="h-full w-full object-cover object-top" loading="lazy" />
@@ -164,10 +164,10 @@ export function ScreenshotGrid({
           key={image.src}
           type="button"
           onClick={() => onOpen(index)}
-          className="neo neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-border/70 bg-bw text-left shadow-sm hover:border-main/50 hover:shadow-lg transition-all duration-300"
+          className="neo neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden text-left"
         >
           <img src={image.src} alt={image.alt} className="block h-auto w-full" loading="lazy" />
-          {image.caption && <span className="block border-t border-border/60 px-4 py-2 text-sm text-fg/90">{image.caption}</span>}
+          {image.caption && <span className="block border-t-2 border-border px-4 py-2.5 text-sm text-fg/90">{image.caption}</span>}
         </button>
       ))}
     </div>

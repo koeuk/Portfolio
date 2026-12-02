@@ -69,7 +69,7 @@ export function ExperienceDetail({ id }: { id: string }) {
         subtitle={t(`experience.${id}.company`)}
         actions={
           <>
-            <span className="neo-chip px-3 py-1.5 font-heading text-sm">
+            <span className="neo-chip px-3 py-2 text-xs">
               {experience.period}
             </span>
             {experience.githubUrl && (
@@ -102,19 +102,19 @@ export function ExperienceDetail({ id }: { id: string }) {
 
       {experience.demoLogin && (
         <Card as="section" className="mb-16" aria-labelledby="demo-account">
-          <h2 id="demo-account" className="font-heading text-lg sm:text-xl">
+          <h2 id="demo-account" className="t-h2">
             {t('experience.demo.title')}
           </h2>
-          <p className="mt-2 leading-relaxed">{t('experience.demo.note')}</p>
+          <p className="mt-2 leading-relaxed text-fg/80">{t('experience.demo.note')}</p>
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row">
             {demoFields.map(field => (
               <div
                 key={field.key}
-                className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-border/70 bg-bg px-3.5 py-2.5 shadow-sm"
+                className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-base border-2 border-border bg-bg px-4 py-3"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-heading uppercase tracking-widest">{t(`experience.demo.${field.key}`)}</p>
+                  <p className="t-label">{t(`experience.demo.${field.key}`)}</p>
                   <p className="truncate font-mono">{field.value}</p>
                 </div>
                 <button
@@ -145,14 +145,14 @@ export function ExperienceDetail({ id }: { id: string }) {
       )}
 
       <Section title="Role & Responsibility">
-        <p className="text-base leading-relaxed sm:text-lg">{t(`experience.${id}.description`)}</p>
+        <p className="t-lead max-w-3xl">{t(`experience.${id}.description`)}</p>
       </Section>
 
       <Section title="Impact & Achievements">
-        <ul className="flex flex-col gap-3 leading-relaxed sm:text-lg">
+        <ul className="flex flex-col gap-4 text-base leading-relaxed sm:text-lg">
           {impactPoints.map(point => (
             <li key={point} className="flex items-start gap-3">
-              <span className="mt-[0.5em] h-2 w-2 flex-shrink-0 rounded-full bg-main" aria-hidden="true" />
+              <span className="mt-[0.45em] h-3 w-3 flex-shrink-0 rotate-45 border-2 border-border bg-main" aria-hidden="true" />
               {point}
             </li>
           ))}
@@ -162,7 +162,7 @@ export function ExperienceDetail({ id }: { id: string }) {
       <Section title="Tech Stack">
         <div className="flex flex-wrap gap-3">
           {experience.technologies.map(technology => (
-            <Tag key={technology} className="px-3 py-1 text-sm">
+            <Tag key={technology} className="px-2.5 py-1 text-xs">
               {technology}
             </Tag>
           ))}
@@ -174,13 +174,13 @@ export function ExperienceDetail({ id }: { id: string }) {
           <div className="flex flex-col gap-6">
             {section.items.map(category => (
               <Card key={category.id}>
-                <h3 className="font-heading text-lg sm:text-xl">
+                <h3 className="t-h3">
                   {t(`experience.${id}.${section.id}.${category.id}.label`)}
                 </h3>
                 {category.subheading && (
-                  <p className="mt-2 font-heading text-sm leading-relaxed sm:text-base">{category.subheading}</p>
+                  <p className="mt-2 text-sm font-semibold leading-relaxed text-muted sm:text-base">{category.subheading}</p>
                 )}
-                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-fg/85 marker:text-fg">
                   {category.points.map(point => (
                     <li key={point}>{t(`experience.${id}.${section.id}.${category.id}.${point}`)}</li>
                   ))}
@@ -200,15 +200,15 @@ export function ExperienceDetail({ id }: { id: string }) {
 
       {experience.keyDifferences && (
         <Section title={t(`experience.${id}.key_differences.title`)}>
-          <div className="overflow-x-auto rounded-2xl border border-border/70 bg-bw shadow-sm">
+          <div className="neo overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm sm:text-base">
               <thead>
-                <tr className="border-b border-border bg-main/10 text-fg">
+                <tr className="border-b-2 border-border bg-main text-main-fg">
                   {keyDifferenceColumns.map(column => (
                     <th
                       key={column}
                       scope="col"
-                      className="px-4 py-3 font-heading [&:not(:first-child)]:border-l border-border/50 text-main"
+                      className="px-4 py-3 font-display font-bold [&:not(:first-child)]:border-l-2 border-border"
                     >
                       {t(`experience.${id}.key_differences.${column}.title`)}
                     </th>
@@ -217,14 +217,14 @@ export function ExperienceDetail({ id }: { id: string }) {
               </thead>
               <tbody>
                 {experience.keyDifferences.map(row => (
-                  <tr key={row.id} className="border-b border-border/50 last:border-b-0 hover:bg-main/[0.02] transition-colors">
+                  <tr key={row.id} className="border-b-2 border-border/15 last:border-b-0 transition-colors hover:bg-soft">
                     {keyDifferenceColumns.map(column =>
                       column === 'feature' ? (
-                        <th key={column} scope="row" className="px-4 py-3 align-top font-heading">
+                        <th key={column} scope="row" className="px-4 py-3 align-top font-semibold">
                           {t(`experience.${id}.key_differences.${row.id}.feature`)}
                         </th>
                       ) : (
-                        <td key={column} className="border-l border-border/50 px-4 py-3 align-top leading-relaxed">
+                        <td key={column} className="border-l-2 border-border/15 px-4 py-3 align-top leading-relaxed">
                           {t(`experience.${id}.key_differences.${row.id}.${column}`)}
                         </td>
                       ),

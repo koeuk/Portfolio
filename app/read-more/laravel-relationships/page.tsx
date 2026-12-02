@@ -433,7 +433,7 @@ function DbTable({
 
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-2 text-sm font-heading">{name}</figcaption>
+      <figcaption className="t-label mb-2">{name}</figcaption>
       <div className="table-scroll">
         <table>
           <thead>

@@ -20,21 +20,21 @@ const years = [
 export default function GitHubPage() {
   return (
     <Container wide>
-      <PageHeader backHref="/about-me/my-info" backLabel="Back to My Info" title="GitHub Profile" />
+      <PageHeader backHref="/about-me/my-info" backLabel="Back to My Info" eyebrow="github.com/koeuk" title="GitHub Profile" />
 
-      <div className="neo neo-press reveal-on-scroll mb-16 overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm">
+      <div className="neo reveal-on-scroll mb-20 overflow-hidden">
         <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full" />
       </div>
 
-      <Section title="Contribution History">
+      <Section index="01" eyebrow="Since 2023" title="Contribution History">
         <div className="flex flex-col gap-8">
           {years.map(({ year, contributions, current }) => (
-            <div key={year} className="neo neo-press reveal-on-scroll overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm">
-              <h3 className="flex items-center gap-3 border-b border-border/60 px-4 py-3 font-heading text-lg sm:px-6">
+            <div key={year} className="neo reveal-on-scroll overflow-hidden">
+              <h3 className="flex items-center gap-3 border-b-2 border-border bg-soft px-4 py-3 font-display text-base font-bold sm:px-6 sm:text-lg">
                 <span
                   className={cn(
-                    'rounded-full px-3 py-0.5 text-sm font-heading',
-                    current ? 'bg-main text-white shadow-sm' : 'border border-border/60 bg-bg text-fg',
+                    'rounded-base border-2 border-border px-2 py-0.5 font-mono text-xs font-semibold',
+                    current ? 'bg-main text-main-fg' : 'bg-bw text-fg',
                   )}
                 >
                   {year}
@@ -52,10 +52,12 @@ export default function GitHubPage() {
         </div>
       </Section>
 
-      <div className="neo neo-press reveal-on-scroll rounded-2xl border border-main/50 bg-gradient-to-br from-main/15 via-bw to-main/5 p-8 text-center text-fg shadow-md">
-        <p className="text-lg text-muted">Total Contributions</p>
-        <p className="mt-2 font-heading text-5xl text-main">2,861</p>
-        <p className="mt-2 text-muted">Since 2023</p>
+      <div className="neo reveal-on-scroll flex flex-col items-start justify-between gap-6 bg-main p-8 text-main-fg shadow-brutal-lg sm:flex-row sm:items-end sm:p-10">
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Total Contributions</p>
+          <p className="mt-3 font-display text-6xl font-bold tracking-tight sm:text-7xl">2,861</p>
+        </div>
+        <p className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-xs font-semibold uppercase text-fg">Since 2023</p>
       </div>
     </Container>
   )

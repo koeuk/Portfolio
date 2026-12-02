@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { FeelingList, MoodFilter } from '@/components/about/Feelings'
 import { useI18n } from '@/components/providers/I18nProvider'
-import { buttonClass } from '@/components/ui/Button'
+import { FilterBar } from '@/components/ui/FilterBar'
 import { Card } from '@/components/ui/Card'
 import { useFeelings } from '@/lib/feelings'
 
@@ -25,35 +25,29 @@ export function Blog() {
 
   return (
     <section id="blog">
-      <h2 className="font-heading text-xl sm:text-2xl">{t('blog.title')}</h2>
-      <p className="mt-2 sm:text-lg">{t('blog.subtitle')}</p>
+      <header className="mb-8 border-b-2 border-border pb-5">
+        <h2 className="t-h2">{t('blog.title')}</h2>
+        <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
+      </header>
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        {views.map(view => (
-          <button
-            key={view.key}
-            type="button"
-            onClick={() => setActiveView(view.key)}
-            aria-pressed={activeView === view.key}
-            className={buttonClass(activeView === view.key ? 'main' : 'neutral')}
-          >
-            <span aria-hidden="true">{view.icon}</span>
-            {view.label}
-          </button>
-        ))}
-      </div>
+      <FilterBar
+        label="Blog view"
+        options={views.map(view => ({ value: view.key, label: `${view.icon} ${view.label}` }))}
+        active={activeView}
+        onChange={setActiveView}
+      />
 
       {activeView === 'post' ? (
-        <Card className="mt-10 py-16 text-center sm:py-16">
+        <Card press={false} className="grid-paper mt-10 py-16 text-center sm:py-20">
           <p className="text-6xl" aria-hidden="true">
             📝
           </p>
-          <p className="mt-6 font-heading text-xl">No posts yet</p>
-          <p className="mt-2">New articles are on the way — check back soon.</p>
+          <p className="t-h3 mt-6">No posts yet</p>
+          <p className="mt-2 text-muted">New articles are on the way — check back soon.</p>
         </Card>
       ) : (
         <>
-          <MoodFilter active={activeMood} onChange={setActiveMood} className="mt-8" />
+          <MoodFilter active={activeMood} onChange={setActiveMood} className="mt-6" />
           <FeelingList posts={feelingPosts} className="mt-10" />
         </>
       )}

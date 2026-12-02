@@ -1,16 +1,16 @@
 'use client'
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { BookOpen, PenLine } from 'lucide-react'
+import { ArrowUpRight, BookOpen, PenLine } from 'lucide-react'
 import { Blog } from '@/components/about/Blog'
 import { GitHub } from '@/components/about/GitHub'
 import { ReadMore, ReadMoreList } from '@/components/about/ReadMore'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { BackLink } from '@/components/ui/BackLink'
-import { buttonClass } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { Transition } from '@/components/ui/Transition'
 import { useData } from '@/lib/data'
+import { cn } from '@/lib/utils'
 
 const GITHUB_PATH =
   'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'
@@ -39,42 +39,48 @@ export function MyInfo() {
 
   return (
     <>
-      <header className="reveal mb-12">
-        <div className="mb-8">
+      <header className="reveal mb-14 border-b-2 border-border pb-10 sm:mb-16">
+        <div className="mb-10">
           <BackLink href="/">{t('nav.home')}</BackLink>
         </div>
-        <div className="flex items-center justify-between gap-5 sm:gap-8">
+        <div className="flex items-center justify-between gap-6 sm:gap-10">
           <div className="min-w-0">
-            <p className="text-xs font-heading uppercase tracking-widest">{t('nav.myInfo')}</p>
-            <h1 className="mt-3 font-heading text-2xl sm:text-4xl">{personalInfo.name}</h1>
-            <p className="mt-2 text-lg sm:text-xl">{personalInfo.role}</p>
+            <p className="t-label">{t('nav.myInfo')}</p>
+            <h1 className="t-h1 mt-4">{personalInfo.name}</h1>
+            <p className="mt-3 text-lg text-muted sm:text-xl">{personalInfo.role}</p>
           </div>
-          <img
-            src={personalInfo.image}
-            alt={personalInfo.name}
-            className="h-[clamp(6rem,34vw,9rem)] w-[clamp(6rem,34vw,9rem)] flex-shrink-0 rounded-2xl ring-2 ring-border/80 shadow-xl object-cover sm:h-48 sm:w-48 transition-all duration-300 hover:ring-main/50"
-          />
+          <div className="relative flex-shrink-0">
+            <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-card border-2 border-border bg-main" aria-hidden="true" />
+            <img
+              src={personalInfo.image}
+              alt={personalInfo.name}
+              className="relative h-[clamp(6rem,30vw,9rem)] w-[clamp(6rem,30vw,9rem)] rounded-card border-2 border-border object-cover sm:h-44 sm:w-44"
+            />
+          </div>
         </div>
       </header>
 
-      <Section title={t('nav.about')}>
-        <p className="leading-relaxed sm:text-lg">{personalInfo.bio}</p>
+      <Section title={t('nav.about')} className="sm:mb-20">
+        <p className="t-lead text-fg">{personalInfo.bio}</p>
       </Section>
 
-      <Section title="Connect">
-        <div className="flex flex-wrap gap-4">
+      <Section title="Connect" className="sm:mb-20">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {connect.map(link => (
             <a
               key={link.label}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="neo neo-press reveal-on-scroll flex items-center gap-2.5 rounded-xl border border-border/70 bg-bw px-4 py-2.5 font-heading text-sm shadow-sm hover:border-main/50 hover:text-main transition-all"
+              className="neo neo-press reveal-on-scroll group flex items-center justify-between gap-3 px-4 py-3.5 text-sm font-semibold"
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor" aria-hidden="true">
-                <path d={socials.find(social => social.href === link.href)?.path} />
-              </svg>
-              <span>{link.label}</span>
+              <span className="flex items-center gap-2.5">
+                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor" aria-hidden="true">
+                  <path d={socials.find(social => social.href === link.href)?.path} />
+                </svg>
+                {link.label}
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-fg" aria-hidden />
             </a>
           ))}
         </div>
@@ -100,7 +106,7 @@ function TabList({ active, onSelect }: { active: TabKey; onSelect?: (tab: TabKey
     <div
       role="tablist"
       aria-label={t('nav.myInfo')}
-      className="mb-10 flex gap-3 overflow-x-auto pb-2 pr-2 pt-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="mb-12 flex overflow-x-auto rounded-card border-2 border-border bg-bw shadow-brutal [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {tabs.map(tab => (
         <button
@@ -111,7 +117,10 @@ function TabList({ active, onSelect }: { active: TabKey; onSelect?: (tab: TabKey
           aria-selected={active === tab.key}
           aria-controls="my-info-panel"
           onClick={() => onSelect?.(tab.key)}
-          className={buttonClass(active === tab.key ? 'main' : 'neutral', 'flex-shrink-0 whitespace-nowrap')}
+          className={cn(
+            'flex flex-1 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap border-r-2 border-border px-5 py-3.5 text-sm font-semibold transition-colors last:border-r-0',
+            active === tab.key ? 'bg-main text-main-fg' : 'text-fg/70 hover:bg-soft hover:text-fg',
+          )}
         >
           <TabIcon tab={tab.key} />
           {t(tab.label)}
