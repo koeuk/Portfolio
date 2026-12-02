@@ -261,7 +261,7 @@
 }
 
 /* Animated page background (see components/layout/AppShell.tsx):
-   a slowly drifting dot grid with soft glows floating behind the content.
+   a slowly drifting line grid with soft glows floating behind the content.
    Only transforms animate, so it stays on the compositor and scrolling stays smooth. */
 .page-bg {
   position: fixed;
@@ -272,11 +272,16 @@
 }
 .page-bg__grid {
   position: absolute;
-  inset: -48px;
-  background-image: radial-gradient(var(--foreground) 1px, transparent 1.4px);
-  background-size: 24px 24px;
-  opacity: 0.09;
-  animation: bg-drift 18s linear infinite;
+  inset: -80px;
+  background-image:
+    linear-gradient(to right, var(--foreground) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--foreground) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.06;
+  /* Fade the lines out towards the edges of the screen */
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%);
+  animation: bg-drift 24s linear infinite;
   will-change: transform;
 }
 .page-bg__glow {
@@ -307,12 +312,12 @@
   animation: bg-float-c 38s ease-in-out infinite alternate;
 }
 html.dark .page-bg__grid {
-  opacity: 0.07;
+  opacity: 0.05;
 }
 
 @keyframes bg-drift {
   to {
-    transform: translate3d(24px, 24px, 0);
+    transform: translate3d(40px, 40px, 0);
   }
 }
 @keyframes bg-float-a {
