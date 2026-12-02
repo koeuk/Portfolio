@@ -207,12 +207,12 @@ export function ExperienceDetail({ id }: { id: string }) {
           <div className="neo overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm sm:text-base">
               <thead>
-                <tr className="border-b-2 border-border bg-main text-main-fg">
+                <tr className="border-b-2 border-border/10 bg-main text-main-fg">
                   {keyDifferenceColumns.map(column => (
                     <th
                       key={column}
                       scope="col"
-                      className="px-4 py-3 font-display font-bold [&:not(:first-child)]:border-l-2 border-border"
+                      className="px-4 py-3 font-display font-bold [&:not(:first-child)]:border-l-2 border-border/10"
                     >
                       {t(`experience.${id}.key_differences.${column}.title`)}
                     </th>

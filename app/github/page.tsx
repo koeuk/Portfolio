@@ -30,7 +30,7 @@ export default function GitHubPage() {
         <div className="flex flex-col gap-8">
           {years.map(({ year, contributions, current }) => (
             <div key={year} className="neo reveal-on-scroll overflow-hidden">
-              <h3 className="flex items-center gap-3 border-b-2 border-border bg-soft px-4 py-3 font-display text-base font-bold sm:px-6 sm:text-lg">
+              <h3 className="flex items-center gap-3 border-b-2 border-border/10 bg-soft px-4 py-3 font-display text-base font-bold sm:px-6 sm:text-lg">
                 <span
                   className={cn(
                     'rounded-base border-2 border-border px-2 py-0.5 font-mono text-xs font-semibold',

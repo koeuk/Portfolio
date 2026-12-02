@@ -26,7 +26,7 @@ export function CvViewer({ open, onClose }: { open: boolean; onClose: () => void
           aria-modal="true"
           aria-label={t('cv.title')}
         >
-          <header className="flex items-center justify-between gap-3 border-b-2 border-border bg-bw px-4 py-4 text-fg sm:px-6">
+          <header className="flex items-center justify-between gap-3 border-b-2 border-border/10 bg-bw px-4 py-4 text-fg sm:px-6">
             <div className="min-w-0">
               <p className="t-label">{t('cv.eyebrow')}</p>
               <h2 className="t-h3 mt-1 truncate">{t('cv.title')}</h2>

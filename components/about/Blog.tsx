@@ -25,7 +25,7 @@ export function Blog() {
 
   return (
     <section id="blog">
-      <header className="mb-8 border-b-2 border-border pb-5">
+      <header className="mb-8 border-b-2 border-border/10 pb-5">
         <h2 className="t-h2">{t('blog.title')}</h2>
         <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
       </header>

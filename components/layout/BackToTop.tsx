@@ -22,7 +22,7 @@ export function BackToTop() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label={t('common.backToTop')}
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-base border-2 border-border bg-main text-main-fg shadow-brutal transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-base border-2 border-border/15 bg-main text-main-fg shadow-brutal transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
       >
         <ArrowUp className="h-5 w-5" />
       </button>

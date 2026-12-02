@@ -162,7 +162,7 @@ export function ReadMoreList({
   return (
     <div>
       {heading && (
-        <header className="mb-8 border-b-2 border-border pb-5">
+        <header className="mb-8 border-b-2 border-border/10 pb-5">
           <h2 className="t-h2">{t('nav.readMore')}</h2>
           <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
         </header>

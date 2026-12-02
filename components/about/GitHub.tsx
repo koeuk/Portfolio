@@ -12,12 +12,12 @@ const TYPING_SVG =
 export function GitHub() {
   return (
     <section id="github">
-      <header className="mb-8 border-b-2 border-border pb-5">
+      <header className="mb-8 border-b-2 border-border/10 pb-5">
         <h2 className="t-h2">GitHub</h2>
       </header>
 
       <Card press={false} className="overflow-hidden p-0 sm:p-0">
-        <p className="border-b-2 border-border bg-soft px-4 py-3 font-mono text-sm text-muted sm:px-6">
+        <p className="border-b-2 border-border/10 bg-soft px-4 py-3 font-mono text-sm text-muted sm:px-6">
           koeuk / <strong className="font-heading text-fg">README.md</strong>
         </p>
 
@@ -52,7 +52,7 @@ export function GitHub() {
             />
           </div>
 
-          <h3 className="t-h3 mt-10 border-b-2 border-border pb-3">Connect With Me</h3>
+          <h3 className="t-h3 mt-10 border-b-2 border-border/10 pb-3">Connect With Me</h3>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-6">
             <SocialLinks />
             <Button href="/github" variant="main">

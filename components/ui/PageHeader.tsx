@@ -24,7 +24,7 @@ export function PageHeader({
   actions?: ReactNode
 }) {
   return (
-    <header className="reveal mb-14 border-b-2 border-border pb-10 sm:mb-16">
+    <header className="reveal mb-14 border-b-2 border-border/10 pb-10 sm:mb-16">
       {backLabel !== null && (
         <div className="mb-10">
           <BackLink href={backHref}>{backLabel}</BackLink>

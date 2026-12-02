@@ -42,7 +42,7 @@ export function Skills() {
           const list = skills.filter(skill => skill.category === category)
           return (
             <div key={category} className="neo reveal-on-scroll flex flex-col overflow-hidden">
-              <div className="flex items-center justify-between border-b-2 border-border bg-soft px-5 py-4">
+              <div className="flex items-center justify-between border-b-2 border-border/10 bg-soft px-5 py-4">
                 <h3 className="t-h3">{t(`skills.${category}`)}</h3>
                 <span className="font-mono text-xs font-semibold tabular-nums text-muted">
                   {String(list.length).padStart(2, '0')}

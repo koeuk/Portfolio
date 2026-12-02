@@ -167,7 +167,7 @@ export function ScreenshotGrid({
           className="neo neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden text-left"
         >
           <img src={image.src} alt={image.alt} className="block h-auto w-full" loading="lazy" />
-          {image.caption && <span className="block border-t-2 border-border px-4 py-2.5 text-sm text-fg/90">{image.caption}</span>}
+          {image.caption && <span className="block border-t-2 border-border/10 px-4 py-2.5 text-sm text-fg/90">{image.caption}</span>}
         </button>
       ))}
     </div>

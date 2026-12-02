@@ -26,7 +26,7 @@ export function ProjectCard({
       href={experience.path ?? `/experience/${experience.id}`}
       className="neo neo-press reveal-on-scroll group flex h-full flex-col overflow-hidden text-fg"
     >
-      <div className="relative aspect-video overflow-hidden border-b-2 border-border bg-soft">
+      <div className="relative aspect-video overflow-hidden border-b-2 border-border/10 bg-soft">
         {experience.images?.[0] && (
           <img
             src={experience.images[0]}
@@ -45,7 +45,7 @@ export function ProjectCard({
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="t-label">{experience.period}</span>
-          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-base border-2 border-border bg-bw transition-colors group-hover:bg-main group-hover:text-main-fg">
+          <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-base border-2 border-border/15 bg-bw transition-colors group-hover:bg-main group-hover:text-main-fg">
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </span>
         </div>

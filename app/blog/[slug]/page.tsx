@@ -64,7 +64,7 @@ export default async function BlogEntryPage({ params }: { params: Params }) {
         ))}
       </article>
 
-      <div className="mt-14 flex flex-wrap gap-2 border-t-2 border-border pt-8">
+      <div className="mt-14 flex flex-wrap gap-2 border-t-2 border-border/10 pt-8">
         {post.tags.map(tag => (
           <Tag key={tag} className="px-2.5 py-1 text-xs">
             #{tag}

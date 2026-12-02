@@ -34,7 +34,7 @@ export function CodeBlock({
 
   return (
     <div className={cn('my-6 overflow-hidden rounded-card border-2 border-border bg-bw shadow-brutal-sm', className)}>
-      <div className="flex items-center justify-between border-b-2 border-border bg-fg px-4 py-2 font-mono text-xs uppercase tracking-wider text-bg">
+      <div className="flex items-center justify-between border-b-2 border-border/10 bg-fg px-4 py-2 font-mono text-xs uppercase tracking-wider text-bg">
         <span>{title ?? language ?? 'code'}</span>
         <button
           type="button"

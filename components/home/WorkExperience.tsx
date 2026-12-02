@@ -37,7 +37,7 @@ export function WorkExperience() {
 
   return (
     <Section id="work-experience" index="03" eyebrow={t('nav.workExperience')} title={t('workExperience.title')}>
-      <ol className="neo reveal-on-scroll divide-y-2 divide-border overflow-hidden">
+      <ol className="neo reveal-on-scroll divide-y-2 divide-border/10 overflow-hidden">
         {jobs.map((job, index) => (
           <li
             key={job.key}

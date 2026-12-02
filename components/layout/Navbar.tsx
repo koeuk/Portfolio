@@ -50,7 +50,7 @@ function useActiveSection(enabled: boolean) {
 
 /** Square bordered control used for language, theme and menu. */
 const controlClass =
-  'flex h-10 min-w-10 items-center justify-center rounded-base border-2 border-border bg-bw px-2 font-mono text-xs font-semibold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-main hover:text-main-fg hover:shadow-brutal-sm active:translate-x-0 active:translate-y-0 active:shadow-none'
+  'flex h-10 min-w-10 items-center justify-center rounded-base border-2 border-border/15 bg-bw px-2 font-mono text-xs font-semibold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-main hover:text-main-fg hover:shadow-brutal-sm active:translate-x-0 active:translate-y-0 active:shadow-none'
 
 export function Navbar() {
   const pathname = usePathname()
@@ -108,8 +108,8 @@ export function Navbar() {
                 className={cn(
                   'relative rounded-base border-2 px-3 py-1.5 text-sm font-medium transition-colors duration-150',
                   isActive(link.section)
-                    ? 'border-border bg-main text-main-fg'
-                    : 'border-transparent text-fg/75 hover:border-border hover:text-fg',
+                    ? 'border-border/15 bg-main text-main-fg'
+                    : 'border-transparent text-fg/75 hover:border-border/15 hover:text-fg',
                 )}
               >
                 {t(link.label)}

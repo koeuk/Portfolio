@@ -39,7 +39,7 @@ export function MyInfo() {
 
   return (
     <>
-      <header className="reveal mb-14 border-b-2 border-border pb-10 sm:mb-16">
+      <header className="reveal mb-14 border-b-2 border-border/10 pb-10 sm:mb-16">
         <div className="mb-10">
           <BackLink href="/">{t('nav.home')}</BackLink>
         </div>
@@ -118,7 +118,7 @@ function TabList({ active, onSelect }: { active: TabKey; onSelect?: (tab: TabKey
           aria-controls="my-info-panel"
           onClick={() => onSelect?.(tab.key)}
           className={cn(
-            'flex flex-1 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap border-r-2 border-border px-5 py-3.5 text-sm font-semibold transition-colors last:border-r-0',
+            'flex flex-1 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap border-r-2 border-border/10 px-5 py-3.5 text-sm font-semibold transition-colors last:border-r-0',
             active === tab.key ? 'bg-main text-main-fg' : 'text-fg/70 hover:bg-soft hover:text-fg',
           )}
         >

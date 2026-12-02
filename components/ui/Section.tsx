@@ -32,7 +32,7 @@ export function Section({
 
   return (
     <section id={id} className={cn('mb-20 sm:mb-28', className)}>
-      <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-2 border-border pb-5">
+      <header className="mb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-b-2 border-border/10 pb-5">
         <div className="min-w-0">
           {label && (
             <p className="t-label mb-3 flex items-center gap-2">

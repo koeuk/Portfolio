@@ -110,7 +110,7 @@ export function Hero() {
 
         {/* Photo + info panel */}
         <aside className="neo mx-auto w-full max-w-sm overflow-hidden shadow-brutal-lg lg:max-w-none">
-          <div className="relative border-b-2 border-border bg-main">
+          <div className="relative border-b-2 border-border/10 bg-main">
             <img src={personalInfo.image} alt={personalInfo.name} className="aspect-square w-full object-cover sm:aspect-[4/5]" />
             <span className="absolute left-3 top-3 rounded-base border-2 border-border bg-bw px-2 py-0.5 font-mono text-[11px] font-semibold uppercase">
               {personalInfo.role}

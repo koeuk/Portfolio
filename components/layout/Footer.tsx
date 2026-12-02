@@ -43,7 +43,7 @@ export function Footer() {
       </Container>
 
       {/* Bottom bar */}
-      <div className="border-t-2 border-border">
+      <div className="border-t-2 border-border/10">
         <Container wide className="flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="font-mono text-xs text-muted">
             <p className="text-fg">

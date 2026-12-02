@@ -40,7 +40,7 @@ export function FilterBar<T extends string>({
             onClick={() => onChange?.(option.value)}
             aria-pressed={selected}
             className={cn(
-              'flex-shrink-0 whitespace-nowrap rounded-base border-2 border-border px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-[transform,box-shadow,background-color] duration-150',
+              'flex-shrink-0 whitespace-nowrap rounded-base border-2 border-border/15 px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-[transform,box-shadow,background-color] duration-150',
               selected
                 ? 'bg-main text-main-fg shadow-brutal-sm'
                 : 'bg-bw text-fg hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-sm',
