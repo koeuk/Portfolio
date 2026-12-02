@@ -27,35 +27,35 @@ export function Projects() {
           <Link
             key={experience.id}
             href={experience.path ?? `/experience/${experience.id}`}
-            className="neo neo-press reveal-on-scroll group flex flex-col bg-main p-3.5 sm:p-4 text-main-fg h-full"
+            className="neo neo-press reveal-on-scroll group flex flex-col rounded-2xl border border-border/70 bg-bw p-4 text-fg sm:p-5 h-full shadow-sm hover:border-main/50 hover:shadow-xl transition-all duration-300"
           >
             {experience.images?.[0] && (
-              <div className="neo mb-4 aspect-video overflow-hidden bg-bw">
+              <div className="mb-4 aspect-video overflow-hidden rounded-xl border border-border/40 bg-muted/10 relative">
                 <img
                   src={experience.images[0]}
                   alt={t(`experience.${experience.id}.role`)}
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
             )}
 
-            <h3 className="font-heading text-base sm:text-lg leading-snug">{t(`experience.${experience.id}.role`)}</h3>
-            <p className="mt-1 text-xs opacity-90 truncate">
-              {t(`experience.${experience.id}.company`)} · <span className="font-heading">{experience.period}</span>
+            <h3 className="font-heading text-base sm:text-lg leading-snug group-hover:text-main transition-colors">{t(`experience.${experience.id}.role`)}</h3>
+            <p className="mt-1 text-xs text-muted truncate">
+              {t(`experience.${experience.id}.company`)} · <span className="font-heading text-fg/80">{experience.period}</span>
             </p>
 
-            <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed flex-grow">{t(`experience.${experience.id}.description`)}</p>
+            <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-fg/80 flex-grow">{t(`experience.${experience.id}.description`)}</p>
 
             <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
               {experience.technologies.slice(0, 3).map(technology => (
-                <Tag key={technology} className="px-1.5 py-0.5 text-[11px]">{technology}</Tag>
+                <Tag key={technology} className="px-2 py-0.5 text-[11px]">{technology}</Tag>
               ))}
               {experience.technologies.length > 3 && (
-                <span className="text-[11px] font-heading">+{experience.technologies.length - 3}</span>
+                <span className="text-[11px] font-heading text-muted">+{experience.technologies.length - 3}</span>
               )}
               <ArrowUpRight
-                className="ml-auto h-4 w-4 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="ml-auto h-4 w-4 flex-shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-main"
                 aria-hidden
               />
             </div>

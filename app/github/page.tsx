@@ -22,19 +22,19 @@ export default function GitHubPage() {
     <Container wide>
       <PageHeader backHref="/about-me/my-info" backLabel="Back to My Info" title="GitHub Profile" />
 
-      <div className="neo neo-press reveal-on-scroll mb-16 overflow-hidden bg-bw">
+      <div className="neo neo-press reveal-on-scroll mb-16 overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm">
         <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full" />
       </div>
 
       <Section title="Contribution History">
         <div className="flex flex-col gap-8">
           {years.map(({ year, contributions, current }) => (
-            <div key={year} className="neo neo-press reveal-on-scroll overflow-hidden bg-bw">
-              <h3 className="flex items-center gap-3 border-b-2 border-border px-4 py-3 font-heading text-lg sm:px-6">
+            <div key={year} className="neo neo-press reveal-on-scroll overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm">
+              <h3 className="flex items-center gap-3 border-b border-border/60 px-4 py-3 font-heading text-lg sm:px-6">
                 <span
                   className={cn(
-                    'rounded-base border-2 border-border px-2.5 py-0.5 text-sm',
-                    current ? 'bg-main text-main-fg' : 'bg-bg text-fg',
+                    'rounded-full px-3 py-0.5 text-sm font-heading',
+                    current ? 'bg-main text-white shadow-sm' : 'border border-border/60 bg-bg text-fg',
                   )}
                 >
                   {year}
@@ -52,10 +52,10 @@ export default function GitHubPage() {
         </div>
       </Section>
 
-      <div className="neo neo-press reveal-on-scroll bg-main p-6 text-center text-main-fg">
-        <p className="text-lg">Total Contributions</p>
-        <p className="mt-2 font-heading text-5xl">2,861</p>
-        <p className="mt-2">Since 2023</p>
+      <div className="neo neo-press reveal-on-scroll rounded-2xl border border-main/50 bg-gradient-to-br from-main/15 via-bw to-main/5 p-8 text-center text-fg shadow-md">
+        <p className="text-lg text-muted">Total Contributions</p>
+        <p className="mt-2 font-heading text-5xl text-main">2,861</p>
+        <p className="mt-2 text-muted">Since 2023</p>
       </div>
     </Container>
   )

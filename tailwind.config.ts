@@ -1,15 +1,8 @@
 import type { Config } from 'tailwindcss'
 
 /**
- * Neobrutalism design system, after neobrutalism-templates/portfolio (MIT).
- * Colours are CSS variables in app/globals.css, so dark mode is a token swap:
- *   bg        — page background (warm cream / dark brown)
- *   bw        — secondary surface (white / near-black)
- *   fg        — text
- *   main      — the orange used for cards, the nav pill and highlights
- *   main-fg   — text on `main`, always black
- *   border    — always black, 2px
- * Every raised element is `border-2 border-border rounded-base shadow-shadow`.
+ * Premium UI design system with modern layered elevation,
+ * frosted glass surfaces, and refined typography.
  */
 export default {
   darkMode: ['class'],
@@ -20,35 +13,36 @@ export default {
         bg: 'var(--background)',
         bw: 'var(--secondary-background)',
         fg: 'var(--foreground)',
+        muted: 'var(--muted)',
         main: 'var(--main)',
         'main-fg': 'var(--main-foreground)',
+        'main-glow': 'var(--main-glow)',
         border: 'var(--border)',
         ring: 'var(--ring)',
         overlay: 'var(--overlay)',
       },
       borderRadius: {
-        base: '5px',
+        base: '14px',
+        card: '20px',
+        pill: '9999px',
       },
       boxShadow: {
         shadow: 'var(--shadow)',
-      },
-      translate: {
-        boxShadowX: '4px',
-        boxShadowY: '4px',
-        reverseBoxShadowX: '-4px',
-        reverseBoxShadowY: '-4px',
+        'shadow-sm': 'var(--shadow-sm)',
+        'shadow-lg': 'var(--shadow-lg)',
+        'shadow-glow': 'var(--shadow-glow)',
       },
       fontWeight: {
-        base: '500',
-        heading: '700',
+        base: '400',
+        heading: '600',
       },
       fontFamily: {
-        sans: ['Montserrat', '"Noto Sans Khmer"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Montserrat', '"Noto Sans Khmer"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       maxWidth: {
-        page: '950px',
-        wide: '1200px',
+        page: '980px',
+        wide: '1280px',
       },
       screens: {
         w450: { max: '450px' },

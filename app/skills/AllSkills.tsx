@@ -47,7 +47,7 @@ export function AllSkills() {
             title={
               <span className="flex items-center gap-3">
                 <span
-                  className="flex h-10 w-10 items-center justify-center rounded-base border-2 border-border bg-main text-lg"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-main/30 bg-main/10 text-lg shadow-sm"
                   aria-hidden="true"
                 >
                   {category.emoji}
@@ -61,15 +61,15 @@ export function AllSkills() {
                 <Link
                   key={skill.name}
                   href={skillLinkMap[skill.name] ?? '/read-more'}
-                  className="neo neo-press reveal-on-scroll flex flex-col items-center gap-3 bg-bw p-4 text-center sm:p-5"
+                  className="neo neo-press reveal-on-scroll flex flex-col items-center gap-3 rounded-2xl border border-border/70 bg-bw p-4 text-center sm:p-5 shadow-sm hover:border-main/50 hover:shadow-lg transition-all duration-300"
                 >
                   <span
-                    className="h-12 w-12 [&_svg]:h-full [&_svg]:w-full"
+                    className="h-12 w-12 [&_svg]:h-full [&_svg]:w-full transition-transform duration-300 group-hover:scale-110"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{ __html: getIcon(skill.name) }}
                   />
                   <span className="font-heading">{skill.name}</span>
-                  <Tag className="bg-main text-main-fg">{t(`skills.${skill.category}`)}</Tag>
+                  <Tag className="bg-main text-white">{t(`skills.${skill.category}`)}</Tag>
                 </Link>
               ))}
             </div>

@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Koeuk KOS, built with Next.js (App Router), React, TypeScript and Tailwind CSS, in a neobrutalism style based on [neobrutalism-templates/portfolio](https://github.com/neobrutalism-templates/portfolio).
+Personal portfolio of Koeuk KOS, built with Next.js (App Router), React, TypeScript and Tailwind CSS, featuring a modern, premium UI design system with frosted glassmorphism, refined layered elevations, and an elegant luxury color palette.
 
 It is a fully static site: `npm run build` writes plain HTML, CSS and JS to `out/`, with no server needed.
 

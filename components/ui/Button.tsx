@@ -5,11 +5,11 @@ import { cn } from '@/lib/utils'
 type Variant = 'main' | 'neutral'
 
 const base =
-  'neo neo-press inline-flex cursor-pointer items-center justify-center gap-2 px-4 py-2 text-center text-sm font-base sm:text-base disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-center text-sm font-heading sm:text-base transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  main: 'bg-main text-main-fg',
-  neutral: 'bg-bw text-fg',
+  main: 'bg-main text-white shadow-md shadow-main/20 hover:shadow-lg hover:shadow-main/30 hover:-translate-y-0.5 border border-main/30',
+  neutral: 'bg-bw text-fg border border-border/80 shadow-sm hover:border-main/50 hover:bg-main/5 hover:-translate-y-0.5',
 }
 
 export const buttonClass = (variant: Variant = 'neutral', className?: string) => cn(base, variants[variant], className)

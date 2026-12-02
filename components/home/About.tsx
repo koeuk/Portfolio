@@ -27,7 +27,7 @@ export function About() {
         <img
           src={personalInfo.image}
           alt={personalInfo.name}
-          className="neo col-start-1 row-start-1 h-28 w-28 bg-main object-cover sm:row-span-2 sm:h-40 sm:w-40"
+          className="col-start-1 row-start-1 h-28 w-28 rounded-2xl ring-2 ring-border/80 shadow-xl object-cover sm:row-span-2 sm:h-40 sm:w-40 transition-all duration-300 hover:ring-main/50"
           loading="lazy"
         />
         <div className="col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">

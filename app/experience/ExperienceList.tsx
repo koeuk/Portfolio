@@ -50,14 +50,14 @@ export function ExperienceList() {
           <Link
             key={experience.id}
             href={experience.path ?? `/experience/${experience.id}`}
-            className="neo neo-press reveal-on-scroll group flex flex-col bg-main p-4 text-main-fg sm:p-5 h-full"
+            className="neo neo-press reveal-on-scroll group flex flex-col rounded-2xl border border-border/70 bg-bw p-4 text-fg sm:p-5 h-full shadow-sm hover:border-main/50 hover:shadow-xl transition-all duration-300"
           >
             {experience.images?.[0] && (
-              <div className="neo mb-4 aspect-[16/10] overflow-hidden bg-bw">
+              <div className="mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-border/40 bg-muted/10 relative">
                 <img
                   src={experience.images[0]}
                   alt={t(`experience.${experience.id}.role`)}
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
@@ -65,13 +65,13 @@ export function ExperienceList() {
 
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="font-heading text-lg sm:text-xl leading-snug">{t(`experience.${experience.id}.role`)}</h2>
-                <p className="mt-1 text-xs sm:text-sm line-clamp-1">{t(`experience.${experience.id}.company`)}</p>
+                <h2 className="font-heading text-lg sm:text-xl leading-snug group-hover:text-main transition-colors">{t(`experience.${experience.id}.role`)}</h2>
+                <p className="mt-1 text-xs sm:text-sm text-muted line-clamp-1">{t(`experience.${experience.id}.company`)}</p>
               </div>
-              <span className="flex-shrink-0 text-xs sm:text-sm font-heading">{experience.period}</span>
+              <span className="flex-shrink-0 text-xs sm:text-sm font-heading text-fg/80">{experience.period}</span>
             </div>
 
-            <p className="mt-3 line-clamp-3 text-xs sm:text-sm leading-relaxed flex-grow">
+            <p className="mt-3 line-clamp-3 text-xs sm:text-sm leading-relaxed text-fg/80 flex-grow">
               {t(`experience.${experience.id}.description`)}
             </p>
 
@@ -82,7 +82,7 @@ export function ExperienceList() {
                 </Tag>
               ))}
               <ArrowUpRight
-                className="ml-auto h-5 w-5 flex-shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="ml-auto h-5 w-5 flex-shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-main"
                 aria-hidden
               />
             </div>

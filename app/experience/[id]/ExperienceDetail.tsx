@@ -111,7 +111,7 @@ export function ExperienceDetail({ id }: { id: string }) {
             {demoFields.map(field => (
               <div
                 key={field.key}
-                className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-base border-2 border-border bg-bg px-3 py-2"
+                className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-border/70 bg-bg px-3.5 py-2.5 shadow-sm"
               >
                 <div className="min-w-0">
                   <p className="text-xs font-heading uppercase tracking-widest">{t(`experience.demo.${field.key}`)}</p>
@@ -152,7 +152,7 @@ export function ExperienceDetail({ id }: { id: string }) {
         <ul className="flex flex-col gap-3 leading-relaxed sm:text-lg">
           {impactPoints.map(point => (
             <li key={point} className="flex items-start gap-3">
-              <span className="mt-[0.45em] h-2.5 w-2.5 flex-shrink-0 border-2 border-border bg-main" aria-hidden="true" />
+              <span className="mt-[0.5em] h-2 w-2 flex-shrink-0 rounded-full bg-main" aria-hidden="true" />
               {point}
             </li>
           ))}
@@ -200,15 +200,15 @@ export function ExperienceDetail({ id }: { id: string }) {
 
       {experience.keyDifferences && (
         <Section title={t(`experience.${id}.key_differences.title`)}>
-          <div className="neo overflow-x-auto bg-bw">
+          <div className="overflow-x-auto rounded-2xl border border-border/70 bg-bw shadow-sm">
             <table className="w-full min-w-[600px] border-collapse text-left text-sm sm:text-base">
               <thead>
-                <tr className="bg-main text-main-fg">
+                <tr className="border-b border-border bg-main/10 text-fg">
                   {keyDifferenceColumns.map(column => (
                     <th
                       key={column}
                       scope="col"
-                      className="border-b-2 border-border px-4 py-3 font-heading [&:not(:first-child)]:border-l-2"
+                      className="px-4 py-3 font-heading [&:not(:first-child)]:border-l border-border/50 text-main"
                     >
                       {t(`experience.${id}.key_differences.${column}.title`)}
                     </th>
@@ -217,14 +217,14 @@ export function ExperienceDetail({ id }: { id: string }) {
               </thead>
               <tbody>
                 {experience.keyDifferences.map(row => (
-                  <tr key={row.id} className="border-b-2 border-border last:border-b-0">
+                  <tr key={row.id} className="border-b border-border/50 last:border-b-0 hover:bg-main/[0.02] transition-colors">
                     {keyDifferenceColumns.map(column =>
                       column === 'feature' ? (
                         <th key={column} scope="row" className="px-4 py-3 align-top font-heading">
                           {t(`experience.${id}.key_differences.${row.id}.feature`)}
                         </th>
                       ) : (
-                        <td key={column} className="border-l-2 border-border px-4 py-3 align-top leading-relaxed">
+                        <td key={column} className="border-l border-border/50 px-4 py-3 align-top leading-relaxed">
                           {t(`experience.${id}.key_differences.${row.id}.${column}`)}
                         </td>
                       ),

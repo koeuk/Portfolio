@@ -33,13 +33,13 @@ export function CodeBlock({
   }
 
   return (
-    <div className={cn('neo my-6 overflow-hidden bg-bw', className)}>
-      <div className="flex items-center justify-between border-b-2 border-border bg-main px-4 py-2 text-sm font-heading text-main-fg">
+    <div className={cn('my-6 overflow-hidden rounded-2xl border border-border/70 bg-bw shadow-sm', className)}>
+      <div className="flex items-center justify-between border-b border-border/60 bg-muted/5 px-4 py-2.5 text-xs font-mono text-muted">
         <span>{title ?? language ?? 'code'}</span>
         <button
           type="button"
           onClick={copy}
-          className="flex items-center gap-1 rounded-base border-2 border-transparent px-2 py-0.5 text-xs transition-colors hover:border-border"
+          className="flex items-center gap-1.5 rounded-lg border border-border/60 bg-bw px-2 py-1 text-xs font-heading text-fg hover:border-main/50 hover:text-main transition-all"
         >
           {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           {copied ? 'Copied!' : 'Copy'}

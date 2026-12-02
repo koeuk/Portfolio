@@ -187,11 +187,11 @@ export function PosRetail() {
         ))}
       </div>
 
-      <dl className="neo neo-press reveal-on-scroll mb-16 grid grid-cols-2 gap-[2px] overflow-hidden bg-border sm:grid-cols-4">
+      <dl className="reveal-on-scroll mb-16 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
         {stats.map(stat => (
-          <div key={stat.label} className="flex flex-col-reverse bg-main p-4 text-center text-main-fg sm:p-5">
-            <dt className="text-sm">{stat.label}</dt>
-            <dd className="font-heading text-2xl sm:text-3xl">{stat.value}</dd>
+          <div key={stat.label} className="flex flex-col-reverse rounded-2xl border border-border/70 bg-bw p-4 text-center shadow-sm sm:p-5 hover:border-main/50 transition-all">
+            <dt className="mt-1 text-xs sm:text-sm text-muted">{stat.label}</dt>
+            <dd className="font-heading text-2xl sm:text-3xl text-main">{stat.value}</dd>
           </div>
         ))}
       </dl>
@@ -201,7 +201,7 @@ export function PosRetail() {
           {features.map(feature => (
             <Card key={feature.title}>
               <span
-                className="flex h-10 w-10 items-center justify-center rounded-base border-2 border-border bg-main text-lg"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-main/30 bg-main/10 text-lg text-main shadow-sm"
                 aria-hidden="true"
               >
                 {feature.icon}
@@ -217,7 +217,7 @@ export function PosRetail() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {architecture.map(layer => (
             <Card key={layer.title}>
-              <h3 className="text-sm font-heading uppercase tracking-widest">{layer.title}</h3>
+              <h3 className="text-sm font-heading uppercase tracking-widest text-main">{layer.title}</h3>
               <p className="mt-2 leading-relaxed">{layer.description}</p>
             </Card>
           ))}
@@ -227,7 +227,7 @@ export function PosRetail() {
       <Section title="Core Models">
         <ul className="flex flex-wrap gap-3">
           {tables.map(table => (
-            <li key={table} className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-sm">
+            <li key={table} className="rounded-xl border border-border/70 bg-bw px-3 py-1.5 font-mono text-sm shadow-sm">
               {table}
             </li>
           ))}

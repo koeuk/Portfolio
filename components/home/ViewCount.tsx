@@ -72,10 +72,10 @@ export function ViewCount() {
   if (views === null) return null
 
   return (
-    <p className="neo neo-press inline-flex items-center gap-2 bg-bw px-3 py-1.5 text-sm" title={t('hero.viewsTitle')}>
-      <span className="h-2.5 w-2.5 rounded-full border-2 border-border bg-main" aria-hidden="true" />
-      <span className="font-heading tabular-nums">{views.toLocaleString('en-US')}</span>
-      <span>{t(views === 1 ? 'hero.view' : 'hero.views')}</span>
+    <p className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-bw/80 backdrop-blur-sm px-3.5 py-1.5 text-sm shadow-sm transition-all hover:border-main/40" title={t('hero.viewsTitle')}>
+      <span className="h-2 w-2 rounded-full bg-main" aria-hidden="true" />
+      <span className="font-heading tabular-nums text-fg">{views.toLocaleString('en-US')}</span>
+      <span className="text-muted">{t(views === 1 ? 'hero.view' : 'hero.views')}</span>
     </p>
   )
 }

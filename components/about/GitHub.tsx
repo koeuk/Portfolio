@@ -15,12 +15,12 @@ export function GitHub() {
       <h2 className="mb-8 font-heading text-xl sm:text-2xl">GitHub</h2>
 
       <Card className="p-0 sm:p-0">
-        <p className="border-b-2 border-border px-4 py-3 text-sm sm:px-6">
-          koeuk / <strong className="font-heading">README.md</strong>
+        <p className="border-b border-border/60 px-4 py-3 text-sm text-muted sm:px-6">
+          koeuk / <strong className="font-heading text-fg">README.md</strong>
         </p>
 
         <div className="p-4 sm:p-6">
-          <div className="neo overflow-hidden bg-main px-3 py-5">
+          <div className="overflow-hidden rounded-xl border border-main/30 bg-gradient-to-r from-main/15 via-bw to-main/10 px-3 py-5 shadow-sm">
             <img src={TYPING_SVG} alt="Hello There! I'm Koeuk" className="mx-auto w-full max-w-[600px]" />
           </div>
 
@@ -32,7 +32,7 @@ export function GitHub() {
             className="mt-6"
           />
 
-          <div className="neo mt-6 overflow-hidden bg-bw">
+          <div className="mt-6 overflow-hidden rounded-xl border border-border/70 bg-bw shadow-sm">
             <img
               src="https://github-readme-activity-graph.vercel.app/graph?username=koeuk&theme=react-dark&hide_border=true&area=true"
               alt="Contribution Graph"
@@ -41,7 +41,7 @@ export function GitHub() {
             />
           </div>
 
-          <div className="neo mt-6 overflow-hidden bg-bw p-3">
+          <div className="mt-6 overflow-hidden rounded-xl border border-border/70 bg-bw p-3 shadow-sm">
             <img
               src="https://ghchart.rshah.org/4ade80/koeuk"
               alt="GitHub Contribution Heatmap"

@@ -464,11 +464,11 @@ export default function Page() {
       </p>
 
       <div className="flex flex-col items-center gap-2 text-sm font-heading sm:flex-row sm:justify-center">
-        <span className="neo bg-main px-3 py-1.5 text-main-fg">Parent (provide)</span>
-        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" aria-hidden />
-        <span className="neo bg-bw px-3 py-1.5">Child</span>
-        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" aria-hidden />
-        <span className="neo bg-main px-3 py-1.5 text-main-fg">Grandchild (inject)</span>
+        <span className="rounded-xl border border-main/40 bg-main/10 px-3.5 py-1.5 text-main">Parent (provide)</span>
+        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0 text-muted" aria-hidden />
+        <span className="rounded-xl border border-border/70 bg-bw px-3.5 py-1.5 shadow-sm">Child</span>
+        <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0 text-muted" aria-hidden />
+        <span className="rounded-xl border border-main/40 bg-main/10 px-3.5 py-1.5 text-main">Grandchild (inject)</span>
       </div>
 
       <CodeBlock title="Parent — provide" code={codes[12]} />

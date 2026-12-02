@@ -141,13 +141,13 @@ export function MusicContent() {
       />
 
       <Section title="Now Playing" className="mb-12">
-        <div className="neo neo-press reveal-on-scroll bg-main p-4 text-main-fg sm:p-5">
+        <div className="neo neo-press reveal-on-scroll rounded-2xl border border-main/40 bg-gradient-to-br from-main/15 via-bw to-main/5 p-4 text-fg shadow-md sm:p-5">
           <div className="flex items-center gap-4">
-            <div className="neo relative flex h-16 w-16 flex-shrink-0 items-center justify-center" style={swatch(nowPlaying)}>
+            <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl shadow-md" style={swatch(nowPlaying)}>
               <Music className="h-8 w-8" aria-hidden />
               {isPlaying && (
                 <span
-                  className="absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full border-2 border-border bg-[oklch(72%_0.19_145)]"
+                  className="absolute -bottom-1 -right-1 h-3.5 w-3.5 rounded-full ring-2 ring-bw bg-emerald-500"
                   aria-hidden="true"
                 />
               )}
@@ -168,9 +168,9 @@ export function MusicContent() {
               aria-valuemax={100}
               aria-valuenow={Math.round(progressPercent)}
               onClick={onSeek}
-              className="relative h-3 cursor-pointer overflow-hidden rounded-base border-2 border-border bg-bw"
+              className="relative h-2.5 cursor-pointer overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800"
             >
-              <div className="absolute inset-y-0 left-0 bg-border" style={{ width: `${progressPercent}%` }} />
+              <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-main to-indigo-400" style={{ width: `${progressPercent}%` }} />
             </div>
             <div className="mt-1.5 flex justify-between text-xs tabular-nums">
               <span>{formatTime(currentTime)}</span>
@@ -213,7 +213,7 @@ export function MusicContent() {
             <p className="mt-4 text-center text-xs">No audio file linked yet for this track.</p>
           ) : (
             errorMessage && (
-              <p className="mt-4 rounded-base border-2 border-border bg-bw px-3 py-1.5 text-center text-xs text-fg">
+              <p className="mt-4 rounded-xl border border-border/70 bg-bw px-3 py-1.5 text-center text-xs text-fg shadow-sm">
                 {errorMessage}
               </p>
             )
@@ -233,12 +233,12 @@ export function MusicContent() {
                   onClick={() => play(track)}
                   aria-current={current ? 'true' : undefined}
                   className={cn(
-                    'neo neo-press group flex w-full items-center gap-3 p-3 text-left',
-                    current ? 'bg-main text-main-fg' : 'bg-bw text-fg',
+                    'neo neo-press group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200',
+                    current ? 'border-main/50 bg-main/10 text-fg shadow-sm' : 'bg-bw text-fg border border-border/70 hover:border-main/40',
                   )}
                 >
                   <span
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-base border-2 border-border text-sm font-heading"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl shadow-sm text-sm font-heading"
                     style={swatch(track)}
                   >
                     {playing ? <AudioLines className="h-5 w-5" aria-label="Playing" /> : track.title.charAt(0)}

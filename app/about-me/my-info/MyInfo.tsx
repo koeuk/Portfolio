@@ -52,7 +52,7 @@ export function MyInfo() {
           <img
             src={personalInfo.image}
             alt={personalInfo.name}
-            className="neo h-[clamp(6rem,34vw,9rem)] w-[clamp(6rem,34vw,9rem)] flex-shrink-0 bg-main object-cover sm:h-48 sm:w-48"
+            className="h-[clamp(6rem,34vw,9rem)] w-[clamp(6rem,34vw,9rem)] flex-shrink-0 rounded-2xl ring-2 ring-border/80 shadow-xl object-cover sm:h-48 sm:w-48 transition-all duration-300 hover:ring-main/50"
           />
         </div>
       </header>
@@ -69,7 +69,7 @@ export function MyInfo() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="neo neo-press reveal-on-scroll flex items-center gap-2.5 bg-bw px-4 py-2.5 font-heading text-sm"
+              className="neo neo-press reveal-on-scroll flex items-center gap-2.5 rounded-xl border border-border/70 bg-bw px-4 py-2.5 font-heading text-sm shadow-sm hover:border-main/50 hover:text-main transition-all"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor" aria-hidden="true">
                 <path d={socials.find(social => social.href === link.href)?.path} />

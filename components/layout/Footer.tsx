@@ -10,7 +10,7 @@ export function Footer() {
   const { t } = useI18n()
 
   return (
-    <footer className="border-t-2 border-border bg-bw py-10">
+    <footer className="border-t border-border/60 bg-bw/60 backdrop-blur-md py-12">
       <Container wide className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-sm">
           <p className="font-heading">
