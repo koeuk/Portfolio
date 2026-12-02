@@ -44,7 +44,7 @@ export function ExperienceList() {
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {shown.map((experience, index) => (
-          <ProjectCard key={experience.id} experience={experience} number={index + 1} maxTags={6} titleAs="h2" />
+          <ProjectCard key={experience.id} experience={experience} number={index + 1} titleAs="h2" />
         ))}
       </div>
     </>

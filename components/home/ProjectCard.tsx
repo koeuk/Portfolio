@@ -3,28 +3,23 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
-import { Tag } from '@/components/ui/Tag'
 import type { Experience } from '@/lib/data'
 
 /**
- * A personal project as a card: screenshot, period, title, company, a short
- * description and the first few technologies. Used on the home page and /experience.
+ * A personal project as a card: screenshot, period, title and company. Used on the home page and /experience.
  */
 export function ProjectCard({
   experience,
   number,
-  maxTags = 3,
   titleAs: Title = 'h3',
 }: {
   experience: Experience
   /** Shown as a small index badge on the screenshot */
   number?: number
-  maxTags?: number
   titleAs?: 'h2' | 'h3'
 }) {
   const { t } = useI18n()
   const role = t(`experience.${experience.id}.role`)
-  const extraTags = experience.technologies.length - maxTags
 
   return (
     <Link
@@ -57,16 +52,6 @@ export function ProjectCard({
 
         <Title className="t-h3 mt-3">{role}</Title>
         <p className="mt-1 truncate text-sm text-muted">{t(`experience.${experience.id}.company`)}</p>
-        <p className="mt-3 line-clamp-3 flex-grow text-sm leading-relaxed text-fg/80">
-          {t(`experience.${experience.id}.description`)}
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-1.5">
-          {experience.technologies.slice(0, maxTags).map(technology => (
-            <Tag key={technology}>{technology}</Tag>
-          ))}
-          {extraTags > 0 && <span className="font-mono text-[11px] font-semibold text-muted">+{extraTags}</span>}
-        </div>
       </div>
     </Link>
   )
