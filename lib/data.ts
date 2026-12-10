@@ -345,9 +345,9 @@ export const useData = () => {
       period: "2026",
       description: "A personal finance tracker for expenses, income, budgets, savings and debts. One Laravel API behind three clients: a Vue web app, a Flutter app and a React Native (Expo) app, with dual USD/riel currency, recurring entries, reports exported to PDF/XLSX/CSV, and English and Khmer throughout.",
       technologies: ["Laravel 13", "Vue 3", "Flutter", "React Native", "Expo", "Inertia.js", "Shadcn UI", "Tailwind CSS", "MySQL"],
-      liveUrl: "https://spendlog-static.vercel.app/#/dashboard",
+      liveUrl: "https://budgettracking.site/",
       liveLinks: [
-        { label: "Live App", url: "https://budgettracking.site/login" },
+        { label: "Static Preview", url: "https://spendlog-static.vercel.app/#/dashboard" },
       ],
       demoLogin: { email: "admin@gmail.com", password: "12345678" },
       images: ["dashboard", "expenses", "budgets", "incomes", "savings", "borrowings", "reports", "categories", "login"].map(
