@@ -735,6 +735,22 @@ const translations: Translations = {
     zh: "使用 Angular 和 Laravel 构建的全栈任务管理应用。支持组织项目与任务看板、分配任务、跟踪优先级和截止日期，并通过评论和项目邀请进行协作。包含检查清单、附件、重复任务、任务依赖、通知，以及提供报表和分析的管理后台。",
   },
 
+  "experience.7.role": {
+    en: "CoffeeTrail",
+    km: "CoffeeTrail",
+    zh: "CoffeeTrail",
+  },
+  "experience.7.company": {
+    en: "Coffee Shop Discovery Platform",
+    km: "វេទិកាស្វែងរកហាងកាហ្វេ",
+    zh: "咖啡馆发现平台",
+  },
+  "experience.7.description": {
+    en: "A coffee shop discovery platform for Cambodia built with Nuxt and Laravel. Find nearby cafés on an interactive map, filter by location, price and amenities, read and share reviews, and save favorites or places to visit. Includes an admin dashboard for managing cafés, users, reviews and reports.",
+    km: "វេទិកាស្វែងរកហាងកាហ្វេនៅកម្ពុជា ដែលបង្កើតដោយ Nuxt និង Laravel។ ស្វែងរកហាងកាហ្វេនៅជិតអ្នកលើផែនទីអន្តរកម្ម ច្រោះតាមទីតាំង តម្លៃ និងបរិក្ខារ អាន និងចែករំលែកការវាយតម្លៃ ហើយរក្សាទុកហាងដែលចូលចិត្ត ឬចង់ទៅ។ រួមមានផ្ទាំងគ្រប់គ្រងសម្រាប់ហាងកាហ្វេ អ្នកប្រើប្រាស់ ការវាយតម្លៃ និងរបាយការណ៍។",
+    zh: "使用 Nuxt 和 Laravel 构建的柬埔寨咖啡馆发现平台。通过交互式地图查找附近的咖啡馆，按位置、价格和设施筛选，阅读和分享评价，并保存收藏或想去的地点。包含用于管理咖啡馆、用户、评价和举报的管理后台。",
+  },
+
   // About
   "about.title": { en: "About Me", km: "អំពីខ្ញុំ", zh: "关于我" },
   "about.bio": {

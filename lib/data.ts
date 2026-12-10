@@ -369,6 +369,16 @@ export const useData = () => {
       liveUrl: "https://ticklist.site/",
       images: ["/images/ticklist/dashboard-light.png", "/images/ticklist/dashboard-dark.png"],
     },
+    {
+      id: "7",
+      role: "CoffeeTrail",
+      company: "Coffee Shop Discovery Platform",
+      period: "2026",
+      description: "A coffee shop discovery platform for Cambodia built with Nuxt and Laravel. Find nearby cafés on an interactive map, filter by location, price and amenities, read and share reviews, and save favorites or places to visit. Includes an admin dashboard for managing cafés, users, reviews and reports.",
+      technologies: ["Nuxt 4", "Vue.js", "Laravel 13", "Inertia.js", "Laravel Sanctum", "Tailwind CSS", "MySQL", "Leaflet"],
+      liveUrl: "https://coffeetrail.ticklist.site/",
+      images: ["/images/coffeetrail/home.png"],
+    },
   ];
 
   const badges = [
