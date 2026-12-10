@@ -379,6 +379,16 @@ export const useData = () => {
       liveUrl: "https://coffeetrail.ticklist.site/",
       images: ["/images/coffeetrail/home.png"],
     },
+    {
+      id: "8",
+      role: "DropLinks",
+      company: "Media Download & Management Platform",
+      period: "2026",
+      description: "A media download and management platform built with Nuxt and FastAPI. Download from supported media URLs, track progress in real time, organize files with search and favorites, convert audio and video with FFmpeg, and remove image backgrounds. Includes guest downloads, user authentication, and an admin dashboard.",
+      technologies: ["Nuxt 4", "Vue 3", "Python", "FastAPI", "MySQL", "SQLAlchemy", "WebSockets", "FFmpeg", "yt-dlp", "rembg", "Docker"],
+      liveUrl: "https://droplinks.site/",
+      images: ["/images/droplinks/home.png"],
+    },
   ];
 
   const badges = [

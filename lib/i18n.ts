@@ -751,6 +751,22 @@ const translations: Translations = {
     zh: "使用 Nuxt 和 Laravel 构建的柬埔寨咖啡馆发现平台。通过交互式地图查找附近的咖啡馆，按位置、价格和设施筛选，阅读和分享评价，并保存收藏或想去的地点。包含用于管理咖啡馆、用户、评价和举报的管理后台。",
   },
 
+  "experience.8.role": {
+    en: "DropLinks",
+    km: "DropLinks",
+    zh: "DropLinks",
+  },
+  "experience.8.company": {
+    en: "Media Download & Management Platform",
+    km: "វេទិកាទាញយក និងគ្រប់គ្រងឯកសារមេឌៀ",
+    zh: "媒体下载与管理平台",
+  },
+  "experience.8.description": {
+    en: "A media download and management platform built with Nuxt and FastAPI. Download from supported media URLs, track progress in real time, organize files with search and favorites, convert audio and video with FFmpeg, and remove image backgrounds. Includes guest downloads, user authentication, and an admin dashboard.",
+    km: "វេទិកាទាញយក និងគ្រប់គ្រងឯកសារមេឌៀ ដែលបង្កើតដោយ Nuxt និង FastAPI។ ទាញយកពីតំណមេឌៀដែលគាំទ្រ តាមដានវឌ្ឍនភាពភ្លាមៗ រៀបចំឯកសារជាមួយការស្វែងរក និងបញ្ជីចំណូលចិត្ត បម្លែងសំឡេង និងវីដេអូដោយ FFmpeg និងលុបផ្ទៃខាងក្រោយរូបភាព។ រួមមានការទាញយកដោយមិនចាំបាច់មានគណនី ការផ្ទៀងផ្ទាត់អ្នកប្រើប្រាស់ និងផ្ទាំងគ្រប់គ្រង។",
+    zh: "使用 Nuxt 和 FastAPI 构建的媒体下载与管理平台。支持从兼容的媒体链接下载内容、实时跟踪进度、通过搜索和收藏整理文件、使用 FFmpeg 转换音视频，以及移除图片背景。包含免登录下载、用户认证和管理后台。",
+  },
+
   // About
   "about.title": { en: "About Me", km: "អំពីខ្ញុំ", zh: "关于我" },
   "about.bio": {
