@@ -719,6 +719,22 @@ const translations: Translations = {
     zh: "管理支出、收入、预算、储蓄和借款的个人理财应用。一个 Laravel API 同时支撑三个客户端：Vue 网页端、Flutter 应用和 React Native (Expo) 应用，支持美元/瑞尔双币种、定期记账、报表导出为 PDF/XLSX/CSV，并全面支持英文和高棉文。",
   },
 
+  "experience.6.role": {
+    en: "Ticklist",
+    km: "Ticklist",
+    zh: "Ticklist",
+  },
+  "experience.6.company": {
+    en: "Task Management System",
+    km: "ប្រព័ន្ធគ្រប់គ្រងកិច្ចការ",
+    zh: "任务管理系统",
+  },
+  "experience.6.description": {
+    en: "A full-stack task management app built with Angular and Laravel. Organize projects and task boards, assign tasks, track priorities and deadlines, and collaborate through comments and project invitations. Includes checklists, attachments, recurring tasks, task dependencies, notifications, and an admin dashboard with reports and analytics.",
+    km: "កម្មវិធីគ្រប់គ្រងកិច្ចការដែលបង្កើតដោយ Angular និង Laravel។ រៀបចំគម្រោង និងក្តារកិច្ចការ ចាត់តាំងកិច្ចការ តាមដានអាទិភាព និងកាលកំណត់ ហើយសហការតាមរយៈមតិយោបល់ និងការអញ្ជើញចូលគម្រោង។ រួមមានបញ្ជីត្រួតពិនិត្យ ឯកសារភ្ជាប់ កិច្ចការដដែលៗ កិច្ចការដែលពឹងផ្អែកលើគ្នា ការជូនដំណឹង និងផ្ទាំងគ្រប់គ្រងដែលមានរបាយការណ៍ និងការវិភាគ។",
+    zh: "使用 Angular 和 Laravel 构建的全栈任务管理应用。支持组织项目与任务看板、分配任务、跟踪优先级和截止日期，并通过评论和项目邀请进行协作。包含检查清单、附件、重复任务、任务依赖、通知，以及提供报表和分析的管理后台。",
+  },
+
   // About
   "about.title": { en: "About Me", km: "អំពីខ្ញុំ", zh: "关于我" },
   "about.bio": {

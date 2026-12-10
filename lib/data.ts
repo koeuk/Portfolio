@@ -359,6 +359,16 @@ export const useData = () => {
         { label: "React Native", url: "https://github.com/koeuk/spendlog_native" },
       ],
     },
+    {
+      id: "6",
+      role: "Ticklist",
+      company: "Task Management System",
+      period: "2026",
+      description: "A full-stack task management app built with Angular and Laravel. Organize projects and task boards, assign tasks, track priorities and deadlines, and collaborate through comments and project invitations. Includes checklists, attachments, recurring tasks, task dependencies, notifications, and an admin dashboard with reports and analytics.",
+      technologies: ["Angular 18", "TypeScript", "Angular Material", "Laravel 13", "Laravel Sanctum", "MySQL", "Chart.js", "SCSS"],
+      liveUrl: "https://ticklist.site/",
+      images: ["/images/ticklist/dashboard-light.png", "/images/ticklist/dashboard-dark.png"],
+    },
   ];
 
   const badges = [
