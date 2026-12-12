@@ -21,7 +21,7 @@ export function CvViewer({ open, onClose }: { open: boolean; onClose: () => void
 
       <Transition name="cv-slide" show={open}>
         <aside
-          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col overflow-hidden border-l border-line bg-bg sm:w-[min(92vw,900px)] sm:rounded-l-card"
+          className="fixed inset-y-0 right-0 z-[9999] flex w-full flex-col overflow-hidden border-l border-line bg-bg sm:w-[min(92vw,900px)] sm:rounded-l-[20px]"
           role="dialog"
           aria-modal="true"
           aria-label={t('cv.title')}

@@ -34,7 +34,7 @@ export default function GitHubPage() {
       />
 
       <div className="bento-tile mb-14 overflow-hidden p-2.5 sm:p-4">
-        <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full rounded-base" />
+        <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full rounded-card" />
       </div>
 
       <Section title="Contribution History" className="mb-0 sm:mb-0">
@@ -55,7 +55,7 @@ export default function GitHubPage() {
               <img
                 src={`/images/github/contributions-${year}.png`}
                 alt={`GitHub Contributions ${year}`}
-                className="block w-full rounded-base"
+                className="block w-full rounded-card"
                 loading="lazy"
               />
             </div>

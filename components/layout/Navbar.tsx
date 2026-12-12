@@ -17,6 +17,8 @@ const navLinks = [
   { href: '/#about', section: 'about', label: 'nav.about' },
 ]
 
+const sectionIds = [...navLinks.map(link => link.section), 'contact']
+
 /** Which home-page section is under the top bar, for the active link. */
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState('home')
@@ -26,14 +28,14 @@ function useActiveSection(enabled: boolean) {
 
     const onScroll = () => {
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 100) {
-        setActive('about')
+        setActive('contact')
         return
       }
-      const position = window.scrollY + 150
-      for (let index = navLinks.length - 1; index > 0; index--) {
-        const element = document.getElementById(navLinks[index].section)
-        if (element && element.offsetTop <= position) {
-          setActive(navLinks[index].section)
+      for (let index = sectionIds.length - 1; index > 0; index--) {
+        const section = sectionIds[index]
+        const element = document.getElementById(section)
+        if (element && element.getBoundingClientRect().top <= 150) {
+          setActive(section)
           return
         }
       }
@@ -42,7 +44,11 @@ function useActiveSection(enabled: boolean) {
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [enabled])
 
   return active
@@ -78,11 +84,11 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-md transition-shadow duration-200',
+        'sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-md transition-shadow duration-200 sm:h-[var(--desktop-header-height)]',
         scrolled && 'shadow-brutal-sm',
       )}
     >
-      <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-3 px-5 sm:h-[74px] sm:px-8">
+      <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-3 px-5 sm:h-full sm:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t('nav.home')}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bw text-fg">
             <CodeXml className="h-5 w-5" aria-hidden />
@@ -135,7 +141,14 @@ export function Navbar() {
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Link href="#contact" className="hidden h-10 items-center gap-2 rounded-full border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex">
+          <Link
+            href="#contact"
+            aria-current={isActive('contact') ? 'true' : undefined}
+            className={cn(
+              'hidden h-10 items-center gap-2 rounded-full border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex',
+              isActive('contact') && 'bg-soft',
+            )}
+          >
             {t('nav.contact')}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
@@ -160,7 +173,15 @@ export function Navbar() {
               </li>
             ))}
             <li>
-              <Link href="#contact" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-full px-4 py-2.5 text-base font-semibold text-accent hover:bg-soft">
+              <Link
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                aria-current={isActive('contact') ? 'true' : undefined}
+                className={cn(
+                  'flex items-center gap-2 rounded-full px-4 py-2.5 text-base font-semibold text-accent hover:bg-soft',
+                  isActive('contact') && 'bg-soft',
+                )}
+              >
                 {t('nav.contact')}
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>

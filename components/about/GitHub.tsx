@@ -20,7 +20,7 @@ export function GitHub() {
         <img
           src="https://github-readme-activity-graph.vercel.app/graph?username=koeuk&theme=react-dark&hide_border=true&area=true"
           alt="GitHub contribution activity graph"
-          className="block w-full rounded-base"
+          className="block w-full rounded-card"
           loading="lazy"
         />
       </div>

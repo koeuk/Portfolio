@@ -25,14 +25,14 @@ export function ProjectCard({
       className="bento-tile neo-press project-tile group flex flex-col overflow-hidden p-2.5 text-fg"
     >
       <div className={cn(
-        'flex shrink-0 items-center justify-center overflow-hidden rounded-base bg-soft',
+        'flex shrink-0 items-center justify-center overflow-hidden rounded-card bg-soft',
         compact ? 'aspect-[16/10] px-2.5 pt-2.5' : 'h-48 px-5 pt-5 sm:h-56 sm:px-7 sm:pt-7 lg:h-[clamp(12rem,20vw,17.5rem)]',
       )}>
         {image ? (
           <img
             src={image}
             alt=""
-            className="h-full w-full rounded-t-lg border border-black/10 bg-white object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1"
+            className="h-full w-full rounded-card border border-black/10 bg-white object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1"
             loading="lazy"
           />
         ) : (

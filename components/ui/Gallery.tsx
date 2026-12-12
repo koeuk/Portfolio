@@ -167,7 +167,7 @@ export function ScreenshotGrid({
           className="group reveal-on-scroll block w-full cursor-zoom-in text-left focus-visible:outline-none"
         >
           <span className="bento-tile neo-press block p-2 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring">
-            <img src={image.src} alt={image.alt} className="block h-auto w-full rounded-[16px]" loading="lazy" />
+            <img src={image.src} alt={image.alt} className="block h-auto w-full rounded-card" loading="lazy" />
             {image.caption && <span className="block px-2 py-2.5 text-sm text-muted">{image.caption}</span>}
           </span>
         </button>

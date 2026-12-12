@@ -5,7 +5,12 @@
 /* ───────────────────────── Tokens ───────────────────────── */
 @layer base {
   :root {
+    --desktop-header-height: 75px;
     --background: #f7f7f5;
+    --page-gradient:
+      radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #dfe8fd, transparent 76%),
+      radial-gradient(ellipse min(75vw, 52rem) 40rem at 0 23rem, #f4e4ed, transparent 76%),
+      linear-gradient(155deg, #faf7f2, var(--background) 52%, #edf2fc);
     --secondary-background: #ffffff;
     --soft: #f1f2f3;
     --foreground: #1b1c20;
@@ -27,6 +32,10 @@
 
   html.dark {
     --background: #151618;
+    --page-gradient:
+      radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #25365a, transparent 76%),
+      radial-gradient(ellipse min(75vw, 52rem) 40rem at 0 23rem, #36243e, transparent 76%),
+      linear-gradient(155deg, #18191d, var(--background) 52%, #182339);
     --secondary-background: #1d1f23;
     --soft: #25282d;
     --foreground: #f3f4f6;
@@ -52,6 +61,7 @@
 
   body {
     @apply bg-bg font-sans font-base text-base text-fg antialiased;
+    background-image: var(--page-gradient);
   }
 
   h1,
@@ -96,6 +106,30 @@
   }
 }
 
+@layer components {
+  .home-sections > section {
+    @apply px-5 sm:px-8;
+  }
+
+  @screen lg {
+    .home-sections > section,
+    .home-contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - var(--desktop-header-height));
+      min-height: calc(100svh - var(--desktop-header-height));
+      margin-bottom: 0;
+      padding-block: clamp(2rem, 5vh, 4rem);
+      scroll-margin-top: var(--desktop-header-height);
+    }
+
+    .home-sections > section {
+      padding-inline: max(theme('spacing.8'), calc((100% - theme('maxWidth.wide')) / 2 + theme('spacing.8')));
+    }
+  }
+}
+
 /* ───────────────────────── Type scale ─────────────────────────
    One standard size per role, used across every page. */
 @layer components {
@@ -132,7 +166,8 @@
 /* ───────────────────────── Surfaces ───────────────────────── */
 @layer components {
   .bento-tile,
-  .neo {
+  .neo,
+  .glass {
     @apply min-w-0 rounded-card border border-line bg-bw;
   }
 
@@ -164,10 +199,6 @@
   .grid-paper {
     background-image: radial-gradient(color-mix(in srgb, currentColor 15%, transparent) 1px, transparent 1px);
     background-size: 18px 18px;
-  }
-
-  .glass {
-    @apply rounded-card border border-line bg-bw;
   }
 
   .portrait-tile {
@@ -225,11 +256,11 @@
   @apply rounded-md border border-line bg-soft px-1.5 py-0.5 font-mono text-[0.82em] text-fg;
 }
 .article blockquote {
-  @apply rounded-base border-l-4 border-main bg-tint p-5 font-medium text-fg;
+  @apply rounded-card border-l-4 border-main bg-tint p-5 font-medium text-fg;
 }
 /* Wide tables scroll inside their frame instead of widening the page on phones */
 .article .table-scroll {
-  @apply overflow-x-auto rounded-base border border-line bg-bw;
+  @apply overflow-x-auto rounded-card border border-line bg-bw;
 }
 .article table {
   @apply w-full border-separate border-spacing-0 text-sm;

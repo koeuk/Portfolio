@@ -99,7 +99,7 @@ export function HotelBooking() {
         subtitle="Hotel Booking System"
         media={
           <div className="bento-tile flex min-h-52 items-center overflow-hidden bg-tint p-4 sm:p-5">
-            <img src="/images/hotel-booking/4.png" alt="Hotel Booking interface" className="w-full rounded-base border border-line" />
+            <img src="/images/hotel-booking/4.png" alt="Hotel Booking interface" className="w-full rounded-card border border-line" />
           </div>
         }
         actions={

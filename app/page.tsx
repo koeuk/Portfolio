@@ -3,16 +3,15 @@ import { Hero } from '@/components/home/Hero'
 import { Projects } from '@/components/home/Projects'
 import { Skills } from '@/components/home/Skills'
 import { WorkExperience } from '@/components/home/WorkExperience'
-import { Container } from '@/components/ui/Container'
 
 export default function HomePage() {
   return (
-    <Container wide>
+    <div className="home-sections">
       <Hero />
       <Projects />
       <Skills />
       <WorkExperience />
       <About />
-    </Container>
+    </div>
   )
 }

@@ -7,12 +7,12 @@ import { SocialLinks } from '@/components/layout/SocialLinks'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { useData } from '@/lib/data'
 
-export function Footer() {
+export function Footer({ fullScreen = false }: { fullScreen?: boolean }) {
   const { personalInfo } = useData()
   const { t } = useI18n()
 
   return (
-    <footer id="contact">
+    <footer id="contact" className={fullScreen ? 'home-contact' : undefined}>
       <Container wide>
         <div className="bento-grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="bento-tile flex flex-col items-start justify-between gap-6 p-6 sm:p-9 lg:p-11">
