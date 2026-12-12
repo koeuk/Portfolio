@@ -7,11 +7,16 @@ import { ViewCount } from '@/components/home/ViewCount'
 import { SocialLinks } from '@/components/layout/SocialLinks'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { Button } from '@/components/ui/Button'
-import { Transition } from '@/components/ui/Transition'
+import { Elias, type EliasBook } from '@/components/ui/elias-author-hero'
 import { useData } from '@/lib/data'
 import { useSkillIcons } from '@/lib/skill-icons'
 
-const roleKeys = ['hero.roles.mobile', 'hero.roles.webDesign', 'hero.roles.frontend', 'hero.roles.backend', 'hero.roles.fullstack']
+const coverStyles = [
+  { art: 'path', colors: { cover: '#e2daf0', type: '#20182b', spine: '#a99bc9' } },
+  { art: 'lamp', colors: { cover: '#d3e3d2', type: '#19251d', spine: '#88aa91' } },
+  { art: 'days', colors: { cover: '#d3e6f1', type: '#172333', spine: '#8fb5cc' } },
+] satisfies Pick<EliasBook, 'art' | 'colors'>[]
+
 const stack = ['Laravel', 'Vue.js', 'TypeScript', 'React Native']
 const dateLocales = { en: 'en-US', km: 'km-KH', zh: 'zh-CN' } as const
 
@@ -41,36 +46,61 @@ function LocalTime() {
 }
 
 export function Hero() {
-  const { personalInfo } = useData()
+  const { experiences, personalInfo } = useData()
   const { t } = useI18n()
   const { getIcon } = useSkillIcons()
-  const [roleIndex, setRoleIndex] = useState(0)
   const [cvOpen, setCvOpen] = useState(false)
+  const [first, ...rest] = personalInfo.name.split(' ')
 
-  useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const timer = setInterval(() => {
-      if (!motion.matches) setRoleIndex(index => (index + 1) % roleKeys.length)
-    }, 3600)
-    return () => clearInterval(timer)
-  }, [])
+  const books = experiences.slice(0, coverStyles.length).map((project, index) => {
+    const title = t(`experience.${project.id}.role`)
+
+    return {
+      ...coverStyles[index],
+      label: title,
+      title,
+      href: project.path ?? `/experience/${project.id}`,
+      coverLines: [title],
+      topics: [project.period],
+      chapter: t('nav.personalProjects'),
+      chapterTitle: title,
+      text: t(`experience.${project.id}.company`),
+    }
+  })
 
   return (
-    <section id="home" aria-labelledby="home-title" className="mb-14 sm:mb-20">
-      <div className="bento-grid sm:grid-cols-2 md:grid-cols-12">
-        <div className="flex min-w-0 flex-col items-start justify-center py-5 sm:col-span-2 sm:py-8 md:col-span-7 md:pr-6 lg:min-h-[366px] lg:pr-10">
-          <div className="inline-flex items-center gap-2 text-sm font-medium text-muted">
-            <span className="h-2 w-2 rounded-full bg-success ring-[3px] ring-success/15" aria-hidden="true" />
-            {t('hero.available')}
-          </div>
-          <h1 id="home-title" className="t-display mt-5 sm:mt-7">
-            {personalInfo.name}
-          </h1>
-          <p className="mt-4 font-display text-xl font-bold tracking-tight sm:text-2xl">
-            {t('hero.role')}
-          </p>
-          <p className="mt-2 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">{t('hero.blurb')}</p>
-          <div className="mt-6 flex flex-wrap gap-2.5 sm:mt-7">
+    <>
+      <Elias
+        id="home"
+        className="mb-14 sm:mb-20"
+        name={{ first, last: rest.join(' ') }}
+        intro={{
+          roles: [t('hero.available')],
+          headline: [t('hero.role')],
+          description: t('hero.blurb'),
+        }}
+        portrait={{
+          src: '/images/koeuk-profile.png',
+          alt: personalInfo.name,
+          width: 564,
+          height: 564,
+        }}
+        books={books}
+        bookCard={{
+          href: '/#personal-projects',
+          open: t('hero.openProject'),
+          close: t('common.close'),
+          folio: '1',
+        }}
+        splash={{ openAt: 0.85, openDuration: 0.65, fontTimeout: 0.45 }}
+        motion={{
+          delays: { first: 0, last: 0.08, portrait: 0.15, book: 0.22, intro: 0.25, socials: 0.3 },
+          letterStagger: 0.04,
+          bookCycle: 6,
+          spotlight: { readyAfter: 1.15 },
+        }}
+        actions={
+          <div className="flex flex-wrap gap-2">
             <Button href="/#personal-projects" variant="main">
               {t('hero.cta')}
               <ArrowDownRight className="h-4 w-4" aria-hidden />
@@ -80,62 +110,42 @@ export function Hero() {
               {t('hero.viewCv')}
             </Button>
           </div>
-        </div>
-
-        <figure className="bento-tile portrait-tile flex flex-col overflow-hidden sm:col-span-2 md:col-span-5 md:row-span-2">
-          <div className="relative min-h-[278px] flex-1 sm:min-h-[335px]">
-            <img
-              src="/images/koeuk-profile.png"
-              alt={personalInfo.name}
-              width={564}
-              height={564}
-              fetchPriority="high"
-              className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-full object-contain object-bottom"
-            />
-          </div>
-          <figcaption className="min-h-[3.5rem] border-t border-line bg-bw px-4 py-3 sm:px-5">
-            <p className="sr-only">{t('hero.rolesEyebrow')}</p>
-            <div className="overflow-hidden text-sm font-semibold leading-7 sm:text-base">
-              <Transition name="role-swap">
-                <span key={roleIndex} className="block">{t(roleKeys[roleIndex])}</span>
-              </Transition>
+        }
+        details={
+          <div className="grid gap-3">
+            <div>
+              <p className="t-label mb-1">{t('hero.basedIn')}</p>
+              <p className="flex items-start gap-1.5 text-sm font-semibold">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                {t('hero.location')}
+              </p>
+              <LocalTime />
             </div>
-          </figcaption>
-        </figure>
-
-        <div className="grid content-start gap-5 border-t border-line py-4 sm:col-span-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:py-5 md:col-span-7">
-          <div className="min-w-0">
-            <p className="t-label mb-2">{t('hero.basedIn')}</p>
-            <p className="flex items-start gap-1.5 text-sm font-semibold">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
-              {t('hero.location')}
-            </p>
-            <LocalTime />
+            <div className="border-t border-line pt-3">
+              <p className="t-label mb-2">{t('hero.skillsEyebrow')}</p>
+              <ul className="flex flex-wrap gap-x-3 gap-y-2">
+                {stack.map(name => (
+                  <li key={name} className="inline-flex items-center gap-1.5 text-sm font-medium">
+                    <span
+                      className="h-4 w-4 [&_svg]:h-full [&_svg]:w-full"
+                      aria-hidden="true"
+                      dangerouslySetInnerHTML={{ __html: getIcon(name) }}
+                    />
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-
-          <div className="min-w-0">
-            <p className="t-label mb-2">{t('hero.skillsEyebrow')}</p>
-            <ul className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              {stack.map(name => (
-                <li key={name} className="inline-flex items-center gap-1.5 text-sm font-medium">
-                  <span
-                    className="h-4 w-4 [&_svg]:h-full [&_svg]:w-full"
-                    aria-hidden="true"
-                    dangerouslySetInnerHTML={{ __html: getIcon(name) }}
-                  />
-                  {name}
-                </li>
-              ))}
-            </ul>
+        }
+        footer={
+          <div className="flex flex-wrap items-center gap-2">
+            <SocialLinks className="gap-1.5" />
+            <ViewCount />
           </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <SocialLinks />
-        <ViewCount />
-      </div>
+        }
+      />
       <CvViewer open={cvOpen} onClose={() => setCvOpen(false)} />
-    </section>
+    </>
   )
 }
