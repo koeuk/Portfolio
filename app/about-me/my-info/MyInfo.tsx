@@ -55,7 +55,7 @@ export function MyInfo() {
 
         <section className="bento-tile bg-tint p-6 sm:p-8">
           <h2 className="t-h3">{t('footer.ctaEyebrow')}</h2>
-          <div className="mt-4 grid gap-2 min-[430px]:grid-cols-2">
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {socials.map(social => (
               <a
                 key={social.href}

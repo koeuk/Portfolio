@@ -26,8 +26,8 @@ export default function GitHubPage() {
         eyebrow="github.com/koeuk"
         title="GitHub Profile"
         media={
-          <div className="contact-tile flex flex-col items-start justify-center rounded-card p-6 text-white sm:p-8">
-            <p className="t-label text-[#dae1ff]">Total contributions since 2023</p>
+          <div className="bento-tile flex flex-col items-start justify-center bg-soft p-6 sm:p-8">
+            <p className="t-label">Total contributions since 2023</p>
             <p className="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">2,861</p>
           </div>
         }

@@ -102,8 +102,9 @@
   .t-display {
     @apply font-display font-bold;
     font-size: clamp(3.1rem, 7.3vw, 6.6rem);
-    letter-spacing: -0.064em;
+    letter-spacing: -0.055em;
     line-height: 0.96;
+    word-spacing: 0.035em;
   }
   /* Page title */
   .t-h1 {

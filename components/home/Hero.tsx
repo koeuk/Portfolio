@@ -58,7 +58,7 @@ export function Hero() {
   return (
     <section id="home" aria-labelledby="home-title" className="mb-14 sm:mb-20">
       <div className="bento-grid sm:grid-cols-2 md:grid-cols-12">
-        <div className="bento-tile flex flex-col items-start justify-center p-6 sm:col-span-2 sm:p-10 md:col-span-7 lg:min-h-[366px] lg:p-12">
+        <div className="flex min-w-0 flex-col items-start justify-center py-5 sm:col-span-2 sm:py-8 md:col-span-7 md:pr-6 lg:min-h-[366px] lg:pr-10">
           <div className="inline-flex items-center gap-2 text-sm font-medium text-muted">
             <span className="h-2 w-2 rounded-full bg-success ring-[3px] ring-success/15" aria-hidden="true" />
             {t('hero.available')}
@@ -103,31 +103,31 @@ export function Hero() {
           </figcaption>
         </figure>
 
-        <div className="bento-tile flex items-center gap-3 p-4 sm:p-5 md:col-span-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-base bg-soft text-muted">
-            <MapPin className="h-[18px] w-[18px]" aria-hidden />
-          </span>
+        <div className="grid content-start gap-5 border-t border-line py-4 sm:col-span-2 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:py-5 md:col-span-7">
           <div className="min-w-0">
-            <p className="t-label mb-1">{t('hero.basedIn')}</p>
-            <p className="font-display text-base font-bold leading-tight">{t('hero.location')}</p>
+            <p className="t-label mb-2">{t('hero.basedIn')}</p>
+            <p className="flex items-start gap-1.5 text-sm font-semibold">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />
+              {t('hero.location')}
+            </p>
             <LocalTime />
           </div>
-        </div>
 
-        <div className="bento-tile flex flex-col justify-center px-4 py-4 sm:p-5 md:col-span-4">
-          <p className="t-label mb-3">{t('hero.skillsEyebrow')}</p>
-          <ul className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {stack.map(name => (
-              <li key={name} className="inline-flex items-center gap-1.5 text-xs font-semibold">
-                <span
-                  className="h-4 w-4 [&_svg]:h-full [&_svg]:w-full"
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: getIcon(name) }}
-                />
-                {name}
-              </li>
-            ))}
-          </ul>
+          <div className="min-w-0">
+            <p className="t-label mb-2">{t('hero.skillsEyebrow')}</p>
+            <ul className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              {stack.map(name => (
+                <li key={name} className="inline-flex items-center gap-1.5 text-sm font-medium">
+                  <span
+                    className="h-4 w-4 [&_svg]:h-full [&_svg]:w-full"
+                    aria-hidden="true"
+                    dangerouslySetInnerHTML={{ __html: getIcon(name) }}
+                  />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 

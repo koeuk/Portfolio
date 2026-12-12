@@ -56,6 +56,7 @@ export function CvViewer({ open, onClose }: { open: boolean; onClose: () => void
                 className={buttonClass('neutral', 'h-10 w-10 px-0 py-0')}
                 title={t('cv.close')}
                 aria-label={t('cv.close')}
+                autoFocus
               >
                 <X className="h-5 w-5" />
               </button>
