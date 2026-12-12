@@ -17,9 +17,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-// Before first paint: flags that JS runs (lets cards wait hidden for their scroll reveal)
+// Before first paint: enables scroll reveals when supported
 // and applies the saved theme so dark-mode visitors never see a light flash.
-const themeScript = `document.documentElement.classList.add('js');try{if(localStorage.getItem('${THEME_STORAGE_KEY}')==='dark')document.documentElement.classList.add('dark')}catch(e){}`
+const themeScript = `if('IntersectionObserver' in window)document.documentElement.classList.add('scroll-reveal');try{if(localStorage.getItem('${THEME_STORAGE_KEY}')==='dark')document.documentElement.classList.add('dark')}catch(e){}`
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

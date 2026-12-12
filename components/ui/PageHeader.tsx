@@ -26,7 +26,7 @@ export function PageHeader({
   media?: ReactNode
 }) {
   return (
-    <header className={cn('bento-grid mb-8 sm:mb-10', media && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+    <header className={cn('bento-grid reveal-on-scroll mb-8 sm:mb-10', media && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
       <div className="bento-tile flex flex-col items-start justify-center p-6 sm:p-9 lg:p-11">
         {backLabel !== null && (
           <div className="mb-6 sm:mb-8">

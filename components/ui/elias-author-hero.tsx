@@ -40,6 +40,7 @@ export interface EliasBook {
   /** Book title, printed on the spine and used for the accessible name */
   title: string
   href?: string
+  linkLabel?: string
   /** The cover title, broken by hand into lines */
   coverLines: string[]
   /** Topics listed next to the label */
@@ -1240,6 +1241,7 @@ const FeaturedBook = () => {
 
   // While the pointer is over the card the slideshow holds on the current book
   const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
 
   // Refs
   const swapRef = useRef< number | null >(null)
@@ -1353,7 +1355,7 @@ const FeaturedBook = () => {
    * screen or in a hidden tab the wait holds, and shownRef keeps how long the book had been shown
    */
   useEffect(() => {
-    if (!started || hovered || open || reduceMotion || !onScreen) return
+    if (!started || hovered || focused || open || reduceMotion || !onScreen) return
 
     const shown = shownRef.current?.index === index ? shownRef.current.ms : 0
     const begun = performance.now() - shown
@@ -1370,7 +1372,7 @@ const FeaturedBook = () => {
       shownRef.current = { index, ms: performance.now() - begun }
       window.clearTimeout(timer)
     }
-  }, [started, hovered, open, reduceMotion, onScreen, index])
+  }, [started, hovered, focused, open, reduceMotion, onScreen, index, MOTION.bookCycle, BOOKS.length])
 
   // A hover or an open book starts the next wait from the beginning
   useEffect(() => {
@@ -1400,7 +1402,13 @@ const FeaturedBook = () => {
   }
 
   return (
-    <figure className='ea-book'>
+    <figure
+      className='ea-book'
+      onFocus={() => setFocused(true)}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false)
+      }}
+    >
       <m.button
         type='button'
         aria-expanded={open}
@@ -1517,7 +1525,7 @@ const FeaturedBook = () => {
         </m.span>
         <Link
           href={book.href ?? BOOK_CARD.href}
-          aria-label={`Read about ${book.title}`}
+          aria-label={book.linkLabel ?? `Read about ${book.title}`}
           className='ea-book-arrow relative shrink-0 rounded-full after:absolute after:-inset-2'
         >
           {/* The same tilted arrow disc as the CONTACT button, swapping its arrow when the book is hovered */}
@@ -1549,7 +1557,7 @@ const HeroSection = ({ className }: { className?: string }) => {
 
   // States
   const [opened, setOpened] = useState(false)
-  const [skipSplash, setSkipSplash] = useState(false)
+  const [showSplash, setShowSplash] = useState(false)
   const [spotReady, setSpotReady] = useState(false)
   const [onScreen, setOnScreen] = useState(true)
 
@@ -1592,7 +1600,7 @@ const HeroSection = ({ className }: { className?: string }) => {
   const spotActive = depthActive && composition && spotReady
 
   // The entrance waits for the splash to open, or plays at once when the visitor asks for reduced motion
-  const started = opened || prefersReduced || skipSplash
+  const started = opened || prefersReduced
   const hasNav = BRAND.name || NAV_LINKS.left.length || NAV_LINKS.right.length || NAV_CTA || NAV_STATUS.detail
 
   // The custom cursor replaces the system one only with a mouse, and never under reduced motion
@@ -1602,8 +1610,12 @@ const HeroSection = ({ className }: { className?: string }) => {
   const spotStyle = { '--ea-spot-x': spotXVar, '--ea-spot-y': spotYVar, '--ea-spot-r': spotRadiusVar } as MotionStyle
 
   useEffect(() => {
-    if (window.location.hash) setSkipSplash(true)
-  }, [])
+    if (window.location.hash || (REDUCED ?? window.matchMedia(MEDIA.reducedMotion).matches)) {
+      setOpened(true)
+    } else {
+      setShowSplash(true)
+    }
+  }, [REDUCED])
 
   useEffect(() => {
     if (!started) return
@@ -1685,7 +1697,7 @@ const HeroSection = ({ className }: { className?: string }) => {
     >
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
-      {!prefersReduced && !skipSplash && <InkSplash onOpen={handleSplashOpen} />}
+      {showSplash && !prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
         {hasNav && <HeroNavbar />}
@@ -3238,9 +3250,22 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 .ea-standalone .ea-name-last {
   font-size: 24cqw;
   letter-spacing: -0.055em;
+  margin-right: 0;
 }
 
-.ea-standalone .ea-figure::after,
+.ea-standalone .ea-figure::after {
+  display: none;
+}
+
+.ea-standalone .ea-portrait {
+  position: static;
+  display: block;
+  width: min(66cqw, 20rem);
+  height: auto;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+}
+
 .ea-standalone .ea-book-frame {
   border-radius: 2px;
 }
@@ -3261,6 +3286,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   max-width: 33ch;
 }
 
+.ea-standalone .ea-book-title {
+  font-size: 7.5cqh;
+  overflow-wrap: anywhere;
+}
+
 .ea-details {
   grid-area: pad;
   border-top: 1px solid var(--line);
@@ -3274,22 +3304,27 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   color: #f7f7f5;
 }
 
+@media (min-width: 1024px) {
+  .ea-hero.ea-standalone {
+    min-height: calc(100svh - var(--desktop-header-height));
+  }
+}
+
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .ea-hero.ea-standalone {
     display: flex;
-    min-height: calc(100svh - var(--desktop-header-height));
     padding-block: 0;
   }
 
   .ea-standalone .ea-stage {
     flex: 1;
-    min-height: 38rem;
+    min-height: 35rem;
   }
 
   .ea-standalone .ea-canvas {
     --ea-top: clamp(1.25rem, 6cqh, 4rem);
     --ea-last-top: max(10rem, 32cqh);
-    --ea-portrait-h: min(87cqh, 58cqw, 48rem);
+    --ea-portrait-h: min(31cqw, 37cqh, 20rem);
   }
 
   .ea-standalone .ea-name-first {
@@ -3298,10 +3333,16 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
   .ea-standalone .ea-name-last {
     font-size: min(24cqw, 37cqh);
+    right: 0.015em;
   }
 
   .ea-standalone .ea-portrait {
-    left: 50%;
+    position: absolute;
+    top: auto;
+    bottom: clamp(1.5rem, 4cqh, 2.25rem);
+    left: 46%;
+    width: var(--ea-portrait-h);
+    margin: 0;
     translate: -50% 0;
   }
 

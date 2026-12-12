@@ -32,7 +32,7 @@ export function Skills() {
           const list = skills.filter(skill => skill.category === category)
           return (
             <div key={category} className={cn(
-              'bento-tile flex flex-col overflow-hidden p-5 sm:p-6',
+              'bento-tile reveal-on-scroll flex flex-col overflow-hidden p-5 sm:p-6',
               category === 'frontend'
                 ? 'md:col-span-2 md:row-span-2 lg:col-span-1'
                 : 'md:col-span-3 lg:col-span-1',

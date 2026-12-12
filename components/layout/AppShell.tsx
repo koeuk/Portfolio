@@ -16,10 +16,10 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <Navbar />
       {/* Keyed per route so the entrance animation replays on navigation */}
-      <main key={pathname} className={cn('flex-1 pb-16 pt-5 sm:pb-24 sm:pt-10', isHome && 'lg:py-0')}>
+      <main key={pathname} className={cn('flex-1', !isHome && 'pb-16 pt-5 sm:pb-24 sm:pt-10')}>
         {children}
       </main>
-      <Footer fullScreen={isHome} />
+      <Footer />
       <BackToTop />
       <ScrollReveal />
     </div>

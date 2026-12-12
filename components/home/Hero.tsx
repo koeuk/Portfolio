@@ -50,7 +50,6 @@ export function Hero() {
   const { t } = useI18n()
   const { getIcon } = useSkillIcons()
   const [cvOpen, setCvOpen] = useState(false)
-  const [first, ...rest] = personalInfo.name.split(' ')
 
   const books = experiences.slice(0, coverStyles.length).map((project, index) => {
     const title = t(`experience.${project.id}.role`)
@@ -60,6 +59,7 @@ export function Hero() {
       label: title,
       title,
       href: project.path ?? `/experience/${project.id}`,
+      linkLabel: `${t('hero.viewProject')} ${title}`,
       coverLines: [title],
       topics: [project.period],
       chapter: t('nav.personalProjects'),
@@ -73,17 +73,17 @@ export function Hero() {
       <Elias
         id="home"
         className="mb-14 sm:mb-20"
-        name={{ first, last: rest.join(' ') }}
+        name={{ first: 'Koeuk', last: 'Dev' }}
         intro={{
           roles: [t('hero.available')],
           headline: [t('hero.role')],
           description: t('hero.blurb'),
         }}
         portrait={{
-          src: '/images/koeuk-profile.png',
+          src: personalInfo.image,
           alt: personalInfo.name,
-          width: 564,
-          height: 564,
+          width: 320,
+          height: 320,
         }}
         books={books}
         bookCard={{
@@ -101,11 +101,11 @@ export function Hero() {
         }}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button href="/#personal-projects" variant="main">
+            <Button href="/#personal-projects" variant="main" className="lg:px-2.5 lg:text-xs xl:px-4 xl:text-sm">
               {t('hero.cta')}
               <ArrowDownRight className="h-4 w-4" aria-hidden />
             </Button>
-            <Button onClick={() => setCvOpen(true)}>
+            <Button onClick={() => setCvOpen(true)} className="lg:px-2.5 lg:text-xs xl:px-4 xl:text-sm">
               <FileText className="h-4 w-4" aria-hidden />
               {t('hero.viewCv')}
             </Button>

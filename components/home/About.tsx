@@ -23,7 +23,7 @@ export function About() {
   return (
     <Section id="about" title={t('about.title')} className="mb-0 sm:mb-0">
       <div className="bento-grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="bento-tile relative min-h-64 overflow-hidden bg-tint sm:min-h-full">
+        <div className="bento-tile reveal-on-scroll relative min-h-64 overflow-hidden bg-tint sm:min-h-full">
           <img
             src={personalInfo.image}
             alt={personalInfo.name}
@@ -32,7 +32,7 @@ export function About() {
           />
         </div>
 
-        <div className="bento-tile flex flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
+        <div className="bento-tile reveal-on-scroll flex flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
           <p className="t-lead text-fg">{t('about.bio')}</p>
 
           <h3 className="t-label mb-3 mt-7">{t('about.keySkills')}</h3>

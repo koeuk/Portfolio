@@ -126,6 +126,7 @@ const translations: Translations = {
   },
   "hero.viewCv": { en: "View my CV", km: "មើល CV របស់ខ្ញុំ", zh: "查看我的简历" },
   "hero.openProject": { en: "Preview", km: "មើលជាមុន", zh: "预览" },
+  "hero.viewProject": { en: "View project", km: "មើលគម្រោង", zh: "查看项目" },
   "cv.eyebrow": { en: "Curriculum Vitae", km: "ប្រវត្តិរូបសង្ខេប", zh: "个人简历" },
   "cv.title": { en: "Koeuk KOS — Junior Full-Stack Developer", km: "គឿក កស់ — អ្នកអភិវឌ្ឍ Full-Stack កម្រិតដំបូង", zh: "Koeuk KOS — 初级全栈开发者" },
   "cv.download": { en: "Download PDF", km: "ទាញយក PDF", zh: "下载 PDF" },

@@ -7,15 +7,15 @@ import { SocialLinks } from '@/components/layout/SocialLinks'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { useData } from '@/lib/data'
 
-export function Footer({ fullScreen = false }: { fullScreen?: boolean }) {
+export function Footer() {
   const { personalInfo } = useData()
   const { t } = useI18n()
 
   return (
-    <footer id="contact" className={fullScreen ? 'home-contact' : undefined}>
+    <footer id="contact" className="site-footer border-t border-line pt-8 sm:pt-12">
       <Container wide>
         <div className="bento-grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <div className="bento-tile flex flex-col items-start justify-between gap-6 p-6 sm:p-9 lg:p-11">
+          <div className="bento-tile reveal-on-scroll flex flex-col items-start justify-between gap-6 p-6 sm:p-9 lg:p-11">
             <h2 className="t-h2 max-w-xl">{t('footer.ctaTitle')}</h2>
             <a
               href={`mailto:${personalInfo.email}`}
@@ -25,7 +25,7 @@ export function Footer({ fullScreen = false }: { fullScreen?: boolean }) {
               <ArrowUpRight className="h-[18px] w-[18px] shrink-0" aria-hidden />
             </a>
           </div>
-          <div className="bento-tile flex flex-col justify-between gap-6 bg-soft p-6 sm:p-8">
+          <div className="bento-tile reveal-on-scroll flex flex-col justify-between gap-6 bg-soft p-6 sm:p-8">
             <div className="flex flex-wrap gap-2.5">
               <Button href={personalInfo.telegram}>
                 <Send className="h-4 w-4" aria-hidden />
@@ -36,7 +36,7 @@ export function Footer({ fullScreen = false }: { fullScreen?: boolean }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-x-5 gap-y-2 py-6 text-sm text-muted">
+        <div className="mt-6 flex flex-wrap justify-between gap-x-5 gap-y-2 border-t border-line py-5 text-sm text-muted">
           <p>© {new Date().getFullYear()} {personalInfo.name}. {t('footer.rights')}</p>
           <p>{t('footer.built')}</p>
         </div>

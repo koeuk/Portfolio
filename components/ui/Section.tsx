@@ -26,7 +26,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn('mb-14 sm:mb-20', className)}>
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-8">
+      <header className="reveal-on-scroll mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 sm:mb-8">
         <div className="min-w-0">
           {eyebrow && <p className="t-label mb-2 text-accent">{eyebrow}</p>}
           <h2 className="t-h2">{title}</h2>

@@ -2,10 +2,16 @@
 
 import { useEffect } from 'react'
 
-// Cards that arrive in the same frame fade in one after another, capped so a
-// long grid never waits more than MAX_STAGGER steps.
-const STAGGER_MS = 80
-const MAX_STAGGER = 5
+const REVEAL_SELECTOR = '.reveal-on-scroll'
+const PENDING_REVEAL = `${REVEAL_SELECTOR}:not([data-revealed])`
+const STAGGER_MS = 55
+const MAX_STAGGER = 4
+
+function visitPendingReveals(node: Node, visit: (element: HTMLElement) => void) {
+  if (!(node instanceof Element)) return
+  if (node instanceof HTMLElement && node.matches(PENDING_REVEAL)) visit(node)
+  node.querySelectorAll<HTMLElement>(PENDING_REVEAL).forEach(visit)
+}
 
 /**
  * Fades `.reveal-on-scroll` elements up the first time they scroll into view
@@ -13,10 +19,12 @@ const MAX_STAGGER = 5
  */
 export function ScrollReveal() {
   useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+
     const observer = new IntersectionObserver(
       entries => {
         entries
-          .filter(entry => entry.isIntersecting)
+          .filter(entry => entry.isIntersecting && !entry.target.hasAttribute('data-revealed'))
           .sort(
             (a, b) =>
               a.boundingClientRect.top - b.boundingClientRect.top ||
@@ -30,26 +38,36 @@ export function ScrollReveal() {
             element.dataset.revealed = ''
           })
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '-64px 0px -24px 0px' },
     )
 
-    let frame = 0
-    const scan = () => {
-      frame = 0
-      document
-        .querySelectorAll<HTMLElement>('.reveal-on-scroll:not([data-revealed])')
-        .forEach(element => observer.observe(element))
-    }
+    const observe = (element: HTMLElement) => observer.observe(element)
+    const unobserve = (element: HTMLElement) => observer.unobserve(element)
+    visitPendingReveals(document.body, observe)
 
-    scan()
-    // Route changes and client-rendered lists add cards after the first scan
-    const mutations = new MutationObserver(() => {
-      if (!frame) frame = requestAnimationFrame(scan)
+    // Focused content must be readable immediately, including during the stagger.
+    const revealFocused = (event: FocusEvent) => {
+      if (!(event.target instanceof Element)) return
+
+      let element = event.target.closest<HTMLElement>(REVEAL_SELECTOR)
+      while (element) {
+        unobserve(element)
+        element.dataset.revealed = 'instant'
+        element = element.parentElement?.closest<HTMLElement>(REVEAL_SELECTOR) ?? null
+      }
+    }
+    document.addEventListener('focusin', revealFocused)
+
+    const mutations = new MutationObserver(records => {
+      for (const { addedNodes, removedNodes } of records) {
+        removedNodes.forEach(node => visitPendingReveals(node, unobserve))
+        addedNodes.forEach(node => visitPendingReveals(node, observe))
+      }
     })
     mutations.observe(document.body, { childList: true, subtree: true })
 
     return () => {
-      cancelAnimationFrame(frame)
+      document.removeEventListener('focusin', revealFocused)
       mutations.disconnect()
       observer.disconnect()
     }

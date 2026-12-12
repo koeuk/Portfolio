@@ -22,7 +22,7 @@ export function ProjectCard({
   return (
     <Link
       href={experience.path ?? `/experience/${experience.id}`}
-      className="bento-tile neo-press project-tile group flex flex-col overflow-hidden p-2.5 text-fg"
+      className="bento-tile neo-press project-tile reveal-on-scroll group flex flex-col overflow-hidden p-2.5 text-fg"
     >
       <div className={cn(
         'flex shrink-0 items-center justify-center overflow-hidden rounded-card bg-soft',
