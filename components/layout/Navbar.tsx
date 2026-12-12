@@ -144,7 +144,7 @@ export function Navbar() {
 
       <Transition name="drop" show={menuOpen}>
         <div id="mobile-menu" className="absolute inset-x-0 top-full px-5 pt-2 sm:px-8 lg:hidden">
-          <ul className="bento-tile mx-auto flex max-w-wide flex-col gap-1 p-2 shadow-brutal">
+          <ul className="bento-tile mx-auto flex max-w-wide flex-col gap-1 p-2">
             {navLinks.map(link => (
               <li key={link.href}>
                 <Link

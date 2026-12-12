@@ -22,9 +22,9 @@ export function Projects() {
         </Button>
       }
     >
-      <div className="bento-grid project-grid">
-        {experiences.slice(0, 8).map(experience => (
-          <ProjectCard key={experience.id} experience={experience} />
+      <div className="bento-grid sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+        {experiences.slice(0, 5).map(experience => (
+          <ProjectCard key={experience.id} experience={experience} compact />
         ))}
       </div>
     </Section>

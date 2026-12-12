@@ -37,7 +37,7 @@ export function MyInfo() {
         title={personalInfo.name}
         subtitle={t('hero.role')}
         media={
-          <div className="portrait-tile relative min-h-60 overflow-hidden rounded-card">
+          <div className="bento-tile portrait-tile relative min-h-60 overflow-hidden">
             <img
               src="/images/koeuk-profile.png"
               alt={personalInfo.name}
