@@ -22,8 +22,6 @@
     --shadow-sm: 0 1px 2px rgb(24 29 43 / 0.07);
     --shadow: 0 4px 12px rgb(24 29 43 / 0.08);
     --shadow-lg: 0 12px 32px rgb(24 29 43 / 0.09);
-    --card-shadow: 0 2px 5px rgb(24 29 43 / 0.07), 0 10px 24px -8px rgb(24 29 43 / 0.17);
-    --card-shadow-hover: 0 4px 9px rgb(24 29 43 / 0.08), 0 16px 30px -9px rgb(24 29 43 / 0.23);
     color-scheme: light;
   }
 
@@ -45,8 +43,6 @@
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2);
     --shadow: 0 4px 12px rgb(0 0 0 / 0.24);
     --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.34);
-    --card-shadow: 0 2px 6px rgb(0 0 0 / 0.36), 0 10px 24px -8px rgb(0 0 0 / 0.62);
-    --card-shadow-hover: 0 4px 10px rgb(0 0 0 / 0.42), 0 16px 32px -9px rgb(0 0 0 / 0.72);
     color-scheme: dark;
   }
 
@@ -138,7 +134,6 @@
   .bento-tile,
   .neo {
     @apply min-w-0 rounded-card border border-line bg-bw;
-    box-shadow: var(--card-shadow);
   }
 
   .bento-grid {
@@ -146,13 +141,12 @@
   }
 
   .neo-press {
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    transition: transform 180ms ease, border-color 180ms ease;
   }
 
   .neo-press:hover {
     transform: translateY(-2px);
     border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
-    box-shadow: var(--card-shadow-hover);
   }
 
   .neo-press:active {
@@ -174,7 +168,6 @@
 
   .glass {
     @apply rounded-card border border-line bg-bw;
-    box-shadow: var(--card-shadow);
   }
 
   .portrait-tile {

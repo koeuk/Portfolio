@@ -295,7 +295,7 @@ export function PosRetail() {
         }
         media={
           <div className="bento-tile flex min-h-52 items-center overflow-hidden bg-tint p-4 sm:p-5">
-            <img src="/images/pos-retail/1.png" alt="POS Retail interface" className="w-full rounded-base border border-line shadow-brutal" />
+            <img src="/images/pos-retail/1.png" alt="POS Retail interface" className="w-full rounded-base border border-line" />
           </div>
         }
         actions={

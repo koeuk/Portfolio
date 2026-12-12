@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer id="contact">
       <Container wide>
-        <div className="bento-grid sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="bento-grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="bento-tile flex flex-col items-start justify-between gap-6 p-6 sm:p-9 lg:p-11">
             <h2 className="t-h2 max-w-xl">{t('footer.ctaTitle')}</h2>
             <a
