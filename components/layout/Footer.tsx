@@ -12,7 +12,7 @@ export function Footer() {
   const { t } = useI18n()
 
   return (
-    <footer id="contact" className="site-footer border-t border-line pt-8 sm:pt-12">
+    <footer id="contact" className="border-t border-line pt-8 sm:pt-12">
       <Container wide>
         <div className="bento-grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="bento-tile reveal-on-scroll flex flex-col items-start justify-between gap-6 p-6 sm:p-9 lg:p-11">

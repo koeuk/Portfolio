@@ -32,7 +32,7 @@ export function About() {
           />
         </div>
 
-        <div className="bento-tile reveal-on-scroll flex flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
+        <div className="reveal-on-scroll flex min-w-0 flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
           <p className="t-lead text-fg">{t('about.bio')}</p>
 
           <h3 className="t-label mb-3 mt-7">{t('about.keySkills')}</h3>

@@ -27,7 +27,7 @@ export default {
       },
       borderRadius: {
         base: '12px',
-        card: '2px',
+        card: 'var(--radius-card)',
         pill: '9999px',
       },
       borderWidth: {

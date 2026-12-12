@@ -3263,11 +3263,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   width: min(66cqw, 20rem);
   height: auto;
   margin: 1rem auto 0;
-  border-radius: 2px;
+  border-radius: var(--radius-card);
 }
 
 .ea-standalone .ea-book-frame {
-  border-radius: 2px;
+  border-radius: var(--radius-card);
 }
 
 .ea-standalone .ea-intro-headline {

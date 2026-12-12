@@ -6,6 +6,7 @@
 @layer base {
   :root {
     --desktop-header-height: 75px;
+    --radius-card: 3px;
     --background: #f7f7f5;
     --page-gradient:
       radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #dfe8fd, transparent 76%),
@@ -15,12 +16,6 @@
     --paper-grid:
       repeating-linear-gradient(to right, var(--paper-grid-line) 0 1px, transparent 1px 36px),
       repeating-linear-gradient(to bottom, var(--paper-grid-line) 0 1px, transparent 1px 36px);
-    --home-hero: #eeebfa;
-    --home-projects: #f5eee3;
-    --home-skills: #e7efe9;
-    --home-experience: #e8eef8;
-    --home-about: #f4e8ec;
-    --site-footer: #e6e8f1;
     --secondary-background: #ffffff;
     --soft: #f1f2f3;
     --foreground: #1b1c20;
@@ -47,12 +42,6 @@
       radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #25365a, transparent 76%),
       radial-gradient(ellipse min(75vw, 52rem) 40rem at 0 23rem, #36243e, transparent 76%),
       linear-gradient(155deg, #18191d, var(--background) 52%, #182339);
-    --home-hero: #201b2e;
-    --home-projects: #292119;
-    --home-skills: #192620;
-    --home-experience: #192433;
-    --home-about: #2c2028;
-    --site-footer: #222331;
     --secondary-background: #1d1f23;
     --soft: #25282d;
     --foreground: #f3f4f6;
@@ -129,34 +118,8 @@
     margin-bottom: 0;
   }
 
-  .home-sections > section,
-  .site-footer {
-    background-image: var(--paper-grid);
-  }
-
   .home-sections > #home {
     padding-block: 0;
-    background-color: var(--home-hero);
-  }
-
-  .home-sections > #personal-projects {
-    background-color: var(--home-projects);
-  }
-
-  .home-sections > #skills {
-    background-color: var(--home-skills);
-  }
-
-  .home-sections > #work-experience {
-    background-color: var(--home-experience);
-  }
-
-  .home-sections > #about {
-    background-color: var(--home-about);
-  }
-
-  .site-footer {
-    background-color: var(--site-footer);
   }
 
   @screen lg {
@@ -226,17 +189,28 @@
     @apply grid min-w-0 gap-4 sm:gap-5;
   }
 
-  .neo-press {
-    transition: transform 180ms ease, border-color 180ms ease;
+  .bento-tile {
+    transition: border-color 180ms ease, transform 180ms ease-out;
   }
 
-  .neo-press:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  .bento-tile:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
-  .neo-press:active {
-    transform: translateY(0);
+  @media (hover: hover) {
+    .bento-tile:hover:where(:not(:has(.bento-tile:hover))) {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .bento-tile:hover:where(:not(.article, [data-card-static], :has(.bento-tile:hover))) {
+      transform: translateY(-2px);
+    }
+
+    .neo-press:active {
+      transform: none;
+    }
   }
 
   .neo-chip {
@@ -424,10 +398,6 @@
   }
   .reveal > * {
     animation: none;
-  }
-  .neo-press:hover,
-  .neo-press:active {
-    transform: none;
   }
 }
 

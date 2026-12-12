@@ -26,6 +26,7 @@ export function Card({
         press && 'neo-press',
         className,
       )}
+      data-card-static={press ? undefined : ''}
       {...props}
     >
       {children}
