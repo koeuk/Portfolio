@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <Container>
+    <Container wide>
       <BlogHeader />
       {/* The mood filter lives in ?tab=, which is only known in the browser */}
       <Suspense fallback={<BlogEntriesView />}>

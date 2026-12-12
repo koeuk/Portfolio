@@ -44,19 +44,18 @@ export default async function BlogEntryPage({ params }: { params: Params }) {
             <span className="ml-1">{post.date}</span>
           </span>
         }
+        media={
+          <div className="bento-tile grid-paper relative flex min-h-40 items-center justify-center overflow-hidden bg-tint text-accent">
+            {post.image ? (
+              <img src={post.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            ) : (
+              <span className="text-7xl" aria-hidden="true">{post.emoji}</span>
+            )}
+          </div>
+        }
       />
 
-      <div className="neo grid-paper mb-12 flex aspect-[2/1] items-center justify-center overflow-hidden bg-main">
-        {post.image ? (
-          <img src={post.image} alt={post.title} className="h-full w-full object-cover" />
-        ) : (
-          <span className="text-8xl sm:text-9xl" aria-hidden="true">
-            {post.emoji}
-          </span>
-        )}
-      </div>
-
-      <article className="article">
+      <article className="bento-tile article p-6 sm:p-9 lg:p-10">
         {paragraphs.map((paragraph, index) => (
           <p key={index} className="whitespace-pre-line">
             {paragraph}
@@ -64,7 +63,7 @@ export default async function BlogEntryPage({ params }: { params: Params }) {
         ))}
       </article>
 
-      <div className="mt-14 flex flex-wrap gap-2 border-t-2 border-border/10 pt-8">
+      <div className="bento-tile mt-4 flex flex-wrap gap-2 p-4 sm:p-5">
         {post.tags.map(tag => (
           <Tag key={tag} className="px-2.5 py-1 text-xs">
             #{tag}

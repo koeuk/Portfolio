@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { BackLink } from '@/components/ui/BackLink'
+import { cn } from '@/lib/utils'
 
 /**
- * Top of every inner page: back button, optional eyebrow, heading, subtitle,
- * lead and a row of actions, closed by an ink rule. Sits inside the page column.
+ * The opening tile for an inner page, with an optional adjacent media tile.
  */
 export function PageHeader({
   backHref = '/',
@@ -13,6 +13,7 @@ export function PageHeader({
   subtitle,
   lead,
   actions,
+  media,
 }: {
   backHref?: string
   /** Defaults to the translated "Back"; pass `null` to hide the back button */
@@ -22,19 +23,23 @@ export function PageHeader({
   subtitle?: ReactNode
   lead?: ReactNode
   actions?: ReactNode
+  media?: ReactNode
 }) {
   return (
-    <header className="reveal mb-14 border-b-2 border-border/10 pb-10 sm:mb-16">
-      {backLabel !== null && (
-        <div className="mb-10">
-          <BackLink href={backHref}>{backLabel}</BackLink>
-        </div>
-      )}
-      {eyebrow && <p className="t-label mb-4">{eyebrow}</p>}
-      <h1 className="t-h1">{title}</h1>
-      {subtitle && <div className="mt-4 text-lg text-muted sm:text-xl">{subtitle}</div>}
-      {lead && <p className="t-lead mt-6 max-w-2xl">{lead}</p>}
-      {actions && <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
+    <header className={cn('bento-grid mb-8 sm:mb-10', media && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
+      <div className="bento-tile flex flex-col items-start justify-center p-6 sm:p-9 lg:p-11">
+        {backLabel !== null && (
+          <div className="mb-6 sm:mb-8">
+            <BackLink href={backHref}>{backLabel}</BackLink>
+          </div>
+        )}
+        {eyebrow && <p className="t-label mb-3 text-accent">{eyebrow}</p>}
+        <h1 className="t-h1 break-words">{title}</h1>
+        {subtitle && <div className="mt-3 text-lg text-muted sm:text-xl">{subtitle}</div>}
+        {lead && <p className="t-lead mt-4 max-w-2xl">{lead}</p>}
+        {actions && <div className="mt-6 flex flex-wrap items-center gap-2.5">{actions}</div>}
+      </div>
+      {media}
     </header>
   )
 }

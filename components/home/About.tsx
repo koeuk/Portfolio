@@ -21,23 +21,21 @@ export function About() {
   const { t } = useI18n()
 
   return (
-    <Section id="about" index="04" eyebrow={t('nav.about')} title={t('about.title')} className="mb-0 sm:mb-0">
-      <div className="grid gap-10 md:grid-cols-[260px_minmax(0,1fr)] md:gap-14 lg:grid-cols-[320px_minmax(0,1fr)]">
-        {/* Photo as a tilted sticker on an accent block */}
-        <div className="relative mx-auto w-full max-w-[280px] md:max-w-none">
-          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-card border-2 border-border bg-main" aria-hidden="true" />
+    <Section id="about" title={t('about.title')} className="mb-0 sm:mb-0">
+      <div className="bento-grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="bento-tile relative min-h-64 overflow-hidden bg-tint sm:min-h-full">
           <img
             src={personalInfo.image}
             alt={personalInfo.name}
-            className="relative aspect-square w-full -rotate-2 rounded-card border-2 border-border object-cover transition-transform duration-300 hover:rotate-0"
+            className="absolute inset-0 h-full w-full object-cover object-center"
             loading="lazy"
           />
         </div>
 
-        <div className="min-w-0">
+        <div className="bento-tile flex flex-col items-start justify-center p-6 sm:p-8 lg:p-10">
           <p className="t-lead text-fg">{t('about.bio')}</p>
 
-          <h3 className="t-label mb-4 mt-10">{t('about.keySkills')}</h3>
+          <h3 className="t-label mb-3 mt-7">{t('about.keySkills')}</h3>
           <ul className="flex flex-wrap gap-2">
             {badgeKeys.map(badge => (
               <li key={badge}>
@@ -46,7 +44,7 @@ export function About() {
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-2.5">
             <Button href="/about-me/my-info" variant="main">
               <UserRound className="h-4 w-4" aria-hidden />
               {t('nav.myInfo')}

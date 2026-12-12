@@ -1,12 +1,12 @@
 'use client'
 
+import { ArrowUpRight } from 'lucide-react'
 import { ProjectCard } from '@/components/home/ProjectCard'
-import { SeeMoreLink } from '@/components/home/Skills'
 import { useI18n } from '@/components/providers/I18nProvider'
+import { Button } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { useData } from '@/lib/data'
 
-/** Personal projects, newest first (the order comes from lib/data). */
 export function Projects() {
   const { experiences } = useData()
   const { t } = useI18n()
@@ -14,14 +14,17 @@ export function Projects() {
   return (
     <Section
       id="personal-projects"
-      index="02"
-      eyebrow={t('nav.personalProjects')}
-      title={t('experience.title')}
-      aside={<SeeMoreLink href="/experience" />}
+      title={t('projects.selected')}
+      aside={
+        <Button href="/experience">
+          {t('projects.all')}
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </Button>
+      }
     >
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {experiences.slice(0, 8).map((experience, index) => (
-          <ProjectCard key={experience.id} experience={experience} number={index + 1} />
+      <div className="bento-grid project-grid">
+        {experiences.slice(0, 8).map(experience => (
+          <ProjectCard key={experience.id} experience={experience} />
         ))}
       </div>
     </Section>

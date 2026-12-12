@@ -25,12 +25,10 @@ export function ExperienceList() {
     <>
       <PageHeader
         backHref="/#personal-projects"
-        eyebrow={`${String(listed.length).padStart(2, '0')} ${t('nav.personalProjects')}`}
         title={t('experience.title')}
-        lead="A journey through my professional career and the technologies I've mastered along the way."
       />
 
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+      <div className="bento-tile mb-5 flex flex-wrap items-center justify-between gap-4 p-3 sm:px-5">
         <FilterBar
           label="Filter by year"
           active={selectedYear}
@@ -42,9 +40,9 @@ export function ExperienceList() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {shown.map((experience, index) => (
-          <ProjectCard key={experience.id} experience={experience} number={index + 1} titleAs="h2" />
+      <div className="bento-grid project-grid">
+        {shown.map(experience => (
+          <ProjectCard key={experience.id} experience={experience} titleAs="h2" />
         ))}
       </div>
     </>

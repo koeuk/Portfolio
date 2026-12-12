@@ -27,7 +27,7 @@ export function MoodFilter({
   return <FilterBar label="Filter by mood" options={moods} active={active} onChange={onChange} className={className} />
 }
 
-/** Stacked cards linking to /blog/<slug>, or an empty note when a mood has no entries. */
+/** Entries linking to /blog/<slug>, with an empty state for each mood. */
 export function FeelingList({
   posts,
   titleAs: TitleTag = 'h3',
@@ -46,19 +46,19 @@ export function FeelingList({
   }
 
   return (
-    <div className={cn('flex flex-col gap-5', className)}>
+    <div className={cn('bento-grid sm:grid-cols-2', className)}>
       {posts.map(post => (
-        <Link key={post.id} href={`/blog/${post.slug}`} className="neo neo-press reveal-on-scroll flex gap-4 p-5 text-fg sm:gap-5 sm:p-6">
+        <Link key={post.id} href={`/blog/${post.slug}`} className="bento-tile neo-press flex items-start gap-4 p-5 text-fg sm:gap-5 sm:p-6">
           {post.image ? (
             <img
               src={post.image}
-              alt={post.title}
-              className="h-16 w-16 flex-shrink-0 rounded-base border-2 border-border bg-main object-cover"
+              alt=""
+              className="h-14 w-14 flex-shrink-0 rounded-base bg-tint object-cover"
               loading="lazy"
             />
           ) : (
             <span
-              className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-3xl"
+              className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-base bg-tint text-3xl"
               aria-hidden="true"
             >
               {post.emoji}

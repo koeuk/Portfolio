@@ -20,12 +20,12 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
   const baseId = useId()
 
   return (
-    <ul className="divide-y divide-border/20 border-y border-border/20">
+    <ul className="bento-grid gap-2.5 sm:gap-3">
       {items.map((item, index) => {
         const open = openIndex === index
         const panelId = `${baseId}-panel-${index}`
         return (
-          <li key={item.id}>
+          <li key={item.id} className="bento-tile px-4 sm:px-5">
             <h3>
               <button
                 type="button"
@@ -36,7 +36,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
               >
                 {item.icon && (
                   <span
-                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-xl text-main-fg"
+                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-base bg-tint text-xl text-accent"
                     aria-hidden="true"
                   >
                     {item.icon}

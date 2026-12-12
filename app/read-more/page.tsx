@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ReadMorePage() {
   return (
-    <Container>
+    <Container wide>
       <ReadMoreHeader />
       {/* The category filter lives in ?tab=, which is only known in the browser */}
       <Suspense fallback={<ReadMoreList />}>

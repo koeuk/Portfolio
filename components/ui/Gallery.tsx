@@ -63,7 +63,7 @@ export function Gallery({
       onTouchStart={() => setPaused(true)}
       onTouchEnd={() => setPaused(false)}
     >
-      <div className="neo relative aspect-video overflow-hidden">
+      <div className="bento-tile relative aspect-video overflow-hidden bg-soft">
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -96,7 +96,7 @@ export function Gallery({
       </div>
 
       {count > 1 && (
-        <div className="mt-5 flex items-center gap-3">
+        <div className="bento-tile mt-4 flex items-center gap-2.5 p-2.5 sm:gap-3 sm:p-3">
           <button type="button" onClick={() => scrollStrip(-1)} className={iconButton()} aria-label="Scroll thumbnails left">
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -158,16 +158,16 @@ export function ScreenshotGrid({
   className?: string
 }) {
   return (
-    <div className={cn('grid items-start gap-5', narrow ? 'grid-cols-2 sm:grid-cols-3' : 'sm:grid-cols-2', className)}>
+    <div className={cn('bento-grid items-start', narrow ? 'grid-cols-2 sm:grid-cols-3' : 'sm:grid-cols-2', className)}>
       {images.map((image, index) => (
         <button
           key={image.src}
           type="button"
           onClick={() => onOpen(index)}
-          className="neo neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden text-left"
+          className="bento-tile neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden p-2 text-left"
         >
-          <img src={image.src} alt={image.alt} className="block h-auto w-full" loading="lazy" />
-          {image.caption && <span className="block border-t-2 border-border/10 px-4 py-2.5 text-sm text-fg/90">{image.caption}</span>}
+          <img src={image.src} alt={image.alt} className="block h-auto w-full rounded-[16px]" loading="lazy" />
+          {image.caption && <span className="block px-2 py-2.5 text-sm text-muted">{image.caption}</span>}
         </button>
       ))}
     </div>

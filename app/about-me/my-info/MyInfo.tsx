@@ -6,8 +6,7 @@ import { Blog } from '@/components/about/Blog'
 import { GitHub } from '@/components/about/GitHub'
 import { ReadMore, ReadMoreList } from '@/components/about/ReadMore'
 import { useI18n } from '@/components/providers/I18nProvider'
-import { BackLink } from '@/components/ui/BackLink'
-import { Section } from '@/components/ui/Section'
+import { PageHeader } from '@/components/ui/PageHeader'
 import { Transition } from '@/components/ui/Transition'
 import { useData } from '@/lib/data'
 import { cn } from '@/lib/utils'
@@ -30,61 +29,53 @@ export function MyInfo() {
   const { personalInfo, socials } = useData()
   const { t } = useI18n()
 
-  const connect = [
-    { label: 'GitHub', href: personalInfo.github },
-    { label: 'LinkedIn', href: personalInfo.linkedin },
-    { label: 'Telegram', href: personalInfo.telegram },
-    { label: 'Facebook', href: personalInfo.facebook },
-  ]
-
   return (
     <>
-      <header className="reveal mb-14 border-b-2 border-border/10 pb-10 sm:mb-16">
-        <div className="mb-10">
-          <BackLink href="/">{t('nav.home')}</BackLink>
-        </div>
-        <div className="flex items-center justify-between gap-6 sm:gap-10">
-          <div className="min-w-0">
-            <p className="t-label">{t('nav.myInfo')}</p>
-            <h1 className="t-h1 mt-4">{personalInfo.name}</h1>
-            <p className="mt-3 text-lg text-muted sm:text-xl">{personalInfo.role}</p>
-          </div>
-          <div className="relative flex-shrink-0">
-            <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-card border-2 border-border bg-main" aria-hidden="true" />
+      <PageHeader
+        backHref="/#about"
+        backLabel={t('nav.about')}
+        title={personalInfo.name}
+        subtitle={t('hero.role')}
+        media={
+          <div className="portrait-tile relative min-h-60 overflow-hidden rounded-card">
             <img
-              src={personalInfo.image}
+              src="/images/koeuk-profile.png"
               alt={personalInfo.name}
-              className="relative h-[clamp(6rem,30vw,9rem)] w-[clamp(6rem,30vw,9rem)] rounded-card border-2 border-border object-cover sm:h-44 sm:w-44"
+              className="absolute inset-0 h-full w-full object-contain object-bottom"
             />
           </div>
-        </div>
-      </header>
+        }
+      />
 
-      <Section title={t('nav.about')} className="sm:mb-20">
-        <p className="t-lead text-fg">{personalInfo.bio}</p>
-      </Section>
+      <div className="bento-grid mb-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section className="bento-tile p-6 sm:p-8">
+          <h2 className="t-h3">{t('nav.about')}</h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">{personalInfo.bio}</p>
+        </section>
 
-      <Section title="Connect" className="sm:mb-20">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {connect.map(link => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="neo neo-press reveal-on-scroll group flex items-center justify-between gap-3 px-4 py-3.5 text-sm font-semibold"
-            >
-              <span className="flex items-center gap-2.5">
-                <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor" aria-hidden="true">
-                  <path d={socials.find(social => social.href === link.href)?.path} />
-                </svg>
-                {link.label}
-              </span>
-              <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-fg" aria-hidden />
-            </a>
-          ))}
-        </div>
-      </Section>
+        <section className="bento-tile bg-tint p-6 sm:p-8">
+          <h2 className="t-h3">{t('footer.ctaEyebrow')}</h2>
+          <div className="mt-4 grid gap-2 min-[430px]:grid-cols-2">
+            {socials.map(social => (
+              <a
+                key={social.href}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-2 rounded-base border border-line bg-bw px-3 py-2 text-sm font-semibold transition-colors hover:border-accent/40 hover:text-accent"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
+                    <path d={social.path} />
+                  </svg>
+                  {social.ariaLabel}
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted group-hover:text-accent" aria-hidden />
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
     </>
   )
 }
@@ -102,11 +93,10 @@ function TabIcon({ tab }: { tab: TabKey }) {
 function TabList({ active, onSelect }: { active: TabKey; onSelect?: (tab: TabKey) => void }) {
   const { t } = useI18n()
   return (
-    // One row that scrolls sideways on narrow screens; the padding keeps the button shadows from being clipped.
     <div
       role="tablist"
       aria-label={t('nav.myInfo')}
-      className="mb-12 flex overflow-x-auto rounded-card border-2 border-border bg-bw shadow-brutal [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="bento-tile mb-8 flex gap-1 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {tabs.map(tab => (
         <button
@@ -118,8 +108,8 @@ function TabList({ active, onSelect }: { active: TabKey; onSelect?: (tab: TabKey
           aria-controls="my-info-panel"
           onClick={() => onSelect?.(tab.key)}
           className={cn(
-            'flex flex-1 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap border-r-2 border-border/10 px-5 py-3.5 text-sm font-semibold transition-colors last:border-r-0',
-            active === tab.key ? 'bg-main text-main-fg' : 'text-fg/70 hover:bg-soft hover:text-fg',
+            'flex flex-1 flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-base px-4 py-3 text-sm font-semibold transition-colors',
+            active === tab.key ? 'bg-tint text-accent' : 'text-muted hover:bg-soft hover:text-fg',
           )}
         >
           <TabIcon tab={tab.key} />

@@ -74,7 +74,7 @@ export function ViewCount() {
 
   return (
     <p
-      className="inline-flex h-10 items-center gap-2 rounded-base border-2 border-dashed border-border px-3 font-mono text-xs"
+      className="inline-flex h-10 items-center gap-2 rounded-base border border-line bg-bw px-3 font-mono text-xs"
       title={t('hero.viewsTitle')}
     >
       <Eye className="h-4 w-4" aria-hidden />

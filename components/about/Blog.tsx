@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { PenLine } from 'lucide-react'
 import { FeelingList, MoodFilter } from '@/components/about/Feelings'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { FilterBar } from '@/components/ui/FilterBar'
@@ -25,7 +26,7 @@ export function Blog() {
 
   return (
     <section id="blog">
-      <header className="mb-8 border-b-2 border-border/10 pb-5">
+      <header className="mb-5">
         <h2 className="t-h2">{t('blog.title')}</h2>
         <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
       </header>
@@ -35,14 +36,13 @@ export function Blog() {
         options={views.map(view => ({ value: view.key, label: `${view.icon} ${view.label}` }))}
         active={activeView}
         onChange={setActiveView}
+        className="bento-tile p-3"
       />
 
       {activeView === 'post' ? (
-        <Card press={false} className="grid-paper mt-10 py-16 text-center sm:py-20">
-          <p className="text-6xl" aria-hidden="true">
-            📝
-          </p>
-          <p className="t-h3 mt-6">No posts yet</p>
+        <Card press={false} className="mt-5 bg-tint py-12 text-center sm:py-14">
+          <PenLine className="mx-auto h-8 w-8 text-accent" aria-hidden />
+          <p className="t-h3 mt-4">No posts yet</p>
           <p className="mt-2 text-muted">New articles are on the way — check back soon.</p>
         </Card>
       ) : (

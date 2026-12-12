@@ -120,7 +120,7 @@ export function MusicContent() {
   }
 
   return (
-    <div>
+    <div className="bento-grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
       {/* Hidden HTML5 audio element (the actual playback engine) */}
       <audio
         ref={audioRef}
@@ -140,10 +140,10 @@ export function MusicContent() {
         }}
       />
 
-      <Section index="01" eyebrow="Player" title="Now Playing" className="sm:mb-20">
-        <div className="neo reveal-on-scroll p-5 text-fg shadow-brutal-lg sm:p-6">
+      <Section title="Now Playing" className="mb-0 sm:mb-0">
+        <div className="bento-tile bg-tint p-5 sm:p-6">
           <div className="flex items-center gap-4">
-            <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-base border-2 border-border" style={swatch(nowPlaying)}>
+            <div className="relative flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-base" style={swatch(nowPlaying)}>
               <Music className="h-8 w-8" aria-hidden />
               {isPlaying && (
                 <span
@@ -168,7 +168,7 @@ export function MusicContent() {
               aria-valuemax={100}
               aria-valuenow={Math.round(progressPercent)}
               onClick={onSeek}
-              className="relative h-3.5 cursor-pointer overflow-hidden rounded-[3px] border-2 border-border bg-bw"
+              className="relative h-2.5 cursor-pointer overflow-hidden rounded-pill bg-bw"
             >
               <div className="absolute inset-y-0 left-0 bg-main" style={{ width: `${progressPercent}%` }} />
             </div>
@@ -208,7 +208,7 @@ export function MusicContent() {
           </div>
 
           {currentTrackId === null ? (
-            <p className="t-label mt-5 text-center">Tap a track below to play</p>
+            <p className="t-label mt-5 text-center">Choose a track from the playlist</p>
           ) : !currentSrc ? (
             <p className="t-label mt-5 text-center">No audio file linked yet for this track.</p>
           ) : (
@@ -221,7 +221,7 @@ export function MusicContent() {
         </div>
       </Section>
 
-      <Section index="02" eyebrow={`${tracks.length} tracks`} title="Playlist" className="sm:mb-20">
+      <Section title="Playlist" className="mb-0 sm:mb-0 md:row-span-2">
         <ul className="flex flex-col gap-3">
           {tracks.map(track => {
             const current = isCurrent(track)
@@ -233,12 +233,12 @@ export function MusicContent() {
                   onClick={() => play(track)}
                   aria-current={current ? 'true' : undefined}
                   className={cn(
-                    'neo neo-press group flex w-full items-center gap-4 p-3 text-left sm:px-4',
-                    current ? 'bg-main text-main-fg' : 'bg-bw text-fg',
+                    'bento-tile neo-press group flex w-full items-center gap-3 p-3 text-left sm:px-4',
+                    current && 'border-accent/40 bg-tint text-accent',
                   )}
                 >
                   <span
-                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-base border-2 border-border font-display text-sm font-bold"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-base font-display text-sm font-bold"
                     style={swatch(track)}
                   >
                     {playing ? <AudioLines className="h-5 w-5" aria-label="Playing" /> : track.title.charAt(0)}
@@ -261,8 +261,8 @@ export function MusicContent() {
         </ul>
       </Section>
 
-      <Section index="03" eyebrow="Mood" title="Vibe" className="mb-0 sm:mb-0">
-        <div className="flex flex-wrap gap-2">
+      <Section title="Vibe" className="mb-0 sm:mb-0">
+        <div className="bento-tile flex flex-wrap gap-2 p-5">
           {vibeTags.map(tag => (
             <Tag key={tag} className="px-2.5 py-1 text-xs">{tag}</Tag>
           ))}

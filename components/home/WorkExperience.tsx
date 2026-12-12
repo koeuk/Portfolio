@@ -31,55 +31,40 @@ const jobs: Job[] = [
   },
 ]
 
-/** Jobs as rows of one bordered list: number, logo, role and period, with the current one marked. */
 export function WorkExperience() {
   const { t } = useI18n()
 
   return (
-    <Section id="work-experience" index="03" eyebrow={t('nav.workExperience')} title={t('workExperience.title')}>
-      <ol className="neo reveal-on-scroll divide-y-2 divide-border/10 overflow-hidden">
-        {jobs.map((job, index) => (
-          <li
-            key={job.key}
-            className={cn(
-              'grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 p-5 sm:grid-cols-[3rem_auto_minmax(0,1fr)_auto] sm:gap-x-6 sm:px-6',
-              job.current && 'bg-main/25',
-            )}
-          >
-            <span className="hidden font-mono text-sm font-semibold tabular-nums text-muted sm:block">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-
-            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-base border-2 border-border bg-white p-2">
-              <img src={job.image} alt="" className="h-full w-full object-contain" loading="lazy" />
-            </div>
-
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="t-h3">{t(`workExperience.${job.key}.role`)}</h3>
-                {job.current && (
-                  <span className="inline-flex items-center gap-1.5 rounded-base border-2 border-border bg-bw px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-                    {t('workExperience.present')}
-                  </span>
-                )}
-              </div>
-              <p className="t-label mt-1.5">{t(`workExperience.${job.key}.period`)}</p>
-            </div>
-
-            <div className="col-span-2 sm:col-span-1">
-              {job.link && (
-                <a
-                  href={job.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-main hover:text-main-fg hover:shadow-brutal-sm"
-                >
-                  {t('workExperience.view')}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                </a>
+    <Section id="work-experience" title={t('workExperience.title')}>
+      <ol className="bento-grid md:grid-cols-3 lg:grid-cols-[1.18fr_1fr_1fr]">
+        {jobs.map(job => (
+          <li key={job.key} className={cn('bento-tile flex flex-col items-start gap-4 p-5 sm:p-6', job.current && 'bg-tint')}>
+            <div className="flex w-full items-start justify-between gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-base border border-line bg-white p-1.5">
+                <img src={job.image} alt="" className="h-full w-full object-contain" loading="lazy" />
+              </span>
+              {job.current && (
+                <span className="neo-chip gap-1.5 bg-bw">
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                  {t('workExperience.present')}
+                </span>
               )}
             </div>
+            <div className="flex-1">
+              <p className="t-label mb-2">{t(`workExperience.${job.key}.period`)}</p>
+              <h3 className="t-h3">{t(`workExperience.${job.key}.role`)}</h3>
+            </div>
+            {job.link && (
+              <a
+                href={job.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                {t('workExperience.view')}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
+            )}
           </li>
         ))}
       </ol>

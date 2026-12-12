@@ -1,10 +1,7 @@
 import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/**
- * Flat bordered surface with a hard shadow. `tone="main"` fills it with the
- * accent for a highlighted block.
- */
+/** Shared bento tile for informational content. */
 export function Card({
   as: Tag = 'div',
   tone = 'bw',
@@ -24,7 +21,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        'neo reveal-on-scroll p-5 sm:p-6',
+        'bento-tile reveal-on-scroll p-5 sm:p-6',
         tone === 'main' ? 'bg-main text-main-fg' : 'bg-bw text-fg',
         press && 'neo-press',
         className,

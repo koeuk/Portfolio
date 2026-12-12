@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowUpRight, CodeXml, Menu, Moon, Sun, X } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { Transition } from '@/components/ui/Transition'
@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils'
 
 const navLinks = [
   { href: '/', section: 'home', label: 'nav.home' },
-  { href: '/#skills', section: 'skills', label: 'nav.skills' },
   { href: '/#personal-projects', section: 'personal-projects', label: 'nav.personalProjects' },
+  { href: '/#skills', section: 'skills', label: 'nav.skills' },
   { href: '/#work-experience', section: 'work-experience', label: 'nav.workExperience' },
   { href: '/#about', section: 'about', label: 'nav.about' },
 ]
@@ -48,9 +48,8 @@ function useActiveSection(enabled: boolean) {
   return active
 }
 
-/** Square bordered control used for language, theme and menu. */
 const controlClass =
-  'flex h-10 min-w-10 items-center justify-center rounded-base border-2 border-border/15 bg-bw px-2 font-mono text-xs font-semibold transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-main hover:text-main-fg hover:shadow-brutal-sm active:translate-x-0 active:translate-y-0 active:shadow-none'
+  'flex h-10 min-w-10 items-center justify-center rounded-base border border-line bg-bw px-2 font-mono text-xs font-semibold transition-colors hover:bg-tint hover:text-accent'
 
 export function Navbar() {
   const pathname = usePathname()
@@ -79,37 +78,32 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 border-b-2 border-border bg-bg dark:border-b transition-shadow duration-200',
-        scrolled && 'shadow-[0_4px_0_0_var(--shadow-color)]',
+        'sticky top-0 z-50 border-b border-line bg-bg/95 backdrop-blur-md transition-shadow duration-200',
+        scrolled && 'shadow-brutal-sm',
       )}
     >
-      <nav className="mx-auto flex h-16 w-full max-w-wide items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Brand */}
-        <Link href="/" className="group flex items-center gap-2.5" aria-label={t('nav.home')}>
-          <img
-            src="/images/koeuk-avatar.jpg"
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-base border-2 border-border bg-main object-cover shadow-brutal-sm transition-transform duration-150 group-hover:-rotate-6"
-          />
-          <span className="font-display text-lg font-bold tracking-tight">
+      <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-3 px-5 sm:h-[74px] sm:px-8">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t('nav.home')}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-base border border-line bg-bw text-fg">
+            <CodeXml className="h-5 w-5" aria-hidden />
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
             koeuk<span className="text-muted">.dev</span>
           </span>
         </Link>
 
         {/* Desktop: navigation links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-2 lg:flex">
           {navLinks.map(link => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={isActive(link.section) ? 'true' : undefined}
                 className={cn(
-                  'relative rounded-base border-2 px-3 py-1.5 text-sm font-medium transition-colors duration-150',
+                  'block rounded-pill px-3.5 py-1.5 text-sm font-semibold transition-colors duration-150',
                   isActive(link.section)
-                    ? 'border-border/15 bg-main text-main-fg'
-                    : 'border-transparent text-fg/75 hover:border-border/15 hover:text-fg',
+                    ? 'bg-soft text-fg'
+                    : 'text-muted hover:bg-soft hover:text-fg',
                 )}
               >
                 {t(link.label)}
@@ -119,7 +113,7 @@ export function Navbar() {
         </ul>
 
         {/* Controls & mobile menu toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setLanguage(nextLanguage.code)}
@@ -128,12 +122,12 @@ export function Navbar() {
           >
             {nextLanguage.code.toUpperCase()}
           </button>
-          <button type="button" onClick={toggleTheme} aria-label={t('common.theme')} className={cn(controlClass, 'w-10')}>
+          <button type="button" onClick={toggleTheme} aria-label={t('common.theme')} aria-pressed={isDark} className={cn(controlClass, 'w-10')}>
             {isDark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
           <button
             type="button"
-            className={cn(controlClass, 'w-10 md:hidden')}
+            className={cn(controlClass, 'w-10 lg:hidden')}
             onClick={() => setMenuOpen(open => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -141,27 +135,36 @@ export function Navbar() {
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
+          <Link href="#contact" className="hidden h-10 items-center gap-2 rounded-base border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex">
+            {t('nav.contact')}
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </nav>
 
       <Transition name="drop" show={menuOpen}>
-        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b-2 border-border bg-bg dark:border-b md:hidden">
-          <ul className="mx-auto flex max-w-wide flex-col px-5 py-3 sm:px-8">
-            {navLinks.map((link, index) => (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full px-5 pt-2 sm:px-8 lg:hidden">
+          <ul className="bento-tile mx-auto flex max-w-wide flex-col gap-1 p-2 shadow-brutal">
+            {navLinks.map(link => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className={cn(
-                    'flex items-center gap-4 border-b-2 border-border/15 py-3.5 font-display text-xl font-bold last:border-0',
-                    isActive(link.section) ? 'text-fg' : 'text-fg/70 hover:text-fg',
+                    'flex items-center rounded-base px-4 py-2.5 text-base font-semibold',
+                    isActive(link.section) ? 'bg-tint text-accent' : 'text-muted hover:bg-soft hover:text-fg',
                   )}
                 >
-                  <span className="font-mono text-xs font-medium text-muted">0{index + 1}</span>
-                  <span className={cn(isActive(link.section) && 'mark')}>{t(link.label)}</span>
+                  {t(link.label)}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="#contact" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-base px-4 py-2.5 text-base font-semibold text-accent hover:bg-soft">
+                {t('nav.contact')}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </li>
           </ul>
         </div>
       </Transition>

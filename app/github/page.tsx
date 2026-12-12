@@ -20,21 +20,32 @@ const years = [
 export default function GitHubPage() {
   return (
     <Container wide>
-      <PageHeader backHref="/about-me/my-info" backLabel="Back to My Info" eyebrow="github.com/koeuk" title="GitHub Profile" />
+      <PageHeader
+        backHref="/about-me/my-info"
+        backLabel="Back to My Info"
+        eyebrow="github.com/koeuk"
+        title="GitHub Profile"
+        media={
+          <div className="contact-tile flex flex-col items-start justify-center rounded-card p-6 text-white sm:p-8">
+            <p className="t-label text-[#dae1ff]">Total contributions since 2023</p>
+            <p className="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">2,861</p>
+          </div>
+        }
+      />
 
-      <div className="neo reveal-on-scroll mb-20 overflow-hidden">
-        <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full" />
+      <div className="bento-tile mb-14 overflow-hidden p-2.5 sm:p-4">
+        <img src="/images/github/profile.png" alt="GitHub Profile - koeuk kos" className="block w-full rounded-base" />
       </div>
 
-      <Section index="01" eyebrow="Since 2023" title="Contribution History">
-        <div className="flex flex-col gap-8">
+      <Section title="Contribution History" className="mb-0 sm:mb-0">
+        <div className="bento-grid lg:grid-cols-2">
           {years.map(({ year, contributions, current }) => (
-            <div key={year} className="neo reveal-on-scroll overflow-hidden">
-              <h3 className="flex items-center gap-3 border-b-2 border-border/10 bg-soft px-4 py-3 font-display text-base font-bold sm:px-6 sm:text-lg">
+            <div key={year} className="bento-tile overflow-hidden p-2.5 sm:p-3">
+              <h3 className="flex flex-wrap items-center gap-3 px-2.5 pb-3 pt-1.5 font-display text-base font-bold sm:text-lg">
                 <span
                   className={cn(
-                    'rounded-base border-2 border-border px-2 py-0.5 font-mono text-xs font-semibold',
-                    current ? 'bg-main text-main-fg' : 'bg-bw text-fg',
+                    'rounded-pill px-2.5 py-1 font-mono text-xs font-semibold',
+                    current ? 'bg-main text-main-fg' : 'bg-soft text-fg',
                   )}
                 >
                   {year}
@@ -44,21 +55,13 @@ export default function GitHubPage() {
               <img
                 src={`/images/github/contributions-${year}.png`}
                 alt={`GitHub Contributions ${year}`}
-                className="block w-full"
+                className="block w-full rounded-base"
                 loading="lazy"
               />
             </div>
           ))}
         </div>
       </Section>
-
-      <div className="neo reveal-on-scroll flex flex-col items-start justify-between gap-6 bg-main p-8 text-main-fg shadow-brutal-lg sm:flex-row sm:items-end sm:p-10">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Total Contributions</p>
-          <p className="mt-3 font-display text-6xl font-bold tracking-tight sm:text-7xl">2,861</p>
-        </div>
-        <p className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-xs font-semibold uppercase text-fg">Since 2023</p>
-      </div>
     </Container>
   )
 }

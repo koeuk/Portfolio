@@ -293,6 +293,11 @@ export function PosRetail() {
             online again.
           </span>
         }
+        media={
+          <div className="bento-tile flex min-h-52 items-center overflow-hidden bg-tint p-4 sm:p-5">
+            <img src="/images/pos-retail/1.png" alt="POS Retail interface" className="w-full rounded-base border border-line shadow-brutal" />
+          </div>
+        }
         actions={
           <>
             <span className="neo-chip px-3 py-2 text-xs">2026</span>
@@ -312,24 +317,24 @@ export function PosRetail() {
         }
       />
 
-      <div className="mb-12 flex flex-wrap gap-2">
-        {techStack.map((technology) => (
-          <Tag key={technology} className="px-2.5 py-1 text-xs">
-            {technology}
-          </Tag>
-        ))}
+      <div className="bento-grid mb-12 lg:grid-cols-3">
+        <dl className="bento-grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-2">
+          {stats.map(stat => (
+            <div key={stat.label} className="bento-tile flex flex-col-reverse justify-end p-4 sm:p-5">
+              <dt className="mt-1.5 text-sm text-muted">{stat.label}</dt>
+              <dd className="font-display text-2xl font-bold tracking-tight text-accent sm:text-3xl">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="bento-tile bg-tint p-5">
+          <h2 className="t-label mb-3 text-accent">Tech Stack</h2>
+          <ul className="flex flex-wrap gap-1.5">
+            {techStack.map(technology => (
+              <li key={technology}><Tag className="bg-bw">{technology}</Tag></li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      <dl className="reveal-on-scroll mb-16 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="neo flex flex-col-reverse p-5">
-            <dt className="mt-2 text-sm text-muted">{stat.label}</dt>
-            <dd className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              {stat.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
 
       <Section title="Features">
         <FeatureAccordion features={features} />
@@ -353,7 +358,7 @@ export function PosRetail() {
           {tables.map((table) => (
             <li
               key={table}
-              className="rounded-base border-2 border-border bg-bw px-3 py-1.5 font-mono text-sm"
+              className="neo-chip px-3 py-1.5 text-sm"
             >
               {table}
             </li>

@@ -9,7 +9,7 @@ export function ArticleSummary({ children }: { children: ReactNode }) {
   const { t } = useI18n()
 
   return (
-    <Card className="space-y-3">
+    <Card press={false} className="space-y-3 bg-tint">
       <h2 className="!mt-0">{t('blog.summary')}</h2>
       {children}
     </Card>

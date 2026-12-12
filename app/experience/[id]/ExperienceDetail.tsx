@@ -102,8 +102,8 @@ export function ExperienceDetail({ id }: { id: string }) {
       />
 
       {experience.demoLogin && (
-        <Card as="section" className="mb-16" aria-labelledby="demo-account">
-          <h2 id="demo-account" className="t-h2">
+        <Card as="section" press={false} className="mb-5 bg-tint sm:mb-8" aria-labelledby="demo-account">
+          <h2 id="demo-account" className="t-h3">
             {t('experience.demo.title')}
           </h2>
           <p className="mt-2 leading-relaxed text-fg/80">{t('experience.demo.note')}</p>
@@ -112,11 +112,11 @@ export function ExperienceDetail({ id }: { id: string }) {
             {demoFields.map(field => (
               <div
                 key={field.key}
-                className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-base border-2 border-border bg-bg px-4 py-3"
+                className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 rounded-base border border-line bg-bw px-3 py-3 sm:px-4"
               >
                 <div className="min-w-0">
                   <p className="t-label">{t(`experience.demo.${field.key}`)}</p>
-                  <p className="truncate font-mono">{field.value}</p>
+                  <p className="break-all font-mono text-sm">{field.value}</p>
                 </div>
                 <button
                   type="button"
@@ -140,35 +140,33 @@ export function ExperienceDetail({ id }: { id: string }) {
       )}
 
       {images.length > 0 && (
-        <section className="mb-16" aria-label="Screenshots">
+        <section className="mb-5 sm:mb-8" aria-label="Screenshots">
           <Gallery images={images} />
         </section>
       )}
 
-      <Section title="Role & Responsibility">
-        <p className="t-lead max-w-3xl">{t(`experience.${id}.description`)}</p>
-      </Section>
+      <div className="bento-grid mb-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section className="bento-tile p-6 sm:p-8 lg:row-span-2">
+          <h2 className="t-h3">Role &amp; Responsibility</h2>
+          <p className="t-lead mt-4 max-w-3xl">{t(`experience.${id}.description`)}</p>
+        </section>
 
-      <Section title="Impact & Achievements">
-        <ul className="flex flex-col gap-4 text-base leading-relaxed sm:text-lg">
-          {impactPoints.map(point => (
-            <li key={point} className="flex items-start gap-3">
-              <span className="mt-[0.45em] h-3 w-3 flex-shrink-0 rotate-45 border-2 border-border bg-main" aria-hidden="true" />
-              {point}
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <section className="bento-tile p-6 sm:p-8">
+          <h2 className="t-h3">Impact &amp; Achievements</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
+            {impactPoints.map(point => <li key={point}>{point}</li>)}
+          </ul>
+        </section>
 
-      <Section title="Tech Stack">
-        <div className="flex flex-wrap gap-3">
-          {experience.technologies.map(technology => (
-            <Tag key={technology} className="px-2.5 py-1 text-xs">
-              {technology}
-            </Tag>
-          ))}
-        </div>
-      </Section>
+        <section className="bento-tile bg-tint p-6 sm:p-8">
+          <h2 className="t-h3">Tech Stack</h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {experience.technologies.map(technology => (
+              <li key={technology}><Tag className="bg-bw">{technology}</Tag></li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
       {experience.categories?.map(section => (
         <Section key={section.id} title={t(`experience.${id}.${section.id}.title`)}>

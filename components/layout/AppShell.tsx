@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import { BackToTop } from '@/components/layout/BackToTop'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
-import { PageBackground } from '@/components/layout/PageBackground'
 import { ScrollReveal } from '@/components/layout/ScrollReveal'
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -13,10 +12,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <PageBackground />
       <Navbar />
       {/* Keyed per route so the entrance animation replays on navigation */}
-      <main key={pathname} className="flex-1 pb-24 pt-12 sm:pt-16">
+      <main key={pathname} className="flex-1 pb-16 pt-5 sm:pb-24 sm:pt-10">
         {children}
       </main>
       <Footer />

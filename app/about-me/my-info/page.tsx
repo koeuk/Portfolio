@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function MyInfoPage() {
   return (
-    <Container>
+    <Container wide>
       <MyInfo />
       {/* The open tab comes from ?section=, which is only known in the browser */}
       <Suspense fallback={<MyInfoTabsFallback />}>

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 
 export default function MusicPage() {
   return (
-    <Container>
+    <Container wide>
       <PageHeader
         title={
           <span className="flex items-center gap-4">
-            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-card border-2 border-border bg-main text-main-fg shadow-brutal-sm sm:h-14 sm:w-14">
+            <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-base bg-main text-main-fg sm:h-14 sm:w-14">
               <Music className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden />
             </span>
             Music

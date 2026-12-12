@@ -1,27 +1,14 @@
 'use client'
 
-import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
+import { Button } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { useData, type Skill } from '@/lib/data'
 import { useSkillIcons } from '@/lib/skill-icons'
+import { cn } from '@/lib/utils'
 
 const categories: Skill['category'][] = ['frontend', 'backend', 'tools']
-
-/** "See more" link used in home section headers. */
-export function SeeMoreLink({ href }: { href: string }) {
-  const { t } = useI18n()
-  return (
-    <Link
-      href={href}
-      className="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider underline decoration-main decoration-[3px] underline-offset-4 hover:bg-main hover:text-main-fg"
-    >
-      {t('skills.seeMore')}
-      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-    </Link>
-  )
-}
 
 export function Skills() {
   const { skills } = useData()
@@ -31,41 +18,45 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="01"
-      eyebrow={t('nav.skills')}
+
       title={t('skills.title')}
       description={t('skills.subtitle')}
-      aside={<SeeMoreLink href="/skills" />}
+      aside={
+        <Button href="/skills">
+          {t('skills.seeMore')}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Button>
+      }
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="bento-grid md:grid-cols-5 md:grid-rows-[auto_auto]">
         {categories.map(category => {
           const list = skills.filter(skill => skill.category === category)
           return (
-            <div key={category} className="neo reveal-on-scroll flex flex-col overflow-hidden">
-              <div className="flex items-center justify-between border-b-2 border-border/10 bg-soft px-5 py-4">
+            <div key={category} className={cn('bento-tile flex flex-col overflow-hidden p-5 sm:p-6', category === 'frontend' ? 'md:col-span-2 md:row-span-2' : 'md:col-span-3')}>
+              <div className="mb-3 flex items-center justify-between rounded-base bg-tint px-3.5 py-3">
                 <h3 className="t-h3">{t(`skills.${category}`)}</h3>
                 <span className="font-mono text-xs font-semibold tabular-nums text-muted">
-                  {String(list.length).padStart(2, '0')}
+                  {list.length}
                 </span>
               </div>
-              <ul className="flex flex-col divide-y-2 divide-border/10">
+              <ul className={cn('grid content-start', category !== 'frontend' && 'sm:grid-cols-2 sm:gap-x-4')}>
                 {list.map(skill => (
-                  <li key={skill.name} className="flex items-center gap-3 px-5 py-3">
+                  <li key={skill.name} className="flex items-center gap-2 border-b border-line px-1 py-2.5">
                     <span
-                      className="h-6 w-6 flex-shrink-0 [&_svg]:h-full [&_svg]:w-full"
+                      className="h-5 w-5 flex-shrink-0 [&_svg]:h-full [&_svg]:w-full"
                       aria-hidden="true"
                       dangerouslySetInnerHTML={{ __html: getIcon(skill.name) }}
                     />
-                    <span className="min-w-0 flex-1 truncate text-sm font-semibold">{skill.name}</span>
+                    <span className="min-w-0 flex-1 text-sm font-semibold">{skill.name}</span>
                     <span
                       role="progressbar"
                       aria-label={skill.name}
                       aria-valuenow={skill.level}
                       aria-valuemin={0}
                       aria-valuemax={100}
-                      className="block h-3 w-20 flex-shrink-0 overflow-hidden rounded-[3px] border-2 border-border bg-bw sm:w-24"
+                      className="block h-1.5 w-12 flex-shrink-0 overflow-hidden rounded-pill bg-soft lg:w-20"
                     >
-                      <span className="block h-full bg-main" style={{ width: `${skill.level}%` }} />
+                      <span className="block h-full rounded-pill bg-main" style={{ width: `${skill.level}%` }} />
                     </span>
                     <span className="w-9 text-right font-mono text-xs tabular-nums text-muted">{skill.level}%</span>
                   </li>

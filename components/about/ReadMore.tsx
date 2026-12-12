@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo, useState, type ReactNode } from 'react'
-import { Search, X } from 'lucide-react'
+import { ArrowUpRight, Search, X } from 'lucide-react'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { FilterBar } from '@/components/ui/FilterBar'
 import { Card } from '@/components/ui/Card'
@@ -162,59 +162,64 @@ export function ReadMoreList({
   return (
     <div>
       {heading && (
-        <header className="mb-8 border-b-2 border-border/10 pb-5">
+        <header className="mb-5">
           <h2 className="t-h2">{t('nav.readMore')}</h2>
           <p className="mt-2 text-muted">{t('blog.subtitle')}</p>
         </header>
       )}
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden />
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={event => setSearchQuery(event.target.value)}
-          placeholder="Search posts..."
-          aria-label="Search posts"
-          className="w-full rounded-card border-2 border-border bg-bw py-3.5 pl-12 pr-12 text-base text-fg shadow-brutal-sm outline-none transition-shadow placeholder:text-muted focus:shadow-brutal focus-visible:outline-none"
+      <div className="bento-tile p-4 sm:p-5">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={event => setSearchQuery(event.target.value)}
+            placeholder="Search posts..."
+            aria-label="Search posts"
+            className="w-full rounded-base border border-line bg-soft py-3 pl-12 pr-12 text-base text-fg placeholder:text-muted"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-base border-2 border-transparent p-1 transition-colors hover:border-border hover:bg-main hover:text-main-fg"
+              aria-label="Clear search"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        <p className="t-label mb-2.5 mt-4">Categories</p>
+        <FilterBar
+          label="Categories"
+          options={categories.map(tab => ({ value: tab.value, label: t(tab.label) }))}
+          active={category}
+          onChange={onCategoryChange}
         />
-        {searchQuery && (
-          <button
-            type="button"
-            onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-base border-2 border-transparent p-1 transition-colors hover:border-border hover:bg-main hover:text-main-fg"
-            aria-label="Clear search"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
       </div>
 
-      <p className="t-label mb-3 mt-8">Categories</p>
-      <FilterBar
-        label="Categories"
-        options={categories.map(tab => ({ value: tab.value, label: t(tab.label) }))}
-        active={category}
-        onChange={onCategoryChange}
-      />
-
-      <p className="t-label mt-10">
+      <p className="t-label mt-6">
         {String(filteredPosts.length).padStart(2, '0')} / {String(posts.length).padStart(2, '0')}
       </p>
 
-      <div className="mt-4 flex flex-col gap-5">
+      <div className="bento-grid mt-3 sm:grid-cols-2 lg:grid-cols-3">
         {filteredPosts.map(post => {
           const meta = metaFor(post.category)
           return (
-            <PostLink key={post.id} post={post} className="neo neo-press reveal-on-scroll flex gap-4 p-5 text-fg sm:gap-5 sm:p-6">
-              <span
-                className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-base border-2 border-border sm:h-14 sm:w-14"
-                style={{ background: meta.background }}
-                aria-hidden="true"
-              >
-                <svg viewBox="0 0 24 24" className="h-7 w-7" fill={meta.color}>
-                  <path d={meta.path} />
-                </svg>
+            <PostLink key={post.id} post={post} className="bento-tile neo-press group flex flex-col items-start gap-4 p-5 text-fg sm:p-6">
+              <span className="flex w-full items-start justify-between gap-4">
+                <span
+                  className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-base"
+                  style={{ background: meta.background }}
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 24 24" className="h-7 w-7" fill={meta.color}>
+                    <path d={meta.path} />
+                  </svg>
+                </span>
+                <ArrowUpRight className="h-5 w-5 text-muted group-hover:text-accent" aria-hidden />
               </span>
               <span className="block min-w-0 flex-1">
                 <span className="t-label flex flex-wrap items-center gap-x-2">

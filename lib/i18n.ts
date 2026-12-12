@@ -34,9 +34,9 @@ const translations: Translations = {
   // Hero
   "hero.greeting": { en: "Hi, I'm", km: "សួស្តី ខ្ញុំឈ្មោះ", zh: "你好，我是" },
   "hero.role": {
-    en: "Software Developer & Creative Thinker",
-    km: "អ្នកអភិវឌ្ឍកម្មវិធី និង អ្នកគិតប្រកបដោយការច្នៃប្រឌិត",
-    zh: "软件开发者 & 创意思考者",
+    en: "Software Developer",
+    km: "អ្នកអភិវឌ្ឍកម្មវិធី",
+    zh: "软件开发者",
   },
   "hero.cta": {
     en: "View My Work",
@@ -53,6 +53,8 @@ const translations: Translations = {
   "projects.code": { en: "Code", km: "កូដ", zh: "代码" },
   "projects.demo": { en: "Live Demo", km: "សាកល្បង", zh: "在线演示" },
   "projects.seeMore": { en: "See More", km: "មើលបន្ថែម", zh: "查看更多" },
+  "projects.selected": { en: "Selected projects", km: "គម្រោងជ្រើសរើស", zh: "精选项目" },
+  "projects.all": { en: "All projects", km: "គម្រោងទាំងអស់", zh: "所有项目" },
 
   // Skills
   "skills.title": {
@@ -134,9 +136,9 @@ const translations: Translations = {
   "hero.roles.backend": { en: "Backend Developer", km: "អ្នកអភិវឌ្ឍ Backend", zh: "后端开发者" },
   "hero.roles.fullstack": { en: "Junior Full-Stack Developer", km: "អ្នកអភិវឌ្ឍ Full-Stack កម្រិតដំបូង", zh: "初级全栈开发者" },
   "hero.blurb": {
-    en: "I'm a software developer with over a year of experience building web applications using Laravel and Vue.js. I enjoy creating systems that are easy to use and work well, and I'm always trying to improve my skills and learn new technologies.",
-    km: "ខ្ញុំជាអ្នកអភិវឌ្ឍកម្មវិធី មានបទពិសោធន៍ជាងមួយឆ្នាំក្នុងការបង្កើតកម្មវិធីវេបសាយដោយប្រើ Laravel និង Vue.js។ ខ្ញុំចូលចិត្តបង្កើតប្រព័ន្ធដែលងាយស្រួលប្រើ និងដំណើរការល្អ ហើយខ្ញុំតែងតែព្យាយាមអភិវឌ្ឍជំនាញ និងរៀនបច្ចេកវិទ្យាថ្មីៗ។",
-    zh: "我是一名软件开发者，拥有一年多使用 Laravel 和 Vue.js 构建网页应用的经验。我喜欢创建易用且运行良好的系统，并一直努力提升技能、学习新技术。",
+    en: "I build web applications with Laravel and Vue.js, and work on mobile apps as a frontend developer at OPS.",
+    km: "ខ្ញុំបង្កើតកម្មវិធីវេបដោយប្រើ Laravel និង Vue.js ហើយធ្វើការផ្នែក Frontend លើកម្មវិធីទូរសព្ទនៅ OPS។",
+    zh: "我使用 Laravel 和 Vue.js 构建 Web 应用，也在 OPS 从事移动应用的前端开发。",
   },
 
   // Work Experience

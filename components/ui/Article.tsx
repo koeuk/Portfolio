@@ -37,7 +37,7 @@ export function Article({
           )
         }
       />
-      <article className="article">{children}</article>
+      <article className="bento-tile article p-5 sm:p-9 lg:p-10">{children}</article>
     </Container>
   )
 }

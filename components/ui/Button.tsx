@@ -4,14 +4,13 @@ import { cn } from '@/lib/utils'
 
 type Variant = 'main' | 'neutral' | 'ink'
 
-// Flat block with an ink border and a hard shadow; lifts on hover, sinks on press.
 const base =
-  'inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-base border-2 border-border/15 px-5 py-2.5 text-center text-sm font-semibold shadow-brutal-sm transition-[transform,box-shadow,background-color] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex min-h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-base border border-line px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  main: 'bg-main text-main-fg',
-  neutral: 'bg-bw text-fg hover:bg-soft',
-  ink: 'bg-fg text-bg',
+  main: 'border-transparent bg-main text-main-fg hover:bg-main/90',
+  neutral: 'bg-bw text-fg hover:border-accent/35 hover:bg-tint hover:text-accent',
+  ink: 'border-transparent bg-fg text-bg hover:bg-fg/85',
 }
 
 export const buttonClass = (variant: Variant = 'neutral', className?: string) => cn(base, variants[variant], className)

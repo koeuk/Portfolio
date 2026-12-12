@@ -18,7 +18,7 @@ export function BlogEntriesView({ mood = 'all', onMoodChange }: { mood?: string;
 
   return (
     <>
-      <MoodFilter active={mood} onChange={onMoodChange} className="mb-10" />
+      <MoodFilter active={mood} onChange={onMoodChange} className="bento-tile mb-5 p-3 sm:p-4" />
       <FeelingList posts={filteredPosts} titleAs="h2" />
     </>
   )
