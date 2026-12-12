@@ -13,7 +13,7 @@ export function SocialLinks({ className }: { className?: string }) {
           rel="noopener noreferrer"
           aria-label={social.ariaLabel}
           title={social.tooltip}
-          className="flex h-10 w-10 items-center justify-center rounded-base border border-line bg-bw text-fg transition-colors hover:bg-tint hover:text-accent"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-bw text-fg transition-colors hover:bg-tint hover:text-accent"
         >
           <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden>
             <path d={social.path} />

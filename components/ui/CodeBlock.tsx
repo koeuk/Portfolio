@@ -39,7 +39,7 @@ export function CodeBlock({
         <button
           type="button"
           onClick={copy}
-          className="flex items-center gap-1.5 rounded-md border border-line bg-bw px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase text-fg transition-colors hover:text-accent"
+          className="flex items-center gap-1.5 rounded-full border border-line bg-bw px-2.5 py-1.5 font-mono text-[11px] font-semibold uppercase text-fg transition-colors hover:text-accent"
         >
           {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           {copied ? 'Copied!' : 'Copy'}

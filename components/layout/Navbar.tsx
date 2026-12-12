@@ -49,7 +49,7 @@ function useActiveSection(enabled: boolean) {
 }
 
 const controlClass =
-  'flex h-10 min-w-10 items-center justify-center rounded-base border border-line bg-bw px-2 font-mono text-xs font-semibold transition-colors hover:bg-tint hover:text-accent'
+  'flex h-10 min-w-10 items-center justify-center rounded-full border border-line bg-bw px-2 font-mono text-xs font-semibold transition-colors hover:bg-tint hover:text-accent'
 
 export function Navbar() {
   const pathname = usePathname()
@@ -84,7 +84,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-3 px-5 sm:h-[74px] sm:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t('nav.home')}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-base border border-line bg-bw text-fg">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bw text-fg">
             <CodeXml className="h-5 w-5" aria-hidden />
           </span>
           <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
@@ -135,7 +135,7 @@ export function Navbar() {
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
-          <Link href="#contact" className="hidden h-10 items-center gap-2 rounded-base border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex">
+          <Link href="#contact" className="hidden h-10 items-center gap-2 rounded-full border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex">
             {t('nav.contact')}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </Link>
@@ -151,7 +151,7 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className={cn(
-                    'flex items-center rounded-base px-4 py-2.5 text-base font-semibold',
+                    'flex items-center rounded-full px-4 py-2.5 text-base font-semibold',
                     isActive(link.section) ? 'bg-tint text-accent' : 'text-muted hover:bg-soft hover:text-fg',
                   )}
                 >
@@ -160,7 +160,7 @@ export function Navbar() {
               </li>
             ))}
             <li>
-              <Link href="#contact" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-base px-4 py-2.5 text-base font-semibold text-accent hover:bg-soft">
+              <Link href="#contact" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 rounded-full px-4 py-2.5 text-base font-semibold text-accent hover:bg-soft">
                 {t('nav.contact')}
                 <ArrowUpRight className="h-4 w-4" aria-hidden />
               </Link>

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 type Variant = 'main' | 'neutral' | 'ink'
 
 const base =
-  'inline-flex min-h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-base border border-line px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex min-h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
   main: 'border-transparent bg-main text-main-fg hover:bg-main/90',

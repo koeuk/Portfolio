@@ -114,7 +114,7 @@ export function Gallery({
                 aria-label={thumb.alt}
                 aria-current={thumbIndex === current}
                 className={cn(
-                  'h-16 w-28 flex-shrink-0 snap-center overflow-hidden rounded-base border-2 border-border bg-bw transition-[opacity,box-shadow,transform] duration-150 sm:h-20 sm:w-32',
+                  'h-16 w-28 flex-shrink-0 snap-center overflow-hidden rounded-full border-2 border-border bg-bw transition-[opacity,box-shadow,transform] duration-150 sm:h-20 sm:w-32',
                   thumbIndex === current
                     ? 'opacity-100 shadow-brutal-sm -translate-y-0.5 outline outline-2 outline-offset-2 outline-main'
                     : 'opacity-50 hover:opacity-100',
@@ -164,10 +164,12 @@ export function ScreenshotGrid({
           key={image.src}
           type="button"
           onClick={() => onOpen(index)}
-          className="bento-tile neo-press reveal-on-scroll block w-full cursor-zoom-in overflow-hidden p-2 text-left"
+          className="group reveal-on-scroll block w-full cursor-zoom-in text-left focus-visible:outline-none"
         >
-          <img src={image.src} alt={image.alt} className="block h-auto w-full rounded-[16px]" loading="lazy" />
-          {image.caption && <span className="block px-2 py-2.5 text-sm text-muted">{image.caption}</span>}
+          <span className="bento-tile neo-press block p-2 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring">
+            <img src={image.src} alt={image.alt} className="block h-auto w-full rounded-[16px]" loading="lazy" />
+            {image.caption && <span className="block px-2 py-2.5 text-sm text-muted">{image.caption}</span>}
+          </span>
         </button>
       ))}
     </div>

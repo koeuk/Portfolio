@@ -183,7 +183,7 @@ export function ReadMoreList({
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-base border-2 border-transparent p-1 transition-colors hover:border-border hover:bg-main hover:text-main-fg"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border-2 border-transparent p-1 transition-colors hover:border-border hover:bg-main hover:text-main-fg"
               aria-label="Clear search"
             >
               <X className="h-4 w-4" />

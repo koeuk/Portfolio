@@ -64,6 +64,10 @@
     @apply font-display;
   }
 
+  button {
+    @apply rounded-full;
+  }
+
   ::selection {
     background: var(--main);
     color: var(--main-foreground);
