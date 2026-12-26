@@ -7,15 +7,10 @@ import { ViewCount } from '@/components/home/ViewCount'
 import { SocialLinks } from '@/components/layout/SocialLinks'
 import { useI18n } from '@/components/providers/I18nProvider'
 import { Button } from '@/components/ui/Button'
-import { Elias, type EliasBook } from '@/components/ui/elias-author-hero'
+import { FloatingPaths } from '@/components/ui/background-paths'
+import { Elias } from '@/components/ui/elias-author-hero'
 import { useData } from '@/lib/data'
 import { useSkillIcons } from '@/lib/skill-icons'
-
-const coverStyles = [
-  { art: 'path', colors: { cover: '#e2daf0', type: '#20182b', spine: '#a99bc9' } },
-  { art: 'lamp', colors: { cover: '#d3e3d2', type: '#19251d', spine: '#88aa91' } },
-  { art: 'days', colors: { cover: '#d3e6f1', type: '#172333', spine: '#8fb5cc' } },
-] satisfies Pick<EliasBook, 'art' | 'colors'>[]
 
 const stack = ['Laravel', 'Vue.js', 'TypeScript', 'React Native']
 const dateLocales = { en: 'en-US', km: 'km-KH', zh: 'zh-CN' } as const
@@ -46,27 +41,10 @@ function LocalTime() {
 }
 
 export function Hero() {
-  const { experiences, personalInfo } = useData()
+  const { personalInfo } = useData()
   const { t } = useI18n()
   const { getIcon } = useSkillIcons()
   const [cvOpen, setCvOpen] = useState(false)
-
-  const books = experiences.slice(0, coverStyles.length).map((project, index) => {
-    const title = t(`experience.${project.id}.role`)
-
-    return {
-      ...coverStyles[index],
-      label: title,
-      title,
-      href: project.path ?? `/experience/${project.id}`,
-      linkLabel: `${t('hero.viewProject')} ${title}`,
-      coverLines: [title],
-      topics: [project.period],
-      chapter: t('nav.personalProjects'),
-      chapterTitle: title,
-      text: t(`experience.${project.id}.company`),
-    }
-  })
 
   return (
     <>
@@ -82,23 +60,24 @@ export function Hero() {
         portrait={{
           src: personalInfo.image,
           alt: personalInfo.name,
-          width: 320,
-          height: 320,
-        }}
-        books={books}
-        bookCard={{
-          href: '/#personal-projects',
-          open: t('hero.openProject'),
-          close: t('common.close'),
-          folio: '1',
+          width: 960,
+          height: 1000,
         }}
         splash={{ openAt: 0.85, openDuration: 0.65, fontTimeout: 0.45 }}
         motion={{
-          delays: { first: 0, last: 0.08, portrait: 0.15, book: 0.22, intro: 0.25, socials: 0.3 },
+          delays: { first: 0, last: 0.08, portrait: 0.15, intro: 0.25, socials: 0.3 },
           letterStagger: 0.04,
-          bookCycle: 6,
           spotlight: { readyAfter: 1.15 },
         }}
+        backdrop={
+          <>
+            {/* Covers the page's paper grid behind the hero, then fades into it at the bottom edge */}
+            <div className="absolute inset-0 bg-bg [mask-image:linear-gradient(#000_82%,transparent)]" />
+            <FloatingPaths className="text-accent opacity-35 lg:opacity-100" />
+            {/* Keeps the lines clear of the introduction; its own layer, so it is drawn once */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_40%_at_40%_66%,var(--background)_60%,transparent)] [will-change:transform] lg:bg-[radial-gradient(ellipse_38%_42%_at_34%_46%,var(--background)_55%,transparent)]" />
+          </>
+        }
         actions={
           <div className="flex flex-wrap gap-2">
             <Button href="/#personal-projects" variant="main" className="lg:px-2.5 lg:text-xs xl:px-4 xl:text-sm">

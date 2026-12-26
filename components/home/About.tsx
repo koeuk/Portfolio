@@ -27,7 +27,7 @@ export function About() {
           <img
             src={personalInfo.image}
             alt={personalInfo.name}
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-top"
             loading="lazy"
           />
         </div>

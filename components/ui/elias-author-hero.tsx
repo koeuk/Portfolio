@@ -155,6 +155,8 @@ export interface EliasProps {
   id?: string
   actions?: ReactNode
   details?: ReactNode
+  /** Decorative layer behind the whole hero, edge to edge */
+  backdrop?: ReactNode
   footer?: ReactNode
   /** Extra classes for the outer wrapper */
   className?: string
@@ -212,6 +214,7 @@ interface EliasContextValue {
   ID: string
   ACTIONS?: ReactNode
   DETAILS?: ReactNode
+  BACKDROP?: ReactNode
   FOOTER?: ReactNode
 }
 
@@ -1553,7 +1556,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = ({ className }: { className?: string }) => {
   // Context
-  const { BOOKS, BRAND, DETAILS, FOOTER, ID, IMAGES, LETTER: letter, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS, REDUCED, SOCIAL_LINKS } = useElias()
+  const { BACKDROP, BOOKS, BRAND, DETAILS, FOOTER, ID, IMAGES, LETTER: letter, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS, REDUCED, SOCIAL_LINKS } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1691,10 +1694,11 @@ const HeroSection = ({ className }: { className?: string }) => {
       ref={sectionRef}
       id={ID}
       aria-labelledby={`${ID}-title`}
-      className={cn('ea-hero text-ea-ink font-ea-sans relative', className, !hasNav && 'ea-standalone', cursorActive && 'ea-has-cursor')}
+      className={cn('ea-hero text-ea-ink font-ea-sans relative isolate', className, !hasNav && 'ea-standalone', cursorActive && 'ea-has-cursor')}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
+      {BACKDROP && <div className='absolute inset-0 -z-10'>{BACKDROP}</div>}
       <AuthorInkFilters />
       {cursorActive && <InkCursor />}
       {showSplash && !prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
@@ -3262,8 +3266,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: block;
   width: min(66cqw, 20rem);
   height: auto;
+  aspect-ratio: 1;
   margin: 1rem auto 0;
-  border-radius: var(--radius-card);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .ea-standalone .ea-book-frame {
@@ -3310,6 +3316,17 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
+/* Without a book the introduction shares its row with the details */
+@media (min-width: 640px) {
+  .ea-standalone .ea-canvas {
+    grid-template-areas:
+      'figure figure'
+      'intro pad'
+      'socials socials';
+  }
+}
+
+/* Wide screens: a round portrait on the right side; the name on one line and everything else keep to its left */
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
   .ea-hero.ea-standalone {
     display: flex;
@@ -3323,53 +3340,60 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
   .ea-standalone .ea-canvas {
     --ea-top: clamp(1.25rem, 6cqh, 4rem);
-    --ea-last-top: max(10rem, 32cqh);
-    --ea-portrait-h: min(31cqw, 37cqh, 20rem);
+    --ea-bottom: max(1.5rem, 4cqh);
+    /* As wide as it is tall, so a short window limits it too */
+    --ea-portrait-w: min(37cqw, 100cqh - var(--ea-top) - var(--ea-bottom));
+    --ea-left-end: calc(var(--ea-portrait-w) + clamp(1.5rem, 3cqw, 3rem));
+    --ea-name-size: 11cqw;
   }
 
-  .ea-standalone .ea-name-first {
-    font-size: min(23cqw, 36cqh);
+  .ea-standalone .ea-name {
+    position: absolute;
+    top: calc(var(--ea-top) - 0.136 * var(--ea-name-size));
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    gap: calc(0.2 * var(--ea-name-size));
   }
 
+  .ea-standalone .ea-name-first,
   .ea-standalone .ea-name-last {
-    font-size: min(24cqw, 37cqh);
-    right: 0.015em;
+    position: relative;
+    inset: auto;
+    margin: 0;
+    font-size: var(--ea-name-size);
   }
 
   .ea-standalone .ea-portrait {
     position: absolute;
-    top: auto;
-    bottom: clamp(1.5rem, 4cqh, 2.25rem);
-    left: 46%;
-    width: var(--ea-portrait-h);
+    top: calc((100% + var(--ea-top) - var(--ea-bottom) - var(--ea-portrait-w)) / 2);
+    right: 0;
+    left: auto;
+    width: var(--ea-portrait-w);
+    height: var(--ea-portrait-w);
     margin: 0;
-    translate: -50% 0;
   }
 
   .ea-standalone .ea-intro {
-    top: max(15rem, 41cqh);
-    width: min(27cqw, 20rem);
+    top: calc(var(--ea-top) + var(--ea-name-size) + clamp(1.5rem, 7cqh, 4rem));
+    width: min(34cqw, 26rem);
   }
 
-  .ea-standalone .ea-book {
-    width: min(25cqw, 20rem);
-  }
-
-  .ea-standalone .ea-book-frame {
-    height: clamp(7rem, 20cqh, 11rem);
+  .ea-standalone .ea-intro-description {
+    max-width: 40ch;
   }
 
   .ea-standalone .ea-socials {
     top: auto;
-    bottom: max(1.5rem, 4cqh);
+    bottom: var(--ea-bottom);
   }
 
   .ea-standalone .ea-details {
     position: absolute;
     z-index: 3;
-    right: 0;
-    bottom: max(1.5rem, 4cqh);
-    width: min(25cqw, 20rem);
+    right: var(--ea-left-end);
+    bottom: var(--ea-bottom);
+    width: min(25cqw, 18.5rem);
   }
 }
 `
@@ -3392,6 +3416,7 @@ const Elias = ({
   id = 'top',
   actions,
   details,
+  backdrop,
   footer,
   className
 }: EliasProps) => {
@@ -3421,6 +3446,7 @@ const Elias = ({
     ID: id,
     ACTIONS: actions,
     DETAILS: details,
+    BACKDROP: backdrop,
     FOOTER: footer
   }
 

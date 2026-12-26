@@ -39,9 +39,9 @@ export function MyInfo() {
         media={
           <div className="bento-tile portrait-tile relative min-h-60 overflow-hidden">
             <img
-              src="/images/koeuk-profile.png"
+              src={personalInfo.image}
               alt={personalInfo.name}
-              className="absolute inset-0 h-full w-full object-contain object-bottom"
+              className="absolute inset-0 h-full w-full object-cover object-top"
             />
           </div>
         }

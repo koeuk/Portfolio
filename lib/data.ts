@@ -57,7 +57,7 @@ export interface Experience {
 export const useData = () => {
   const personalInfo = {
     name: "Koeuk KOS",
-    image: '/images/koeuk-avatar.jpg', // ✅ Correct path
+    image: '/images/koeuk-portrait.webp',
     role: "Software Developer",
     email: "koeukkos@gmail.com",
     phone: "090 959 206",

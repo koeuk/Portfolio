@@ -9,7 +9,7 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Koeuk Dev - Software Developer Portfolio',
   description: 'Portfolio of Koeuk KOS, a software developer in Phnom Penh building with Laravel, Vue and React.',
-  icons: { icon: { url: '/images/profile.jpg', type: 'image/jpeg' } },
+  icons: { icon: { url: '/images/koeuk-icon.jpg', type: 'image/jpeg' } },
 }
 
 export const viewport: Viewport = {
