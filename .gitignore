@@ -30,4 +30,4 @@ logs
 !.env.example
 
 # Song videos: too large for GitHub; the site plays the audio in public/audio
-public/videos/*.mp4
+public/videos/*

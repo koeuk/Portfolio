@@ -57,6 +57,41 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  // Music starts when the site opens. Most browsers refuse sound before the visitor does something on the page, so then
+  // it starts at their first click, tap or key press instead.
+  useEffect(() => {
+    const audio = audioRef.current
+    const first = playableTracks[0]
+    if (!audio || !first?.audio || currentRef.current) return
+
+    const stopWaiting = () => {
+      window.removeEventListener('click', onGesture)
+      window.removeEventListener('keydown', onGesture)
+    }
+    const onGesture = (event: Event) => {
+      // Runs after the page's own buttons: if one of them already chose a song, that choice stands
+      if (currentRef.current) {
+        stopWaiting()
+        return
+      }
+      // Enter or Space on a button or link also clicks it, and that click is handled on its own
+      if (event.type === 'keydown' && (event.target as Element).closest?.('button, a')) return
+      audio.play().catch(() => {})
+    }
+
+    audio.src = first.audio
+    window.addEventListener('click', onGesture)
+    window.addEventListener('keydown', onGesture)
+    audio.addEventListener('play', stopWaiting, { once: true })
+    // Refused: the listeners above are waiting for the visitor
+    audio.play().catch(() => {})
+
+    return () => {
+      stopWaiting()
+      audio.removeEventListener('play', stopWaiting)
+    }
+  }, [])
+
   const closeVideo = useCallback(() => setVideoOpen(false), [])
 
   const toggle = useCallback(() => {
@@ -83,11 +118,18 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   return (
     <MusicContext.Provider value={value}>
-      {/* Nothing downloads until the visitor presses play */}
+      {/* Nothing downloads until a song starts */}
       <audio
         ref={audioRef}
         preload="none"
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          // Started by itself, not through select
+          if (!currentRef.current) {
+            currentRef.current = playableTracks[0]
+            setCurrentTrack(playableTracks[0])
+          }
+          setIsPlaying(true)
+        }}
         onPause={() => setIsPlaying(false)}
         onEnded={() => step(1)}
         onError={() => {
