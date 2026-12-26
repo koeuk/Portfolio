@@ -23,6 +23,9 @@ const translations: Translations = {
   "music.position": { en: "Song position", km: "ទីតាំងបទចម្រៀង", zh: "播放进度" },
   "music.volume": { en: "Volume", km: "កម្រិតសំឡេង", zh: "音量" },
   "music.mute": { en: "Mute", km: "បិទសំឡេង", zh: "静音" },
+  "music.video": { en: "Song video", km: "វីដេអូចម្រៀង", zh: "歌曲视频" },
+  "music.moveVideo": { en: "Drag to move, or use the arrow keys", km: "អូសដើម្បីផ្លាស់ទី ឬប្រើគ្រាប់ចុចព្រួញ", zh: "拖动或使用方向键移动" },
+  "music.closeVideo": { en: "Close video", km: "បិទវីដេអូ", zh: "关闭视频" },
   "common.backToTop": { en: "Back to top", km: "ត្រឡប់ទៅខាងលើ", zh: "返回顶部" },
 
   // Navbar

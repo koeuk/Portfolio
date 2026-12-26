@@ -6,6 +6,7 @@ import { BackToTop } from '@/components/layout/BackToTop'
 import { Footer } from '@/components/layout/Footer'
 import { Navbar } from '@/components/layout/Navbar'
 import { ScrollReveal } from '@/components/layout/ScrollReveal'
+import { VideoCard } from '@/components/layout/VideoCard'
 import { cn } from '@/lib/utils'
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <BackToTop />
+      <VideoCard />
       <ScrollReveal />
     </div>
   )

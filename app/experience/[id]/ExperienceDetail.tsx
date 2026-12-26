@@ -112,7 +112,7 @@ export function ExperienceDetail({ id }: { id: string }) {
             {demoFields.map(field => (
               <div
                 key={field.key}
-                className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 rounded-base border border-line bg-bw px-3 py-3 sm:px-4"
+                className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-2 rounded-card bg-bw px-3 py-3 sm:px-4"
               >
                 <div className="min-w-0">
                   <p className="t-label">{t(`experience.demo.${field.key}`)}</p>

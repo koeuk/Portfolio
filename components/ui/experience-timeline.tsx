@@ -44,7 +44,7 @@ export function ExperienceTimeline({
                   strokeWidth={1.75}
                 />
                 <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 sm:gap-x-4">
-                  <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-base border border-line bg-white p-1.5 sm:h-12 sm:w-12">
+                  <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-card bg-white p-1.5 sm:h-12 sm:w-12">
                     <img src={entry.logoSrc} alt="" className="h-full w-full object-contain" loading="lazy" />
                   </span>
                   <div className="flex min-w-0 flex-col items-start gap-1 lg:flex-row lg:justify-between lg:gap-6">

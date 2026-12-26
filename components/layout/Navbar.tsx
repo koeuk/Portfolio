@@ -93,7 +93,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-2 px-5 sm:h-full sm:gap-3 sm:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={t('nav.home')}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bw text-fg">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bw text-fg">
             <CodeXml className="h-5 w-5" aria-hidden />
           </span>
           <span className="font-display text-lg font-bold tracking-tight sm:text-xl [@media(max-width:339px)]:hidden [@media(max-width:374px)]:text-base">
@@ -123,7 +123,7 @@ export function Navbar() {
 
         {/* Controls & mobile menu toggle */}
         <div className="flex items-center gap-1 sm:gap-2">
-          <MusicControls playOnlyOnPhones className="border-0 p-0.5" />
+          <MusicControls playOnlyOnPhones />
           <button
             type="button"
             onClick={() => setLanguage(nextLanguage.code)}
@@ -137,7 +137,7 @@ export function Navbar() {
           </button>
           <button
             type="button"
-            className={cn(controlClass, 'w-10 border border-line lg:hidden')}
+            className={cn(controlClass, 'w-10 lg:hidden')}
             onClick={() => setMenuOpen(open => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -163,7 +163,7 @@ export function Navbar() {
       <Transition name="drop" show={Boolean(currentTrack?.audio)}>
         <div className="pointer-events-none absolute inset-x-0 top-full hidden lg:block">
           <div className="mx-auto flex max-w-wide justify-end px-8 pt-2">
-            <MusicSliders className="pointer-events-auto h-10 w-80 rounded-full border border-line bg-bw px-4 shadow-brutal-sm" />
+            <MusicSliders className="pointer-events-auto h-10 w-80 rounded-full bg-bw px-4 shadow-brutal-sm" />
           </div>
         </div>
       </Transition>

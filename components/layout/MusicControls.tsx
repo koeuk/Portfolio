@@ -27,7 +27,7 @@ export function MusicControls({ playOnlyOnPhones = false, className }: { playOnl
       role="group"
       aria-label={t('music.player')}
       title={errorMessage || describe(track)}
-      className={cn('flex h-10 shrink-0 items-center rounded-full border border-line bg-bw p-px', className)}
+      className={cn('flex h-10 shrink-0 items-center rounded-full bg-bw p-0.5', className)}
     >
       <button type="button" onClick={() => step(-1)} aria-label={t('music.previous')} className={sideClass}>
         <SkipBack className="h-4 w-4" aria-hidden />

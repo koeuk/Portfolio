@@ -6,7 +6,7 @@
 @layer base {
   :root {
     --desktop-header-height: 75px;
-    --radius-card: 3px;
+    --radius-card: theme('borderRadius.lg');
     --background: #f7f7f5;
     --page-gradient: linear-gradient(155deg, #faf7f2, var(--background) 52%, #edf2fc);
     --paper-grid-line: rgb(27 28 32 / 0.065);
@@ -230,7 +230,7 @@
   .bento-tile,
   .neo,
   .glass {
-    @apply min-w-0 rounded-card border border-line bg-bw;
+    @apply min-w-0 rounded-card bg-bw;
   }
 
   .bento-grid {
@@ -238,17 +238,7 @@
   }
 
   .bento-tile {
-    transition: border-color 180ms ease, transform 180ms ease-out;
-  }
-
-  .bento-tile:focus-visible {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  }
-
-  @media (hover: hover) {
-    .bento-tile:hover:where(:not(:has(.bento-tile:hover))) {
-      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-    }
+    transition: transform 180ms ease-out;
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -329,11 +319,11 @@
   @apply rounded-md border border-line bg-soft px-1.5 py-0.5 font-mono text-[0.82em] text-fg;
 }
 .article blockquote {
-  @apply rounded-card border-l-4 border-main bg-tint p-5 font-medium text-fg;
+  @apply rounded-card bg-tint p-5 font-medium text-fg;
 }
 /* Wide tables scroll inside their frame instead of widening the page on phones */
 .article .table-scroll {
-  @apply overflow-x-auto rounded-card border border-line bg-bw;
+  @apply overflow-x-auto rounded-card bg-bw;
 }
 .article table {
   @apply w-full border-separate border-spacing-0 text-sm;

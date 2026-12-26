@@ -14,6 +14,9 @@ interface MusicContextValue {
   toggle: () => void
   /** Moves to the next (1) or previous (-1) track that has an audio file */
   step: (direction: 1 | -1) => void
+  /** Whether the visitor wants the video card; closing it lasts until they press play again */
+  videoOpen: boolean
+  closeVideo: () => void
 }
 
 const MusicContext = createContext<MusicContextValue | null>(null)
@@ -25,6 +28,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [currentTrack, setCurrentTrack] = useState<Track | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [videoOpen, setVideoOpen] = useState(true)
 
   const select = useCallback((track: Track) => {
     const audio = audioRef.current
@@ -53,8 +57,11 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
+  const closeVideo = useCallback(() => setVideoOpen(false), [])
+
   const toggle = useCallback(() => {
     const current = currentRef.current
+    if (audioRef.current?.paused) setVideoOpen(true)
     select(current?.audio ? current : playableTracks[0] ?? tracks[0])
   }, [select])
 
@@ -70,8 +77,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ audioRef, currentTrack, isPlaying, errorMessage, select, toggle, step }),
-    [currentTrack, isPlaying, errorMessage, select, toggle, step],
+    () => ({ audioRef, currentTrack, isPlaying, errorMessage, select, toggle, step, videoOpen, closeVideo }),
+    [currentTrack, isPlaying, errorMessage, select, toggle, step, videoOpen, closeVideo],
   )
 
   return (

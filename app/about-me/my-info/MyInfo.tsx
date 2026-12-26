@@ -62,7 +62,7 @@ export function MyInfo() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-2 rounded-full border border-line bg-bw px-3 py-2 text-sm font-semibold transition-colors hover:border-accent/40 hover:text-accent"
+                className="group flex items-center justify-between gap-2 rounded-full bg-bw px-3 py-2 text-sm font-semibold transition-colors hover:text-accent"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">

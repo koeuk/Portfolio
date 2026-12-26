@@ -2113,7 +2113,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid rgb(23 20 18 / 0.4);
   border-radius: 999px;
   color: var(--color-ea-ink);
   font-size: 12.5px;
@@ -2121,9 +2120,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition:
-    color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* The ink starts as a dot at the disc's centre; scaled up 14 times it covers any of these pills */
@@ -2176,7 +2173,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (hover: hover) {
   .ea-cta:not(:disabled):hover {
-    border-color: var(--color-ea-ink);
     color: var(--color-ea-page);
   }
 
@@ -2202,7 +2198,6 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-cta:focus-visible {
-  border-color: var(--color-ea-ink);
   color: var(--color-ea-page);
   outline: 2px solid var(--color-ea-accent);
   outline-offset: 3px;

@@ -5,12 +5,12 @@ import { cn } from '@/lib/utils'
 type Variant = 'main' | 'neutral' | 'ink'
 
 const base =
-  'inline-flex min-h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex min-h-10 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
-  main: 'border-transparent bg-main text-main-fg hover:bg-main/90',
-  neutral: 'bg-bw text-fg hover:border-accent/35 hover:bg-tint hover:text-accent',
-  ink: 'border-transparent bg-fg text-bg hover:bg-fg/85',
+  main: 'bg-main text-main-fg hover:bg-main/90',
+  neutral: 'bg-bw text-fg hover:bg-tint hover:text-accent',
+  ink: 'bg-fg text-bg hover:bg-fg/85',
 }
 
 export const buttonClass = (variant: Variant = 'neutral', className?: string) => cn(base, variants[variant], className)

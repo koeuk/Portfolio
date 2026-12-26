@@ -32,7 +32,7 @@ export function ProjectCard({
           <img
             src={image}
             alt=""
-            className="h-full w-full rounded-card border border-black/10 bg-white object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1"
+            className="h-full w-full rounded-card bg-white object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1"
             loading="lazy"
           />
         ) : (
@@ -53,7 +53,7 @@ export function ProjectCard({
           <p className="mt-1 text-sm text-muted">{t(`experience.${experience.id}.company`)}</p>
         </div>
         <span className={cn(
-          'flex shrink-0 items-center justify-center rounded-full border border-line bg-bw text-muted transition-colors group-hover:border-accent/30 group-hover:text-accent',
+          'flex shrink-0 items-center justify-center rounded-full bg-bw text-muted transition-colors group-hover:text-accent',
           compact ? 'absolute right-2 top-3 h-7 w-7' : 'h-10 w-10',
         )}>
           <ArrowUpRight className={compact ? 'h-4 w-4' : 'h-[18px] w-[18px]'} aria-hidden />

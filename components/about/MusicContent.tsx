@@ -126,7 +126,7 @@ export function MusicContent() {
                   aria-current={current ? 'true' : undefined}
                   className={cn(
                     'bento-tile neo-press group flex w-full items-center gap-3 p-3 text-left sm:px-4',
-                    current && 'border-accent/40 bg-tint text-accent',
+                    current && 'bg-tint text-accent',
                   )}
                 >
                   <span
