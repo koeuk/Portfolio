@@ -1,115 +1,26 @@
 'use client'
 
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { flushSync } from 'react-dom'
+import type { MouseEvent } from 'react'
 import { AudioLines, Music, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { useMusic, useMusicProgress } from '@/components/providers/MusicProvider'
 import { buttonClass } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { Tag } from '@/components/ui/Tag'
-import { cn } from '@/lib/utils'
-
-type Track = {
-  id: number
-  title: string
-  artist: string
-  album?: string
-  duration: string
-  colors: [string, string]
-  // Path to an MP3 file (or any HTML5-supported audio source).
-  // Drop the file in /public/audio/ and reference it like '/audio/filename.mp3'
-  audio?: string
-}
-
-const tracks: Track[] = [
-  { id: 1, title: 'Time To Rise',     artist: 'VannDa ft. Master Kong Nay', duration: '4:38', colors: ['#DC2626', '#EAB308'], audio: '' },
-  { id: 2, title: 'Macho',            artist: 'VannDa',                     duration: '3:15', colors: ['#7C3AED', '#DB2777'], audio: '' },
-  { id: 3, title: 'Skull 2',          artist: 'VannDa',                     duration: '3:42', colors: ['#1E40AF', '#7C3AED'], audio: '' },
-  { id: 4, title: 'Lo-Fi Beats',      artist: 'Chillhop',                   duration: '3:42', colors: ['#8B5CF6', '#EC4899'], audio: '' },
-  { id: 5, title: 'Coding Focus',     artist: 'Deep Work',                  duration: '5:18', colors: ['#3B82F6', '#06B6D4'], audio: '' },
-  { id: 6, title: 'Late Night Code',  artist: 'Tycho',                      duration: '4:47', colors: ['#6366F1', '#8B5CF6'], audio: '' },
-]
+import { tracks, type Track } from '@/lib/tracks'
+import { cn, formatTime } from '@/lib/utils'
 
 const vibeTags = ['Khmer Hip-Hop', 'Lo-Fi', 'Focus', 'Chill', 'Indie']
-
-const BLOCKED_MESSAGE = 'Browser blocked playback. Tap play again.'
-
-function formatTime(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
-  const minutes = Math.floor(seconds / 60)
-  const remainder = Math.floor(seconds % 60)
-  return `${minutes}:${remainder.toString().padStart(2, '0')}`
-}
 
 /** The track's own colour behind white text (a solid swatch; the old design used a gradient). */
 const swatch = (track: Track) => ({ background: track.colors[0], color: '#FFFFFF' })
 
-/** Now playing card, playlist and vibe tags, backed by a hidden HTML5 <audio>. */
+/** Now playing card, playlist and vibe tags, for the site-wide player the header also controls. */
 export function MusicContent() {
-  const audioRef = useRef<HTMLAudioElement>(null)
-  const [currentTrackId, setCurrentTrackId] = useState<number | null>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [currentTime, setCurrentTime] = useState(0)
-  const [duration, setDuration] = useState(0)
-  const [errorMessage, setErrorMessage] = useState('')
+  const { audioRef, currentTrack, isPlaying, errorMessage, select, toggle, step } = useMusic()
+  const { currentTime, duration } = useMusicProgress()
 
-  const nowPlaying = tracks.find(track => track.id === currentTrackId) ?? tracks[0]
-  const currentSrc = nowPlaying.audio || ''
+  const nowPlaying = currentTrack ?? tracks[0]
   const progressPercent = duration ? Math.min(100, (currentTime / duration) * 100) : 0
-
-  const isCurrent = (track: Track) => track.id === currentTrackId
-
-  // Stop playback when leaving the page.
-  useEffect(() => {
-    const audio = audioRef.current
-    return () => audio?.pause()
-  }, [])
-
-  const play = async (track: Track) => {
-    setErrorMessage('')
-    const switching = currentTrackId !== track.id
-    // Render the new source into <audio> before touching it (Vue's nextTick).
-    flushSync(() => setCurrentTrackId(track.id))
-
-    const audio = audioRef.current
-    if (!audio) return
-    if (!track.audio) {
-      // No file for this track: make sure the previous one stops.
-      audio.pause()
-      return
-    }
-
-    try {
-      if (switching) {
-        audio.currentTime = 0
-        await audio.play()
-      } else if (audio.paused) {
-        await audio.play()
-      } else {
-        audio.pause()
-      }
-    } catch {
-      setErrorMessage(BLOCKED_MESSAGE)
-    }
-  }
-
-  const togglePlay = async () => {
-    const audio = audioRef.current
-    if (!audio || !currentSrc) return
-    try {
-      if (audio.paused) await audio.play()
-      else audio.pause()
-    } catch {
-      setErrorMessage(BLOCKED_MESSAGE)
-    }
-  }
-
-  const step = (direction: 1 | -1) => {
-    const playable = tracks.filter(track => track.audio)
-    if (!playable.length) return
-    const index = playable.findIndex(track => track.id === currentTrackId)
-    const target = playable[(index + direction + playable.length) % playable.length] ?? playable[0]
-    play(target)
-  }
 
   const onSeek = (event: MouseEvent<HTMLDivElement>) => {
     const audio = audioRef.current
@@ -121,25 +32,6 @@ export function MusicContent() {
 
   return (
     <div className="bento-grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
-      {/* Hidden HTML5 audio element (the actual playback engine) */}
-      <audio
-        ref={audioRef}
-        src={currentSrc || undefined}
-        preload="metadata"
-        onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)}
-        onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
-        onEnded={() => {
-          setIsPlaying(false)
-          step(1)
-        }}
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onError={() => {
-          setErrorMessage('Could not load this audio file.')
-          setIsPlaying(false)
-        }}
-      />
-
       <Section title="Now Playing" className="mb-0 sm:mb-0">
         <div className="bento-tile bg-tint p-5 sm:p-6">
           <div className="flex items-center gap-4">
@@ -154,7 +46,7 @@ export function MusicContent() {
             </div>
             <div className="min-w-0 flex-1">
               <p className="t-h3 truncate">{nowPlaying.title}</p>
-              <p className="truncate text-sm text-muted">{nowPlaying.artist}</p>
+              {nowPlaying.artist && <p className="truncate text-sm text-muted">{nowPlaying.artist}</p>}
               {nowPlaying.album && <p className="mt-0.5 text-xs">{nowPlaying.album}</p>}
             </div>
           </div>
@@ -190,8 +82,8 @@ export function MusicContent() {
             </button>
             <button
               type="button"
-              onClick={togglePlay}
-              disabled={!currentSrc}
+              onClick={toggle}
+              disabled={!nowPlaying.audio}
               className={buttonClass('main', 'h-14 w-14 px-0 py-0')}
               aria-label="Play / pause"
             >
@@ -207,9 +99,9 @@ export function MusicContent() {
             </button>
           </div>
 
-          {currentTrackId === null ? (
+          {!currentTrack ? (
             <p className="t-label mt-5 text-center">Choose a track from the playlist</p>
-          ) : !currentSrc ? (
+          ) : !currentTrack.audio ? (
             <p className="t-label mt-5 text-center">No audio file linked yet for this track.</p>
           ) : (
             errorMessage && (
@@ -224,13 +116,13 @@ export function MusicContent() {
       <Section title="Playlist" className="mb-0 sm:mb-0 md:row-span-2">
         <ul className="flex flex-col gap-3">
           {tracks.map(track => {
-            const current = isCurrent(track)
+            const current = track.id === currentTrack?.id
             const playing = current && isPlaying
             return (
               <li key={track.id}>
                 <button
                   type="button"
-                  onClick={() => play(track)}
+                  onClick={() => select(track)}
                   aria-current={current ? 'true' : undefined}
                   className={cn(
                     'bento-tile neo-press group flex w-full items-center gap-3 p-3 text-left sm:px-4',
@@ -245,7 +137,7 @@ export function MusicContent() {
                   </span>
                   <span className="block min-w-0 flex-1">
                     <span className="block truncate font-display text-sm font-bold sm:text-base">{track.title}</span>
-                    <span className="block truncate text-xs opacity-70 sm:text-sm">{track.artist}</span>
+                    {track.artist && <span className="block truncate text-xs opacity-70 sm:text-sm">{track.artist}</span>}
                   </span>
                   <span className="font-mono text-xs tabular-nums">{track.duration}</span>
                   <span

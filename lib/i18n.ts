@@ -15,6 +15,14 @@ const translations: Translations = {
   "common.close": { en: "Close", km: "បិទ", zh: "关闭" },
   "common.theme": { en: "Toggle dark mode", km: "ប្ដូរពណ៌ងងឹត", zh: "切换深色模式" },
   "common.language": { en: "Language", km: "ភាសា", zh: "语言" },
+  "music.player": { en: "Music player", km: "កម្មវិធីចាក់តន្ត្រី", zh: "音乐播放器" },
+  "music.play": { en: "Play", km: "ចាក់", zh: "播放" },
+  "music.pause": { en: "Pause", km: "ផ្អាក", zh: "暂停" },
+  "music.next": { en: "Next song", km: "បទបន្ទាប់", zh: "下一首" },
+  "music.previous": { en: "Previous song", km: "បទមុន", zh: "上一首" },
+  "music.position": { en: "Song position", km: "ទីតាំងបទចម្រៀង", zh: "播放进度" },
+  "music.volume": { en: "Volume", km: "កម្រិតសំឡេង", zh: "音量" },
+  "music.mute": { en: "Mute", km: "បិទសំឡេង", zh: "静音" },
   "common.backToTop": { en: "Back to top", km: "ត្រឡប់ទៅខាងលើ", zh: "返回顶部" },
 
   // Navbar

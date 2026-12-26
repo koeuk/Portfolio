@@ -4,7 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, CodeXml, Menu, Moon, Sun, X } from 'lucide-react'
+import { MusicControls, MusicMenuRow, MusicSliders } from '@/components/layout/MusicControls'
 import { useI18n } from '@/components/providers/I18nProvider'
+import { useMusic } from '@/components/providers/MusicProvider'
 import { useTheme } from '@/components/providers/ThemeProvider'
 import { Transition } from '@/components/ui/Transition'
 import { cn } from '@/lib/utils'
@@ -55,12 +57,13 @@ function useActiveSection(enabled: boolean) {
 }
 
 const controlClass =
-  'flex h-10 min-w-10 items-center justify-center rounded-full border border-line bg-bw px-2 font-mono text-xs font-semibold transition-colors hover:bg-tint hover:text-accent'
+  'flex h-10 min-w-10 items-center justify-center rounded-full bg-bw px-2 font-mono text-xs font-semibold transition-colors hover:bg-tint hover:text-accent'
 
 export function Navbar() {
   const pathname = usePathname()
   const { t, currentLang, setLanguage, languages } = useI18n()
   const { isDark, toggleTheme } = useTheme()
+  const { currentTrack } = useMusic()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -88,12 +91,12 @@ export function Navbar() {
         scrolled && 'shadow-brutal-sm',
       )}
     >
-      <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-3 px-5 sm:h-full sm:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t('nav.home')}>
+      <nav className="mx-auto flex h-[68px] w-full max-w-wide items-center justify-between gap-2 px-5 sm:h-full sm:gap-3 sm:px-8">
+        <Link href="/" className="group flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label={t('nav.home')}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bw text-fg">
             <CodeXml className="h-5 w-5" aria-hidden />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
+          <span className="font-display text-lg font-bold tracking-tight sm:text-xl [@media(max-width:339px)]:hidden [@media(max-width:374px)]:text-base">
             koeuk<span className="text-muted">.dev</span>
           </span>
         </Link>
@@ -119,7 +122,8 @@ export function Navbar() {
         </ul>
 
         {/* Controls & mobile menu toggle */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <MusicControls playOnlyOnPhones className="border-0 p-0.5" />
           <button
             type="button"
             onClick={() => setLanguage(nextLanguage.code)}
@@ -133,7 +137,7 @@ export function Navbar() {
           </button>
           <button
             type="button"
-            className={cn(controlClass, 'w-10 lg:hidden')}
+            className={cn(controlClass, 'w-10 border border-line lg:hidden')}
             onClick={() => setMenuOpen(open => !open)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -145,7 +149,7 @@ export function Navbar() {
             href="#contact"
             aria-current={isActive('contact') ? 'true' : undefined}
             className={cn(
-              'hidden h-10 items-center gap-2 rounded-full border border-line bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex',
+              'hidden h-10 items-center gap-2 rounded-full bg-bw px-3.5 text-sm font-semibold transition-colors hover:bg-tint hover:text-accent lg:inline-flex',
               isActive('contact') && 'bg-soft',
             )}
           >
@@ -155,9 +159,21 @@ export function Navbar() {
         </div>
       </nav>
 
+      {/* Desktop: position and volume, below the buttons once a song is chosen */}
+      <Transition name="drop" show={Boolean(currentTrack?.audio)}>
+        <div className="pointer-events-none absolute inset-x-0 top-full hidden lg:block">
+          <div className="mx-auto flex max-w-wide justify-end px-8 pt-2">
+            <MusicSliders className="pointer-events-auto h-10 w-80 rounded-full border border-line bg-bw px-4 shadow-brutal-sm" />
+          </div>
+        </div>
+      </Transition>
+
       <Transition name="drop" show={menuOpen}>
         <div id="mobile-menu" className="absolute inset-x-0 top-full px-5 pt-2 sm:px-8 lg:hidden">
           <ul className="bento-tile mx-auto flex max-w-wide flex-col gap-1 p-2">
+            <li className="border-b border-line pb-1">
+              <MusicMenuRow />
+            </li>
             {navLinks.map(link => (
               <li key={link.href}>
                 <Link

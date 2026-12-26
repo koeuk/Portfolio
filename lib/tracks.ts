@@ -1,0 +1,28 @@
+export type Track = {
+  id: number
+  title: string
+  artist?: string
+  album?: string
+  duration: string
+  colors: [string, string]
+  // Path to an audio file. Drop the file in /public/audio/ and reference it like '/audio/filename.m4a'.
+  // Tracks without one show in the playlist, and the next and back buttons skip them.
+  audio?: string
+}
+
+export const tracks: Track[] = [
+  { id: 7, title: 'ចុងបញ្ចប់ត្រលប់ទៅវិញទាំងដៃទទេរ', artist: 'All3rgy', duration: '3:27', colors: ['#1F2937', '#111827'], audio: '/audio/all3rgy.m4a' },
+  { id: 8, title: 'Mcsey',            duration: '3:35', colors: ['#57534E', '#292524'], audio: '/audio/mcsey.m4a' },
+  { id: 9, title: 'Tep Piset',        duration: '6:53', colors: ['#0F766E', '#155E75'], audio: '/audio/tep-piset.m4a' },
+  { id: 10, title: '海嶼你',              duration: '4:55', colors: ['#0369A1', '#0C4A6E'], audio: '/audio/crbbit.m4a' },
+  { id: 11, title: 'Remix 1',          duration: '3:02', colors: ['#BE123C', '#881337'], audio: '/audio/remix1.m4a' },
+  { id: 12, title: 'Club 1',           duration: '3:57', colors: ['#6D28D9', '#4C1D95'], audio: '/audio/club1.m4a' },
+  { id: 1, title: 'Time To Rise',     artist: 'VannDa ft. Master Kong Nay', duration: '4:38', colors: ['#DC2626', '#EAB308'] },
+  { id: 2, title: 'Macho',            artist: 'VannDa',                     duration: '3:15', colors: ['#7C3AED', '#DB2777'] },
+  { id: 3, title: 'Skull 2',          artist: 'VannDa',                     duration: '3:42', colors: ['#1E40AF', '#7C3AED'] },
+  { id: 4, title: 'Lo-Fi Beats',      artist: 'Chillhop',                   duration: '3:42', colors: ['#8B5CF6', '#EC4899'] },
+  { id: 5, title: 'Coding Focus',     artist: 'Deep Work',                  duration: '5:18', colors: ['#3B82F6', '#06B6D4'] },
+  { id: 6, title: 'Late Night Code',  artist: 'Tycho',                      duration: '4:47', colors: ['#6366F1', '#8B5CF6'] },
+]
+
+export const playableTracks = tracks.filter(track => track.audio)

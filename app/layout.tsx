@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { AppShell } from '@/components/layout/AppShell'
 import { I18nProvider } from '@/components/providers/I18nProvider'
+import { MusicProvider } from '@/components/providers/MusicProvider'
 import { ThemeProvider } from '@/components/providers/ThemeProvider'
 import { THEME_STORAGE_KEY } from '@/lib/theme'
 import './globals.css'
@@ -34,9 +35,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <div className="page-grid" aria-hidden="true" />
         <ThemeProvider>
           <I18nProvider>
-            <AppShell>{children}</AppShell>
+            <MusicProvider>
+              <AppShell>{children}</AppShell>
+            </MusicProvider>
           </I18nProvider>
         </ThemeProvider>
       </body>

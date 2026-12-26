@@ -8,14 +8,12 @@
     --desktop-header-height: 75px;
     --radius-card: 3px;
     --background: #f7f7f5;
-    --page-gradient:
-      radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #dfe8fd, transparent 76%),
-      radial-gradient(ellipse min(75vw, 52rem) 40rem at 0 23rem, #f4e4ed, transparent 76%),
-      linear-gradient(155deg, #faf7f2, var(--background) 52%, #edf2fc);
+    --page-gradient: linear-gradient(155deg, #faf7f2, var(--background) 52%, #edf2fc);
     --paper-grid-line: rgb(27 28 32 / 0.065);
+    --paper-grid-size: 36px;
     --paper-grid:
-      repeating-linear-gradient(to right, var(--paper-grid-line) 0 1px, transparent 1px 36px),
-      repeating-linear-gradient(to bottom, var(--paper-grid-line) 0 1px, transparent 1px 36px);
+      repeating-linear-gradient(to right, var(--paper-grid-line) 0 1px, transparent 1px var(--paper-grid-size)),
+      repeating-linear-gradient(to bottom, var(--paper-grid-line) 0 1px, transparent 1px var(--paper-grid-size));
     --secondary-background: #ffffff;
     --soft: #f1f2f3;
     --foreground: #1b1c20;
@@ -38,10 +36,7 @@
   html.dark {
     --background: #151618;
     --paper-grid-line: rgb(243 244 246 / 0.075);
-    --page-gradient:
-      radial-gradient(ellipse min(85vw, 64rem) 44rem at 96% 0, #25365a, transparent 76%),
-      radial-gradient(ellipse min(75vw, 52rem) 40rem at 0 23rem, #36243e, transparent 76%),
-      linear-gradient(155deg, #18191d, var(--background) 52%, #182339);
+    --page-gradient: linear-gradient(155deg, #18191d, var(--background) 52%, #182339);
     --secondary-background: #1d1f23;
     --soft: #25282d;
     --foreground: #f3f4f6;
@@ -67,7 +62,7 @@
 
   body {
     @apply bg-bg font-sans font-base text-base text-fg antialiased;
-    background-image: var(--paper-grid), var(--page-gradient);
+    background-image: var(--page-gradient);
   }
 
   h1,
@@ -140,6 +135,59 @@
 
     .home-sections > section {
       padding-inline: max(theme('spacing.8'), calc((100% - theme('maxWidth.wide')) / 2 + theme('spacing.8')));
+    }
+  }
+}
+
+/* ───────────────────────── Range slider ─────────────────────────
+   The part before the thumb is filled up to --range-fill, set by the component. */
+@layer components {
+  .range {
+    @apply h-4 cursor-pointer appearance-none rounded-full bg-transparent disabled:cursor-default;
+    --range-track: linear-gradient(to right, var(--main) var(--range-fill, 0%), var(--line) var(--range-fill, 0%));
+  }
+
+  .range::-webkit-slider-runnable-track {
+    @apply h-1 rounded-full;
+    background: var(--range-track);
+  }
+
+  .range::-moz-range-track {
+    @apply h-1 rounded-full;
+    background: var(--range-track);
+  }
+
+  .range::-webkit-slider-thumb {
+    @apply h-3 w-3 appearance-none rounded-full bg-main;
+    margin-top: -4px;
+  }
+
+  .range::-moz-range-thumb {
+    @apply h-3 w-3 rounded-full border-0 bg-main;
+  }
+}
+
+/* ───────────────────────── Page background ─────────────────────────
+   The paper grid drifts slowly behind every page. It moves by exactly one square, so the loop has no visible seam,
+   and as its own layer the browser never has to redraw it. */
+@layer components {
+  .page-grid {
+    @apply pointer-events-none fixed;
+    z-index: -1;
+    inset: calc(var(--paper-grid-size) * -1) 0 0 calc(var(--paper-grid-size) * -1);
+    background-image: var(--paper-grid);
+    animation: grid-drift 7s linear infinite;
+  }
+
+  @keyframes grid-drift {
+    to {
+      transform: translate(var(--paper-grid-size), var(--paper-grid-size));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-grid {
+      animation: none;
     }
   }
 }
