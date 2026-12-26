@@ -9,6 +9,7 @@ import { useI18n } from '@/components/providers/I18nProvider'
 import { Button } from '@/components/ui/Button'
 import { FloatingPaths } from '@/components/ui/background-paths'
 import { Elias } from '@/components/ui/elias-author-hero'
+import { FireRing } from '@/components/ui/fire-ring'
 import { useData } from '@/lib/data'
 import { useSkillIcons } from '@/lib/skill-icons'
 
@@ -63,6 +64,7 @@ export function Hero() {
           width: 960,
           height: 1000,
         }}
+        portraitBackdrop={<FireRing />}
         splash={{ openAt: 0.85, openDuration: 0.65, fontTimeout: 0.45 }}
         motion={{
           delays: { first: 0, last: 0.08, portrait: 0.15, intro: 0.25, socials: 0.3 },

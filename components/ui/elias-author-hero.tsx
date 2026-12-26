@@ -138,6 +138,8 @@ export interface EliasProps {
   intro?: { roles: string[]; headline: string[]; description: string }
   /** The cut-out portrait (transparent, cropped at the waist); omit to render without one */
   portrait?: { src: string; alt: string; width: number; height: number }
+  /** Decoration behind the portrait, in a square box 1.5 times its width (standalone layout only) */
+  portraitBackdrop?: ReactNode
   /** Books shown one at a time in the book card; omit to hide the card. Default: none */
   books?: EliasBook[]
   /** Link and labels shared by the book card. Default: empty */
@@ -215,6 +217,7 @@ interface EliasContextValue {
   ACTIONS?: ReactNode
   DETAILS?: ReactNode
   BACKDROP?: ReactNode
+  PORTRAIT_BACKDROP?: ReactNode
   FOOTER?: ReactNode
 }
 
@@ -1556,7 +1559,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = ({ className }: { className?: string }) => {
   // Context
-  const { BACKDROP, BOOKS, BRAND, DETAILS, FOOTER, ID, IMAGES, LETTER: letter, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS, REDUCED, SOCIAL_LINKS } = useElias()
+  const { BACKDROP, BOOKS, BRAND, DETAILS, FOOTER, ID, IMAGES, LETTER: letter, MOTION, NAME, NAV_CTA, NAV_LINKS, NAV_STATUS, PORTRAIT_BACKDROP, REDUCED, SOCIAL_LINKS } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1734,6 +1737,20 @@ const HeroSection = ({ className }: { className?: string }) => {
                     </m.span>
                   </div>
                 </div>
+              )}
+
+              {/* Outside the masked layers, so an animation here never makes them redraw; shown once the portrait has landed */}
+              {PORTRAIT_BACKDROP && (
+                <m.div
+                  aria-hidden
+                  className='ea-portrait-backdrop'
+                  style={{ x: portraitX }}
+                  initial={{ opacity: 0 }}
+                  animate={started ? { opacity: 1 } : undefined}
+                  transition={reveal(reduceMotion, delays.portrait + 0.7, 1.2)}
+                >
+                  {PORTRAIT_BACKDROP}
+                </m.div>
               )}
 
               <div className='ea-layer ea-layer-portrait ea-layer-base'>
@@ -3261,6 +3278,23 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: none;
 }
 
+/* Half of the portrait's width wider than it, centred on it, and behind the text around it */
+.ea-portrait-backdrop {
+  display: none;
+}
+
+.ea-standalone .ea-portrait-backdrop {
+  --ea-portrait-w: min(66cqw, 20rem);
+  position: absolute;
+  z-index: -1;
+  bottom: calc(var(--ea-portrait-w) * -0.25);
+  left: calc(50% - var(--ea-portrait-w) * 0.75);
+  display: block;
+  width: calc(var(--ea-portrait-w) * 1.5);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
 .ea-standalone .ea-portrait {
   position: static;
   display: block;
@@ -3374,6 +3408,14 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     margin: 0;
   }
 
+  .ea-standalone .ea-portrait-backdrop {
+    --ea-portrait-w: inherit;
+    top: calc((100% + var(--ea-top) - var(--ea-bottom) - var(--ea-portrait-w) * 1.5) / 2);
+    right: calc(var(--ea-portrait-w) * -0.25);
+    bottom: auto;
+    left: auto;
+  }
+
   .ea-standalone .ea-intro {
     top: calc(var(--ea-top) + var(--ea-name-size) + clamp(1.5rem, 7cqh, 4rem));
     width: min(34cqw, 26rem);
@@ -3406,6 +3448,7 @@ const Elias = ({
   name = { first: '', last: '' },
   intro = { roles: [], headline: [], description: '' },
   portrait,
+  portraitBackdrop,
   books = [],
   bookCard = { href: '#', open: 'Open', close: 'Close and show the next book', folio: '1' },
   letter,
@@ -3447,6 +3490,7 @@ const Elias = ({
     ACTIONS: actions,
     DETAILS: details,
     BACKDROP: backdrop,
+    PORTRAIT_BACKDROP: portraitBackdrop,
     FOOTER: footer
   }
 
