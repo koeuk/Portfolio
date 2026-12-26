@@ -24,6 +24,7 @@ export const tracks: Track[] = [
   { id: 12, title: 'Club 1',           duration: '3:56', colors: ['#6D28D9', '#4C1D95'], audio: '/audio/club1.m4a', clip: '/clips/club1', source: 'club1.mp4' },
   { id: 13, title: 'Need for Speed',   duration: '3:33', colors: ['#C2410C', '#7C2D12'], audio: '/audio/need-for-speed.m4a', clip: '/clips/need-for-speed', source: 'needforspeed.mp4' },
   { id: 14, title: 'War II',           duration: '1:10', colors: ['#4D7C0F', '#365314'], audio: '/audio/war-ii-1.m4a', clip: '/clips/war-ii-1', source: 'warII1.mp4' },
+  { id: 15, title: 'My Brother', duration: '4:52', colors: ['#BE123C', '#881337'], audio: '/audio/mybrother.m4a', clip: '/clips/mybrother', source: 'mybrother.mp4' },
   // npm run add-song puts new songs above this line
   { id: 1, title: 'Time To Rise',     artist: 'VannDa ft. Master Kong Nay', duration: '4:38', colors: ['#DC2626', '#EAB308'] },
   { id: 2, title: 'Macho',            artist: 'VannDa',                     duration: '3:15', colors: ['#7C3AED', '#DB2777'] },
